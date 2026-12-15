@@ -1,0 +1,4 @@
+# Salin properti di bawah ini ke local.properties (jangan commit kredensial ke Git)
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_PUBLIC_KEY
+SUPABASE_BUCKET=mehrava-services

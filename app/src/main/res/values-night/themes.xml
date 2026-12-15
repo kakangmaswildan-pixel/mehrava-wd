@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for night mode. -->
+    <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/champagne</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/soft_beige</item>
+        <item name="colorOnPrimaryContainer">@color/espresso</item>
+        <item name="colorSecondary">@color/espresso</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/warm_ivory</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/espresso</item>
+        <item name="colorSurfaceVariant">@color/soft_beige</item>
+        <item name="colorOnSurfaceVariant">@color/espresso</item>
+    </style>
+
+    <style name="Theme.Mehrava" parent="Base.Theme.Mehrava" />
+</resources>

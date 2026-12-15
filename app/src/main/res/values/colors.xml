@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Primary Colors (Elegant Wedding Minimalism) -->
+    <color name="warm_ivory">#F7F2EA</color>
+    <color name="espresso">#493B32</color>
+    <color name="champagne">#C6A77B</color>
+    <color name="champagne_dark">#A4855B</color>
+    <color name="soft_beige">#E8DDD0</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Neutral & Text -->
+    <color name="text_primary">#493B32</color>
+    <color name="text_secondary">#7C6E65</color>
+    <color name="text_hint">#A0948A</color>
+    <color name="divider_color">#E0D4C8</color>
+
+    <!-- Booking Status Colors -->
+    <color name="status_pending">#E6A100</color>
+    <color name="status_pending_bg">#FFF8E1</color>
+    <color name="status_accepted">#2E7D32</color>
+    <color name="status_accepted_bg">#E8F5E9</color>
+    <color name="status_rejected">#C62828</color>
+    <color name="status_rejected_bg">#FFEBEE</color>
+    <color name="status_cancelled">#757575</color>
+    <color name="status_cancelled_bg">#F5F5F5</color>
+    <color name="status_completed">#1565C0</color>
+    <color name="status_completed_bg">#E3F2FD</color>
+</resources>

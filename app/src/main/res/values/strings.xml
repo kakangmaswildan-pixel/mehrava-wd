@@ -1,0 +1,139 @@
+<resources>
+    <string name="app_name">Mehrava</string>
+    <string name="app_tagline">Wedding Marketplace</string>
+
+    <!-- Auth -->
+    <string name="welcome_title">Selamat Datang di Mehrava</string>
+    <string name="welcome_subtitle">Temukan vendor pernikahan impian Anda</string>
+    <string name="login">Masuk</string>
+    <string name="register">Daftar Akun Baru</string>
+    <string name="email">Email</string>
+    <string name="password">Kata Sandi</string>
+    <string name="full_name">Nama Lengkap</string>
+    <string name="phone_number">Nomor Telepon / WhatsApp</string>
+    <string name="select_role">Pilih Role Akun</string>
+    <string name="role_client">Client (Pencari Jasa)</string>
+    <string name="role_vendor">Vendor (Penyedia Jasa)</string>
+    <string name="already_have_account">Sudah punya akun? Masuk</string>
+    <string name="dont_have_account">Belum punya akun? Daftar</string>
+    <string name="logout">Keluar Akun</string>
+    <string name="confirm_logout">Apakah Anda yakin ingin keluar?</string>
+    <string name="confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="forgot_password">Lupa Kata Sandi?</string>
+    <string name="reset_password_title">Reset Kata Sandi</string>
+    <string name="reset_password_message">Masukkan email akun Anda untuk menerima tautan reset kata sandi.</string>
+    <string name="reset_password_sent">Tautan reset kata sandi telah dikirim ke email Anda. Periksa kotak masuk atau folder spam.</string>
+    <string name="send">Kirim</string>
+    <string name="session_checking">Memeriksa sesi akun…</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="use_another_account">Gunakan Akun Lain</string>
+    <string name="no_internet_error">Tidak ada koneksi internet. Periksa jaringan Anda dan coba lagi.</string>
+
+    <!-- Navigation Client -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_explore">Jelajah</string>
+    <string name="nav_orders">Pesanan Saya</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Navigation Vendor -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_services">Layanan</string>
+
+    <!-- Categories -->
+    <string name="cat_all">Semua</string>
+    <string name="cat_photography">Photography</string>
+    <string name="cat_videography">Videography</string>
+    <string name="cat_decoration">Decoration</string>
+    <string name="cat_catering">Catering</string>
+    <string name="cat_makeup">Makeup Artist</string>
+    <string name="cat_wo">Wedding Organizer</string>
+    <string name="cat_venue">Venue</string>
+    <string name="cat_bridal">Bridal</string>
+
+    <!-- Client Home & Explore -->
+    <string name="hello_user">Halo, %1$s!</string>
+    <string name="find_wedding_service">Cari layanan pernikahan terbaik</string>
+    <string name="promo_title">Pesta Pernikahan Impian</string>
+    <string name="promo_subtitle">Dapatkan penawaran istimewa dari vendor terpercaya</string>
+    <string name="categories">Kategori Layanan</string>
+    <string name="recommended_services">Rekomendasi Layanan</string>
+    <string name="latest_services">Layanan Terbaru</string>
+    <string name="search_service_hint">Cari layanan, vendor, atau lokasi…</string>
+    <string name="search_orders_hint">Cari layanan, client, lokasi, atau tanggal…</string>
+    <string name="no_services_found">Layanan tidak ditemukan</string>
+    <string name="no_search_results">Tidak ada hasil yang cocok untuk pencarian atau filter Anda.</string>
+    <string name="reset_filter">Reset Filter</string>
+    <string name="sort_by">Urutkan</string>
+    <string name="sort_latest">Terbaru</string>
+    <string name="sort_price_low_high">Harga: Terendah ke Tertinggi</string>
+    <string name="sort_price_high_low">Harga: Tertinggi ke Terendah</string>
+    <string name="sort_name_asc">Nama: A - Z</string>
+
+    <!-- Service Detail -->
+    <string name="service_detail">Detail Layanan</string>
+    <string name="package_price">Harga Paket</string>
+    <string name="open_in_maps">Buka Lokasi di Google Maps</string>
+    <string name="maps_unavailable">Aplikasi peta atau browser tidak tersedia di perangkat ini.</string>
+    <string name="back">Kembali</string>
+    <string name="location">Lokasi</string>
+    <string name="description">Deskripsi Layanan</string>
+    <string name="vendor_info">Informasi Vendor</string>
+    <string name="book_now">Pesan Sekarang</string>
+    <string name="permission_media_denied">Izin akses galeri ditolak. Anda tetap dapat menyimpan layanan tanpa foto.</string>
+    <string name="recent_orders">Pesanan Terbaru</string>
+
+    <!-- Booking -->
+    <string name="create_booking">Buat Pesanan</string>
+    <string name="event_date">Tanggal Acara</string>
+    <string name="event_location">Lokasi / Alamat Acara</string>
+    <string name="note">Catatan Tambahan</string>
+    <string name="note_hint">Tuliskan kebutuhan khusus untuk vendor (opsional)</string>
+    <string name="order_summary">Ringkasan Pesanan</string>
+    <string name="total_price">Total Biaya</string>
+    <string name="submit_booking">Konfirmasi &amp; Buat Pesanan</string>
+    <string name="booking_success">Pesanan berhasil dibuat! Menunggu konfirmasi vendor.</string>
+
+    <!-- Vendor Management -->
+    <string name="dashboard_summary">Ringkasan Bisnis</string>
+    <string name="total_services">Total Layanan</string>
+    <string name="pending_orders">Pesanan Menunggu</string>
+    <string name="accepted_orders">Pesanan Diterima</string>
+    <string name="add_service">Tambah Layanan</string>
+    <string name="edit_service">Edit Layanan</string>
+    <string name="delete_service">Hapus Layanan</string>
+    <string name="confirm_delete_service">Apakah Anda yakin ingin menghapus layanan ini?</string>
+    <string name="service_name">Nama Layanan</string>
+    <string name="category">Kategori</string>
+    <string name="price">Harga (Rp)</string>
+    <string name="select_photo">Pilih Foto Layanan</string>
+    <string name="save">Simpan</string>
+    <string name="service_saved">Layanan berhasil disimpan</string>
+    <string name="service_deleted">Layanan berhasil dihapus</string>
+
+    <!-- Orders -->
+    <string name="order_id">ID Pesanan: %1$s</string>
+    <string name="status_pending">MENUNGGU KONFIRMASI</string>
+    <string name="status_accepted">DITERIMA</string>
+    <string name="status_rejected">DITOLAK</string>
+    <string name="status_cancelled">DIBATALKAN</string>
+    <string name="status_completed">SELESAI</string>
+    <string name="cancel_order">Batalkan Pesanan</string>
+
+    <!-- Actions Vendor -->
+    <string name="accept">Terima Pesanan</string>
+    <string name="reject">Tolak Pesanan</string>
+    <string name="complete">Tandai Selesai</string>
+
+    <!-- Confirm Dialogs -->
+    <string name="confirm_cancel_order">Apakah Anda yakin ingin membatalkan pesanan ini?</string>
+    <string name="confirm_accept_order">Apakah Anda yakin ingin menerima pesanan ini?</string>
+    <string name="confirm_reject_order">Apakah Anda yakin ingin menolak pesanan ini?</string>
+    <string name="confirm_complete_order">Apakah Anda yakin ingin menandai pesanan ini selesai?</string>
+    <string name="yes">Ya</string>
+    <string name="no">Batal</string>
+
+    <!-- Status States -->
+    <string name="loading">Memuat data…</string>
+    <string name="no_orders_yet">Belum ada pesanan</string>
+    <string name="error_occurred">Terjadi kesalahan. Silakan coba lagi.</string>
+</resources>
