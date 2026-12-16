@@ -1,29 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Light Mode Colors (Bright & High Contrast) -->
-    <color name="warm_ivory">#FAFAFA</color>
-    <color name="espresso">#221C18</color>
-    <color name="champagne">#B89665</color>
-    <color name="champagne_dark">#917348</color>
-    <color name="soft_beige">#F0EAD6</color>
+    <!-- Mehrava Atelier Brand Palette (Light Theme) -->
+    <color name="plum_900">#2D1728</color>       <!-- Brand anchor, dark headers -->
+    <color name="plum_800">#43243D</color>       <!-- Primary actions -->
+    <color name="plum_700">#5B3452</color>       <!-- Pressed / hover -->
+    <color name="rose_100">#F3E7E9</color>       <!-- Soft highlight -->
+    <color name="ivory_50">#FCFAF6</color>       <!-- Main background canvas -->
+    <color name="ivory_100">#F5F0E8</color>      <!-- Secondary background -->
+    <color name="paper_0">#FFFFFF</color>        <!-- Cards / surfaces -->
+    <color name="champagne_500">#B99A68</color>  <!-- Premium accent -->
+    <color name="terracotta_500">#B96E55</color> <!-- Editorial accent -->
+
+    <!-- Text Tokens -->
+    <color name="text_primary">#282329</color>
+    <color name="text_secondary">#756D75</color>
+    <color name="text_muted">#938B92</color>
+    <color name="text_hint">#938B92</color>
+    <color name="border_subtle">#E9E2E5</color>
+    <color name="divider_color">#E9E2E5</color>
+
+    <!-- Compatibility Aliases -->
+    <color name="warm_ivory">#FCFAF6</color>
+    <color name="espresso">#282329</color>
+    <color name="champagne">#43243D</color>      <!-- Primary action mapped to Plum 800 -->
+    <color name="champagne_dark">#B99A68</color> <!-- Premium accent -->
+    <color name="soft_beige">#F5F0E8</color>
     <color name="white">#FFFFFF</color>
-    <color name="black">#FF000000</color>
+    <color name="black">#282329</color>
 
-    <!-- Neutral & Text (Optimized for High Differentiation) -->
-    <color name="text_primary">#221C18</color>
-    <color name="text_secondary">#5C4F44</color>
-    <color name="text_hint">#8A7D73</color>
-    <color name="divider_color">#DCD2C5</color>
+    <!-- Status Colors -->
+    <color name="status_success">#267653</color>
+    <color name="status_warning">#A66B1F</color>
+    <color name="status_error">#B74747</color>
+    <color name="status_info">#3E6E91</color>
 
-    <!-- Booking Status Colors -->
-    <color name="status_pending">#D9822B</color>
-    <color name="status_pending_bg">#FFF3E0</color>
-    <color name="status_accepted">#1B5E20</color>
+    <color name="status_pending">#A66B1F</color>
+    <color name="status_pending_bg">#FFF8E1</color>
+    <color name="status_accepted">#267653</color>
     <color name="status_accepted_bg">#E8F5E9</color>
-    <color name="status_rejected">#B71C1C</color>
+    <color name="status_rejected">#B74747</color>
     <color name="status_rejected_bg">#FFEBEE</color>
-    <color name="status_cancelled">#616161</color>
-    <color name="status_cancelled_bg">#EEEEEE</color>
-    <color name="status_completed">#0D47A1</color>
+    <color name="status_cancelled">#938B92</color>
+    <color name="status_cancelled_bg">#F3E7E9</color>
+    <color name="status_completed">#3E6E91</color>
     <color name="status_completed_bg">#E3F2FD</color>
 </resources>

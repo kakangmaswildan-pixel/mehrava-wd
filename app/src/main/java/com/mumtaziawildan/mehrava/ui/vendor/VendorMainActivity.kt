@@ -37,15 +37,19 @@ class VendorMainActivity : AppCompatActivity() {
                     if (currentFragment !is VendorDashboardFragment) replaceFragment(VendorDashboardFragment())
                     true
                 }
-                R.id.nav_services -> {
+                R.id.nav_business -> {
                     if (currentFragment !is VendorServicesFragment) replaceFragment(VendorServicesFragment())
                     true
                 }
-                R.id.nav_orders -> {
+                R.id.nav_booking -> {
                     if (currentFragment !is VendorOrdersFragment) replaceFragment(VendorOrdersFragment())
                     true
                 }
-                R.id.nav_profile -> {
+                R.id.nav_crm -> {
+                    if (currentFragment !is VendorOrdersFragment) replaceFragment(VendorOrdersFragment())
+                    true
+                }
+                R.id.nav_analytics -> {
                     if (currentFragment !is VendorProfileFragment) replaceFragment(VendorProfileFragment())
                     true
                 }
@@ -55,7 +59,7 @@ class VendorMainActivity : AppCompatActivity() {
     }
 
     fun navigateToServices() {
-        binding.bottomNavigation.selectedItemId = R.id.nav_services
+        binding.bottomNavigation.selectedItemId = R.id.nav_business
     }
 
     private fun replaceFragment(fragment: Fragment) {

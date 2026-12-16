@@ -5,15 +5,19 @@
         android:icon="@drawable/ic_dashboard"
         android:title="@string/nav_dashboard" />
     <item
-        android:id="@+id/nav_services"
-        android:icon="@drawable/ic_services"
-        android:title="@string/nav_services" />
+        android:id="@+id/nav_business"
+        android:icon="@drawable/ic_business"
+        android:title="@string/nav_business" />
     <item
-        android:id="@+id/nav_orders"
+        android:id="@+id/nav_booking"
         android:icon="@drawable/ic_orders"
-        android:title="@string/nav_orders" />
+        android:title="@string/nav_booking" />
     <item
-        android:id="@+id/nav_profile"
-        android:icon="@drawable/ic_profile"
-        android:title="@string/nav_profile" />
+        android:id="@+id/nav_crm"
+        android:icon="@drawable/ic_crm"
+        android:title="@string/nav_crm" />
+    <item
+        android:id="@+id/nav_analytics"
+        android:icon="@drawable/ic_analytics"
+        android:title="@string/nav_analytics" />
 </menu>

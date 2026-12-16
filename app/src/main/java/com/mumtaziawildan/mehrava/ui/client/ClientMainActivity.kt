@@ -41,8 +41,12 @@ class ClientMainActivity : AppCompatActivity() {
                     if (currentFragment !is ExploreFragment) replaceFragment(ExploreFragment())
                     true
                 }
-                R.id.nav_orders -> {
+                R.id.nav_budget -> {
                     if (currentFragment !is ClientOrdersFragment) replaceFragment(ClientOrdersFragment())
+                    true
+                }
+                R.id.nav_favorites -> {
+                    if (currentFragment !is ExploreFragment) replaceFragment(ExploreFragment())
                     true
                 }
                 R.id.nav_profile -> {

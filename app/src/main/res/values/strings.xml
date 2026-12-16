@@ -32,12 +32,18 @@
     <!-- Navigation Client -->
     <string name="nav_home">Beranda</string>
     <string name="nav_explore">Jelajah</string>
+    <string name="nav_budget">Budget</string>
+    <string name="nav_favorites">Favorit</string>
     <string name="nav_orders">Pesanan Saya</string>
     <string name="nav_profile">Profil</string>
 
     <!-- Navigation Vendor -->
-    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_dashboard">Beranda</string>
     <string name="nav_services">Layanan</string>
+    <string name="nav_business">Bisnis</string>
+    <string name="nav_booking">Booking</string>
+    <string name="nav_crm">Pelanggan</string>
+    <string name="nav_analytics">Analitik</string>
 
     <!-- Categories -->
     <string name="cat_all">Semua</string>

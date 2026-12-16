@@ -1,18 +1,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme (Light Mode - Bright & High Contrast). -->
+    <!-- Base application theme (Mehrava Atelier Light Theme). -->
     <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/champagne</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/soft_beige</item>
-        <item name="colorOnPrimaryContainer">@color/espresso</item>
-        <item name="colorSecondary">@color/espresso</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="android:colorBackground">@color/warm_ivory</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="colorOnSurface">@color/espresso</item>
-        <item name="colorSurfaceVariant">@color/soft_beige</item>
-        <item name="colorOnSurfaceVariant">@color/espresso</item>
-        <item name="android:statusBarColor">@color/warm_ivory</item>
+        <item name="colorPrimary">@color/plum_800</item>
+        <item name="colorOnPrimary">@color/paper_0</item>
+        <item name="colorPrimaryContainer">@color/rose_100</item>
+        <item name="colorOnPrimaryContainer">@color/plum_900</item>
+        <item name="colorSecondary">@color/plum_900</item>
+        <item name="colorOnSecondary">@color/paper_0</item>
+        <item name="android:colorBackground">@color/ivory_50</item>
+        <item name="colorSurface">@color/paper_0</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/ivory_100</item>
+        <item name="colorOnSurfaceVariant">@color/text_primary</item>
+        <item name="android:statusBarColor">@color/ivory_50</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 

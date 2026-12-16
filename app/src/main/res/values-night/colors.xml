@@ -1,29 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Night Mode Colors (High Contrast Dark Theme) -->
-    <color name="warm_ivory">#121212</color>
-    <color name="espresso">#F4EFEA</color>
-    <color name="champagne">#D8BA8F</color>
-    <color name="champagne_dark">#C6A77B</color>
-    <color name="soft_beige">#221F1C</color>
-    <color name="white">#1E1B18</color>
-    <color name="black">#FFFFFFFF</color>
+    <!-- Mehrava Atelier Brand Palette (Dark Theme - Plum-black surfaces & warm off-white text) -->
+    <color name="plum_900">#1A0C17</color>       <!-- Main dark background -->
+    <color name="plum_800">#6E4166</color>       <!-- Primary action highlight on dark -->
+    <color name="plum_700">#5B3452</color>
+    <color name="rose_100">#352030</color>
+    <color name="ivory_50">#150B13</color>
+    <color name="ivory_100">#231520</color>
+    <color name="paper_0">#291926</color>        <!-- Dark card surfaces -->
+    <color name="champagne_500">#D9B885</color>  <!-- Premium accent -->
+    <color name="terracotta_500">#D98A72</color>
 
-    <!-- Neutral & Text (High Contrast on Dark) -->
-    <color name="text_primary">#F4EFEA</color>
-    <color name="text_secondary">#D0C5BD</color>
-    <color name="text_hint">#A5988F</color>
-    <color name="divider_color">#3D3631</color>
+    <!-- Text Tokens -->
+    <color name="text_primary">#F8F3F5</color>
+    <color name="text_secondary">#C2B8BF</color>
+    <color name="text_muted">#938B92</color>
+    <color name="text_hint">#938B92</color>
+    <color name="border_subtle">#3D2A38</color>
+    <color name="divider_color">#3D2A38</color>
 
-    <!-- Booking Status Colors (Dark Mode) -->
-    <color name="status_pending">#FFB74D</color>
-    <color name="status_pending_bg">#3E2723</color>
-    <color name="status_accepted">#81C784</color>
-    <color name="status_accepted_bg">#1B5E20</color>
-    <color name="status_rejected">#E57373</color>
-    <color name="status_rejected_bg">#B71C1C</color>
-    <color name="status_cancelled">#B0BEC5</color>
-    <color name="status_cancelled_bg">#37474F</color>
-    <color name="status_completed">#64B5F6</color>
-    <color name="status_completed_bg">#0D47A1</color>
+    <!-- Compatibility Aliases -->
+    <color name="warm_ivory">#150B13</color>
+    <color name="espresso">#F8F3F5</color>
+    <color name="champagne">#6E4166</color>
+    <color name="champagne_dark">#D9B885</color>
+    <color name="soft_beige">#231520</color>
+    <color name="white">#291926</color>
+    <color name="black">#FFFFFF</color>
+
+    <!-- Status Colors (Dark Theme) -->
+    <color name="status_success">#48A97C</color>
+    <color name="status_warning">#E09B3E</color>
+    <color name="status_error">#E06363</color>
+    <color name="status_info">#609EC4</color>
+
+    <color name="status_pending">#E09B3E</color>
+    <color name="status_pending_bg">#3D2A18</color>
+    <color name="status_accepted">#48A97C</color>
+    <color name="status_accepted_bg">#183D29</color>
+    <color name="status_rejected">#E06363</color>
+    <color name="status_rejected_bg">#3D1818</color>
+    <color name="status_cancelled">#938B92</color>
+    <color name="status_cancelled_bg">#352030</color>
+    <color name="status_completed">#609EC4</color>
+    <color name="status_completed_bg">#182A3D</color>
 </resources>
