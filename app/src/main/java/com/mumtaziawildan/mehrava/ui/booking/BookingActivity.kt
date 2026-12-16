@@ -7,7 +7,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.lifecycleScope
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -92,10 +91,9 @@ class BookingActivity : AppCompatActivity() {
         binding.tvVendorName.text = "Oleh: $vendorName"
         binding.tvPrice.text = CurrencyUtils.formatRupiah(servicePrice)
 
-        // Setup Real-time Autocomplete Location Search
+        // Setup Real-time Filterable Autocomplete Location Search
         LocationAutocompleteHelper.setupAutocomplete(
             context = this,
-            scope = lifecycleScope,
             autoCompleteTextView = binding.etEventLocation,
             textInputLayout = binding.tilEventLocation,
             onMapIconClicked = {

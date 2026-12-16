@@ -14,7 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -126,10 +125,9 @@ class AddEditServiceActivity : AppCompatActivity() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, Constants.CATEGORIES)
         binding.actCategory.setAdapter(adapter)
 
-        // Setup Real-time Autocomplete Location Search
+        // Setup Real-time Filterable Autocomplete Location Search
         LocationAutocompleteHelper.setupAutocomplete(
             context = this,
-            scope = lifecycleScope,
             autoCompleteTextView = binding.etLocation,
             textInputLayout = binding.tilLocation,
             onMapIconClicked = {
