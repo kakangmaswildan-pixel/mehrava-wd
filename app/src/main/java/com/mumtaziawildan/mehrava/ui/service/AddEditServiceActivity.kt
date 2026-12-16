@@ -14,6 +14,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -22,6 +23,7 @@ import com.mumtaziawildan.mehrava.databinding.ActivityAddEditServiceBinding
 import com.mumtaziawildan.mehrava.ui.map.MapPickerActivity
 import com.mumtaziawildan.mehrava.utils.AuthUiHelper
 import com.mumtaziawildan.mehrava.utils.Constants
+import com.mumtaziawildan.mehrava.utils.LocationAutocompleteHelper
 import com.mumtaziawildan.mehrava.utils.NetworkUtils
 import com.mumtaziawildan.mehrava.utils.ServiceValidator
 import com.mumtaziawildan.mehrava.viewmodel.AuthViewModel
@@ -69,7 +71,7 @@ class AddEditServiceActivity : AppCompatActivity() {
         if (result.resultCode == RESULT_OK) {
             val location = result.data?.getStringExtra("SELECTED_LOCATION")
             if (!location.isNullOrEmpty()) {
-                binding.etLocation.setText(location)
+                binding.etLocation.setText(location, false)
                 binding.etLocation.error = null
             }
         }
@@ -123,16 +125,23 @@ class AddEditServiceActivity : AppCompatActivity() {
     private fun setupCategoryDropdown() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, Constants.CATEGORIES)
         binding.actCategory.setAdapter(adapter)
+
+        // Setup Real-time Autocomplete Location Search
+        LocationAutocompleteHelper.setupAutocomplete(
+            context = this,
+            scope = lifecycleScope,
+            autoCompleteTextView = binding.etLocation,
+            textInputLayout = binding.tilLocation,
+            onMapIconClicked = {
+                val intent = Intent(this, MapPickerActivity::class.java)
+                mapPickerLauncher.launch(intent)
+            }
+        )
     }
 
     private fun setupListeners() {
         binding.btnPickPhoto.setOnClickListener {
             requestGalleryPermissionAndPickPhoto()
-        }
-
-        binding.etLocation.setOnClickListener {
-            val intent = Intent(this, MapPickerActivity::class.java)
-            mapPickerLauncher.launch(intent)
         }
 
         binding.btnSave.setOnClickListener {
@@ -237,7 +246,7 @@ class AddEditServiceActivity : AppCompatActivity() {
                         etServiceName.setText(service.name)
                         actCategory.setText(service.category, false)
                         etPrice.setText(service.price.toLong().toString())
-                        etLocation.setText(service.location)
+                        etLocation.setText(service.location, false)
                         etDescription.setText(service.description)
 
                         Glide.with(this@AddEditServiceActivity)

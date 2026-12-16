@@ -98,9 +98,10 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Location Input -->
+                <!-- Location Input with Autocomplete & Map Icon -->
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:id="@+id/til_event_location"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -108,11 +109,13 @@
                     app:endIconDrawable="@drawable/ic_location"
                     app:endIconMode="custom">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <AutoCompleteTextView
                         android:id="@+id/et_event_location"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textPostalAddress" />
+                        android:completionThreshold="2"
+                        android:inputType="textPostalAddress"
+                        tools:ignore="LabelFor" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 

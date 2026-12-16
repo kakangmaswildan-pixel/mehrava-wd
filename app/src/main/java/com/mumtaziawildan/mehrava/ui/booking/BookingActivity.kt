@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -19,6 +20,7 @@ import com.mumtaziawildan.mehrava.utils.AuthUiHelper
 import com.mumtaziawildan.mehrava.utils.BookingValidator
 import com.mumtaziawildan.mehrava.utils.CurrencyUtils
 import com.mumtaziawildan.mehrava.utils.DateUtils
+import com.mumtaziawildan.mehrava.utils.LocationAutocompleteHelper
 import com.mumtaziawildan.mehrava.viewmodel.AuthViewModel
 import com.mumtaziawildan.mehrava.viewmodel.BookingViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ViewModelFactory
@@ -46,7 +48,7 @@ class BookingActivity : AppCompatActivity() {
         if (result.resultCode == RESULT_OK) {
             val location = result.data?.getStringExtra("SELECTED_LOCATION")
             if (!location.isNullOrEmpty()) {
-                binding.etEventLocation.setText(location)
+                binding.etEventLocation.setText(location, false)
                 binding.etEventLocation.error = null
             }
         }
@@ -89,6 +91,18 @@ class BookingActivity : AppCompatActivity() {
         binding.tvServiceName.text = serviceName
         binding.tvVendorName.text = "Oleh: $vendorName"
         binding.tvPrice.text = CurrencyUtils.formatRupiah(servicePrice)
+
+        // Setup Real-time Autocomplete Location Search
+        LocationAutocompleteHelper.setupAutocomplete(
+            context = this,
+            scope = lifecycleScope,
+            autoCompleteTextView = binding.etEventLocation,
+            textInputLayout = binding.tilEventLocation,
+            onMapIconClicked = {
+                val intent = Intent(this, MapPickerActivity::class.java)
+                mapPickerLauncher.launch(intent)
+            }
+        )
     }
 
     private fun setupListeners() {
@@ -109,11 +123,6 @@ class BookingActivity : AppCompatActivity() {
             }
 
             datePicker.show(supportFragmentManager, "DATE_PICKER")
-        }
-
-        binding.etEventLocation.setOnClickListener {
-            val intent = Intent(this, MapPickerActivity::class.java)
-            mapPickerLauncher.launch(intent)
         }
 
         binding.btnSubmitBooking.setOnClickListener {
