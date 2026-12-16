@@ -19,6 +19,10 @@ android {
         buildConfigField("String", "SUPABASE_URL", "\"https://example.supabase.co\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"eyJhbGciOi...\"")
         buildConfigField("String", "SUPABASE_BUCKET", "\"wedding-bucket\"")
+
+        // Google Maps API Key placeholder from local.properties or fallback
+        val mapsApiKey = project.findProperty("MAPS_API_KEY") as? String ?: "YOUR_GOOGLE_MAPS_API_KEY"
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
     signingConfigs {

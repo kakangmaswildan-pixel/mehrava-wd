@@ -4,7 +4,9 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Address
 import android.location.Geocoder
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,6 +35,9 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
     private var selectedAddressText: String = ""
     private var currentMarker: Marker? = null
 
+    // Default fallback location (Lhokseumawe, Aceh / Indonesia)
+    private val defaultIndonesiaLocation = LatLng(5.1801, 97.1507)
+
     private val locationPermissionRequest = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -42,7 +47,8 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
                 enableUserLocation()
             }
             else -> {
-                Toast.makeText(this, "Izin lokasi ditolak", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Izin lokasi ditolak. Anda tetap dapat mengetuk peta untuk memilih lokasi.", Toast.LENGTH_LONG).show()
+                moveCameraToDefault()
             }
         }
     }
@@ -62,6 +68,10 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
             if (selectedAddressText.isNotEmpty()) {
                 val intent = Intent().apply {
                     putExtra("SELECTED_LOCATION", selectedAddressText)
+                    selectedLatLng?.let { latLng ->
+                        putExtra("LATITUDE", latLng.latitude)
+                        putExtra("LONGITUDE", latLng.longitude)
+                    }
                 }
                 setResult(RESULT_OK, intent)
                 finish()
@@ -75,6 +85,7 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
         googleMap = map
         googleMap.uiSettings.isZoomControlsEnabled = true
 
+        moveCameraToDefault()
         checkLocationPermission()
 
         googleMap.setOnMapClickListener { latLng ->
@@ -82,10 +93,20 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
         }
     }
 
+    private fun moveCameraToDefault() {
+        if (::googleMap.isInitialized && selectedLatLng == null) {
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultIndonesiaLocation, 12f))
+        }
+    }
+
     private fun checkLocationPermission() {
         if (ContextCompat.checkSelfPermission(
                 this,
                 Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_COARSE_LOCATION
             ) == PackageManager.PERMISSION_GRANTED
         ) {
             enableUserLocation()
@@ -104,8 +125,8 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
         try {
             googleMap.isMyLocationEnabled = true
             fusedLocationClient.lastLocation.addOnSuccessListener { location ->
-                location?.let {
-                    val latLng = LatLng(it.latitude, it.longitude)
+                if (location != null && selectedLatLng == null) {
+                    val latLng = LatLng(location.latitude, location.longitude)
                     googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
                 }
             }
@@ -118,9 +139,56 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
         selectedLatLng = latLng
         currentMarker?.remove()
 
-        val addressName = getAddressFromLatLng(latLng)
-        selectedAddressText = addressName
+        fetchAddressAndDisplay(latLng)
+    }
 
+    private fun fetchAddressAndDisplay(latLng: LatLng) {
+        val fallbackFormatted = String.format(Locale.US, "Lat: %.5f, Lng: %.5f", latLng.latitude, latLng.longitude)
+        
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            try {
+                val geocoder = Geocoder(this, Locale.getDefault())
+                geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1, object : Geocoder.GeocodeListener {
+                    override fun onGeocode(addresses: MutableList<Address>) {
+                        runOnUiThread {
+                            val addressName = if (addresses.isNotEmpty()) {
+                                addresses[0].getAddressLine(0) ?: fallbackFormatted
+                            } else {
+                                fallbackFormatted
+                            }
+                            updateMarkerUI(latLng, addressName)
+                        }
+                    }
+
+                    override fun onError(errorMessage: String?) {
+                        runOnUiThread {
+                            updateMarkerUI(latLng, fallbackFormatted)
+                        }
+                    }
+                })
+            } catch (_: Exception) {
+                updateMarkerUI(latLng, fallbackFormatted)
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            val addressName = try {
+                val geocoder = Geocoder(this, Locale.getDefault())
+                val addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+                if (!addresses.isNullOrEmpty()) {
+                    addresses[0].getAddressLine(0) ?: fallbackFormatted
+                } else {
+                    fallbackFormatted
+                }
+            } catch (_: Exception) {
+                fallbackFormatted
+            }
+            updateMarkerUI(latLng, addressName)
+        }
+    }
+
+    private fun updateMarkerUI(latLng: LatLng, addressName: String) {
+        selectedAddressText = addressName
+        currentMarker?.remove()
         currentMarker = googleMap.addMarker(
             MarkerOptions()
                 .position(latLng)
@@ -131,20 +199,5 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
 
         binding.tvSelectedLocation.text = addressName
         googleMap.animateCamera(CameraUpdateFactory.newLatLng(latLng))
-    }
-
-    private fun getAddressFromLatLng(latLng: LatLng): String {
-        return try {
-            val geocoder = Geocoder(this, Locale.getDefault())
-            val addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
-            if (!addresses.isNullOrEmpty()) {
-                val address = addresses[0]
-                address.getAddressLine(0) ?: String.format(Locale.US, "Lat: %.5f, Lng: %.5f", latLng.latitude, latLng.longitude)
-            } else {
-                String.format(Locale.US, "Lat: %.5f, Lng: %.5f", latLng.latitude, latLng.longitude)
-            }
-        } catch (ex: Exception) {
-            String.format(Locale.US, "Lat: %.5f, Lng: %.5f", latLng.latitude, latLng.longitude)
-        }
     }
 }
