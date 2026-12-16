@@ -89,9 +89,10 @@ dependencies {
     implementation(libs.lifecycleViewModelKtx)
     implementation(libs.lifecycleLiveDataKtx)
 
-    // Google Maps & Location
+    // Google Maps & Location & Places
     implementation(libs.playServicesMaps)
     implementation(libs.playServicesLocation)
+    implementation(libs.places)
 
     // OkHttp
     implementation(libs.okhttp)
