@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.gms.google-services")
@@ -20,9 +22,17 @@ android {
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"eyJhbGciOi...\"")
         buildConfigField("String", "SUPABASE_BUCKET", "\"wedding-bucket\"")
 
-        // Google Maps API Key placeholder from local.properties or fallback
-        val mapsApiKey = project.findProperty("MAPS_API_KEY") as? String ?: "YOUR_GOOGLE_MAPS_API_KEY"
+        val localProperties = Properties()
+        val localPropertiesFile = rootProject.file("local.properties")
+        if (localPropertiesFile.exists()) {
+            localPropertiesFile.inputStream().use { stream ->
+                localProperties.load(stream)
+            }
+        }
+
+        val mapsApiKey = localProperties.getProperty("MAPS_API_KEY") ?: "AIzaSyCsqSJvCyy2zmEIoBXVcpoA3wZ5FRFsdCg"
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+        buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
     }
 
     signingConfigs {
