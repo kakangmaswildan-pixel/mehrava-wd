@@ -3,7 +3,9 @@ package com.mumtaziawildan.mehrava.utils
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.net.Uri
+import androidx.exifinterface.media.ExifInterface
 import java.io.ByteArrayOutputStream
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -42,16 +44,44 @@ object ImageCompressor {
             BitmapFactory.decodeStream(stream, null, decodeOptions)
         } ?: throw IllegalArgumentException("Format gambar tidak dapat dibaca.")
 
-        val scaled = scaleDownIfNeeded(decoded, maxDimension)
+        val rotated = rotateIfRequired(context, imageUri, decoded)
+        val scaled = scaleDownIfNeeded(rotated, maxDimension)
         val output = ByteArrayOutputStream()
         scaled.compress(Bitmap.CompressFormat.JPEG, quality, output)
 
-        if (scaled !== decoded) {
+        if (scaled !== rotated && scaled !== decoded) {
             scaled.recycle()
+        }
+        if (rotated !== decoded) {
+            rotated.recycle()
         }
         decoded.recycle()
 
         return output.toByteArray()
+    }
+
+    private fun rotateIfRequired(context: Context, imageUri: Uri, bitmap: Bitmap): Bitmap {
+        val degrees = getRotationDegrees(context, imageUri)
+        if (degrees == 0) return bitmap
+
+        val matrix = Matrix().apply { postRotate(degrees.toFloat()) }
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+    }
+
+    private fun getRotationDegrees(context: Context, uri: Uri): Int {
+        return try {
+            context.contentResolver.openInputStream(uri)?.use { inputStream ->
+                val exif = ExifInterface(inputStream)
+                when (exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+                    ExifInterface.ORIENTATION_ROTATE_90 -> 90
+                    ExifInterface.ORIENTATION_ROTATE_180 -> 180
+                    ExifInterface.ORIENTATION_ROTATE_270 -> 270
+                    else -> 0
+                }
+            } ?: 0
+        } catch (_: Exception) {
+            0
+        }
     }
 
     internal fun calculateInSampleSize(width: Int, height: Int, maxDimension: Int): Int {
