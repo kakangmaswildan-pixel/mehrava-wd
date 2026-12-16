@@ -164,7 +164,7 @@
         android:layout_centerInParent="true"
         android:visibility="gone" />
 
-    <!-- Bottom Bar with Price & Book Button -->
+    <!-- Bottom Bar with Price & Action Buttons -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/layout_bottom_bar"
         android:layout_width="match_parent"
@@ -181,12 +181,12 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="12dp">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="12dp"
+                android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -202,22 +202,35 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/champagne_dark"
-                    android:textSize="18sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
                     tools:text="Rp 15.000.000" />
 
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_contact_whatsapp"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="@color/status_accepted_bg"
+                android:text="WhatsApp"
+                android:textColor="@color/status_accepted"
+                android:textSize="13sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="@color/status_accepted" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_book_now"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
+                android:layout_height="46dp"
                 android:backgroundTint="@color/champagne"
-                android:paddingHorizontal="24dp"
+                android:paddingHorizontal="16dp"
                 android:text="@string/book_now"
                 android:textColor="@color/white"
-                android:textSize="14sp"
-                app:cornerRadius="12dp" />
+                android:textSize="13sp"
+                app:cornerRadius="10dp" />
 
         </LinearLayout>
 

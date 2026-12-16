@@ -1,7 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Base application theme (Light Mode - Bright & High Contrast). -->
     <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Color palette customization. -->
         <item name="colorPrimary">@color/champagne</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/soft_beige</item>

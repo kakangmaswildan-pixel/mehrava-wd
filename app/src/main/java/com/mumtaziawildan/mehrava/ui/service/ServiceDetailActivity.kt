@@ -4,25 +4,33 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.Resource
 import com.mumtaziawildan.mehrava.data.model.Service
 import com.mumtaziawildan.mehrava.databinding.ActivityServiceDetailBinding
+import com.mumtaziawildan.mehrava.databinding.DialogWhatsappPreviewBinding
 import com.mumtaziawildan.mehrava.ui.booking.BookingActivity
 import com.mumtaziawildan.mehrava.utils.AuthUiHelper
 import com.mumtaziawildan.mehrava.utils.CurrencyUtils
+import com.mumtaziawildan.mehrava.utils.WhatsAppContactLauncher
+import com.mumtaziawildan.mehrava.utils.WhatsAppTemplateBuilder
+import com.mumtaziawildan.mehrava.utils.WhatsAppTemplateData
+import com.mumtaziawildan.mehrava.viewmodel.AuthViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ServiceViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ViewModelFactory
 
 class ServiceDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityServiceDetailBinding
-    private val viewModel: ServiceViewModel by viewModels { ViewModelFactory(this) }
+    private val serviceViewModel: ServiceViewModel by viewModels { ViewModelFactory(this) }
+    private val authViewModel: AuthViewModel by viewModels { ViewModelFactory(this) }
 
     private var currentService: Service? = null
 
@@ -43,8 +51,8 @@ class ServiceDetailActivity : AppCompatActivity() {
         setupListeners()
         observeViewModel()
 
-        if (savedInstanceState == null || viewModel.serviceDetail.value !is Resource.Success) {
-            viewModel.loadServiceDetail(serviceId)
+        if (savedInstanceState == null || serviceViewModel.serviceDetail.value !is Resource.Success) {
+            serviceViewModel.loadServiceDetail(serviceId)
         }
     }
 
@@ -57,6 +65,10 @@ class ServiceDetailActivity : AppCompatActivity() {
             openLocationInMaps()
         }
 
+        binding.btnContactWhatsapp.setOnClickListener {
+            showWhatsAppPreviewDialog()
+        }
+
         binding.btnBookNow.setOnClickListener {
             val service = currentService ?: return@setOnClickListener
             val intent = Intent(this, BookingActivity::class.java).apply {
@@ -67,6 +79,56 @@ class ServiceDetailActivity : AppCompatActivity() {
                 putExtra("SERVICE_PRICE", service.price)
             }
             startActivity(intent)
+        }
+    }
+
+    private fun showWhatsAppPreviewDialog() {
+        val service = currentService ?: return
+
+        // Fetch vendor profile to retrieve contact phone number without displaying raw number on public screen
+        authViewModel.loadUserProfile(service.vendorId)
+
+        authViewModel.profileState.observe(this) { resource ->
+            if (resource is Resource.Success) {
+                val vendorUser = resource.data
+                val vendorPhone = vendorUser.phone
+
+                if (vendorPhone.isBlank()) {
+                    Toast.makeText(this, "Vendor belum menyertakan nomor kontak WhatsApp", Toast.LENGTH_LONG).show()
+                    return@observe
+                }
+
+                val templateData = WhatsAppTemplateData(
+                    vendorName = service.vendorName,
+                    packageName = service.name,
+                    packagePrice = service.price,
+                    eventDate = "",
+                    eventLocation = service.location
+                )
+
+                val generatedMessage = WhatsAppTemplateBuilder.build(templateData)
+
+                // Inflate dialog
+                val dialogBinding = DialogWhatsappPreviewBinding.inflate(LayoutInflater.from(this))
+                dialogBinding.etMessagePreview.setText(generatedMessage)
+
+                val dialog = AlertDialog.Builder(this)
+                    .setView(dialogBinding.root)
+                    .create()
+
+                dialogBinding.btnCancel.setOnClickListener {
+                    dialog.dismiss()
+                }
+
+                dialogBinding.btnSendWhatsapp.setOnClickListener {
+                    val finalMessage = dialogBinding.etMessagePreview.text.toString().trim()
+                    dialog.dismiss()
+                    val launcher = WhatsAppContactLauncher(this)
+                    launcher.openWhatsApp(vendorPhone, finalMessage)
+                }
+
+                dialog.show()
+            }
         }
     }
 
@@ -89,7 +151,7 @@ class ServiceDetailActivity : AppCompatActivity() {
     }
 
     private fun observeViewModel() {
-        viewModel.serviceDetail.observe(this) { resource ->
+        serviceViewModel.serviceDetail.observe(this) { resource ->
             when (resource) {
                 is Resource.Loading -> {
                     binding.progressBar.visibility = View.VISIBLE

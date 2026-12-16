@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme for night mode. -->
+    <!-- Base application theme for night mode (High Contrast Dark). -->
     <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/champagne</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -12,6 +12,8 @@
         <item name="colorOnSurface">@color/espresso</item>
         <item name="colorSurfaceVariant">@color/soft_beige</item>
         <item name="colorOnSurfaceVariant">@color/espresso</item>
+        <item name="android:statusBarColor">@color/warm_ivory</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
     <style name="Theme.Mehrava" parent="Base.Theme.Mehrava" />
