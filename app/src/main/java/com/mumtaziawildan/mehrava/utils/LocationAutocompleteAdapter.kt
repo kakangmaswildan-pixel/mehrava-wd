@@ -2,19 +2,22 @@ package com.mumtaziawildan.mehrava.utils
 
 import android.R
 import android.content.Context
-import android.location.Geocoder
-import android.os.Build
 import android.widget.ArrayAdapter
 import android.widget.Filter
 import android.widget.Filterable
-import java.util.Locale
+import com.google.android.gms.tasks.Tasks
+import com.google.android.libraries.places.api.Places
+import com.google.android.libraries.places.api.model.AutocompleteSessionToken
+import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest
+import java.util.concurrent.TimeUnit
 
 class LocationAutocompleteAdapter(
     context: Context
 ) : ArrayAdapter<String>(context, R.layout.simple_dropdown_item_1line), Filterable {
 
     private var suggestions: List<String> = emptyList()
-    private val geocoder = Geocoder(context, Locale.getDefault())
+    private val placesClient = if (Places.isInitialized()) Places.createClient(context) else null
+    private val sessionToken = AutocompleteSessionToken.newInstance()
 
     private val indonesianCities = listOf(
         "Lhokseumawe, Aceh",
@@ -54,21 +57,30 @@ class LocationAutocompleteAdapter(
                 val query = constraint.toString().trim()
                 val list = mutableListOf<String>()
 
-                // Add matching predefined Indonesian cities
+                // Add matching predefined cities first
                 val matchingCities = indonesianCities.filter { it.contains(query, ignoreCase = true) }
                 list.addAll(matchingCities)
 
-                try {
-                    @Suppress("DEPRECATION")
-                    val addresses = geocoder.getFromLocationName(query, 5)
-                    addresses?.forEach { address ->
-                        val line = address.getAddressLine(0)
-                        if (!line.isNullOrBlank() && !list.contains(line)) {
-                            list.add(line)
+                // Query Google Places Autocomplete API
+                if (placesClient != null) {
+                    try {
+                        val request = FindAutocompletePredictionsRequest.builder()
+                            .setSessionToken(sessionToken)
+                            .setCountries("ID")
+                            .setQuery(query)
+                            .build()
+
+                        val task = placesClient.findAutocompletePredictions(request)
+                        val response = Tasks.await(task, 3, TimeUnit.SECONDS)
+                        response?.autocompletePredictions?.forEach { prediction ->
+                            val fullText = prediction.getFullText(null).toString()
+                            if (!list.contains(fullText)) {
+                                list.add(fullText)
+                            }
                         }
+                    } catch (_: Exception) {
+                        // Fallback if network or Places API fails
                     }
-                } catch (_: Exception) {
-                    // Ignore geocode exceptions gracefully
                 }
 
                 val distinctList = list.distinct()
