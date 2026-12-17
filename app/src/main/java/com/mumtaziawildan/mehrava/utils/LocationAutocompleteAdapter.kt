@@ -19,27 +19,6 @@ class LocationAutocompleteAdapter(
     private val placesClient = if (Places.isInitialized()) Places.createClient(context) else null
     private val sessionToken = AutocompleteSessionToken.newInstance()
 
-    private val indonesianCities = listOf(
-        "Lhokseumawe, Aceh",
-        "Bireuen, Aceh",
-        "Banda Aceh, Aceh",
-        "Aceh Utara, Aceh",
-        "Langsa, Aceh",
-        "Medan, Sumatera Utara",
-        "Padang, Sumatera Barat",
-        "Pekanbaru, Riau",
-        "Palembang, Sumatera Selatan",
-        "Jakarta Pusat, DKI Jakarta",
-        "Jakarta Selatan, DKI Jakarta",
-        "Bandung, Jawa Barat",
-        "Bogor, Jawa Barat",
-        "Semarang, Jawa Tengah",
-        "Yogyakarta, D.I. Yogyakarta",
-        "Surabaya, Jawa Timur",
-        "Denpasar, Bali",
-        "Makassar, Sulawesi Selatan"
-    )
-
     override fun getCount(): Int = suggestions.size
 
     override fun getItem(position: Int): String? = suggestions.getOrNull(position)
@@ -57,11 +36,7 @@ class LocationAutocompleteAdapter(
                 val query = constraint.toString().trim()
                 val list = mutableListOf<String>()
 
-                // Add matching predefined cities first
-                val matchingCities = indonesianCities.filter { it.contains(query, ignoreCase = true) }
-                list.addAll(matchingCities)
-
-                // Query Google Places Autocomplete API
+                // Query exclusively from Google Places API
                 if (placesClient != null) {
                     try {
                         val request = FindAutocompletePredictionsRequest.builder()
@@ -71,7 +46,7 @@ class LocationAutocompleteAdapter(
                             .build()
 
                         val task = placesClient.findAutocompletePredictions(request)
-                        val response = Tasks.await(task, 3, TimeUnit.SECONDS)
+                        val response = Tasks.await(task, 4, TimeUnit.SECONDS)
                         response?.autocompletePredictions?.forEach { prediction ->
                             val fullText = prediction.getFullText(null).toString()
                             if (!list.contains(fullText)) {
@@ -79,7 +54,7 @@ class LocationAutocompleteAdapter(
                             }
                         }
                     } catch (_: Exception) {
-                        // Fallback if network or Places API fails
+                        // Handle network or API exceptions silently
                     }
                 }
 
