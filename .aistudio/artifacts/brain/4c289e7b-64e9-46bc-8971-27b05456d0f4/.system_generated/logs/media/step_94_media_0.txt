@@ -1,0 +1,1356 @@
+RANCANGAN MASTER APLIKASI MEHRAVA
+Professional Wedding Marketplace — UI/UX Design, Business System & Mobile App Blueprint
+
+Master Design Specification
+ Full Redesign
+ Editorial Hybrid Design
+
+
+
+
+
+21
+
+
+
+
+
+
+
+
+
+Saya merekomendasikan MEHRAVA dirancang sebagai premium wedding marketplace yang menggabungkan pengalaman menemukan inspirasi pernikahan, menjelajahi vendor profesional, melihat katalog layanan, dan melakukan pemesanan dalam satu aplikasi.
+
+Aplikasi tidak perlu menjadi wedding planner digital. Fokus utamanya adalah mempertemukan calon pengantin dengan vendor pernikahan melalui sistem katalog, portofolio, ketersediaan, pemesanan, dan pelacakan transaksi.
+
+Rancangan ini menggunakan tiga keputusan desain utama:
+Aspek	Keputusan
+Cakupan redesign	Full — seluruh aplikasi
+Strategi	Hybrid — marketplace + social discovery + booking
+Arah visual	Editorial — premium, minimalis, elegan
+Platform	Android mobile
+Teknologi target	Kotlin, XML, Firebase
+Arsitektur	MVVM + Repository
+Transaksi	Direct bank transfer ke rekening vendor
+Pengelolaan pernikahan	Tidak termasuk wedding planning
+Prinsip utama: MEHRAVA harus terasa seperti platform wedding profesional, bukan sekadar aplikasi katalog vendor atau media sosial biasa.
+1. Konsep dan identitas produk
+1.1 Product vision
+MEHRAVA — Your Wedding, Beautifully Found
+
+MEHRAVA merupakan platform digital yang membantu calon pengantin menemukan, membandingkan, dan memesan layanan pernikahan dari berbagai vendor secara lebih mudah, terstruktur, dan transparan.
+
+Ada dua kelompok pengguna utama:
+
+
+Client / Customer
+
+Pengguna yang mencari inspirasi, menemukan vendor, melihat layanan, dan melakukan pemesanan.
+
+
+
+Vendor / Business
+
+Pelaku usaha pernikahan yang mengelola toko, layanan, katalog, portofolio, ketersediaan, dan pesanan.
+
+
+1.2 Nilai utama aplikasi
+1. Discovery: memudahkan pengguna menemukan vendor berdasarkan kategori dan lokasi.
+2. Trust: memberikan informasi vendor yang jelas dan transparan.
+3. Visual experience: menampilkan karya vendor melalui foto, video, dan moodboard.
+4. Booking: menyediakan pemesanan layanan yang terstruktur.
+5. Transaction tracking: membantu pelanggan dan vendor memantau status pembayaran.
+6. Vendor management: menyediakan fasilitas pengelolaan bisnis yang mudah digunakan.
+1.3 Model bisnis marketplace
+MEHRAVA menggunakan model marketplace dengan hubungan langsung antara pelanggan dan vendor.
+
+Alur pembayaran yang ditetapkan:
+- Pelanggan memilih layanan.
+- Pelanggan mengajukan pemesanan.
+- Vendor menerima atau menolak permintaan.
+- Pelanggan mendapatkan informasi rekening vendor.
+- Pelanggan melakukan transfer langsung ke rekening vendor.
+- Pelanggan mengunggah bukti transfer.
+- Vendor memverifikasi pembayaran.
+- Sistem memperbarui status transaksi.
+- Pelanggan dan vendor dapat memantau proses pemesanan.
+MEHRAVA berperan sebagai media penghubung dan pencatat transaksi, bukan sebagai rekening penampung dana.
+2. Sistem desain visual (Design System)
+Arah visual menggunakan pendekatan Wedding Editorial Design yang menggabungkan estetika majalah pernikahan premium dengan kemudahan penggunaan aplikasi marketplace modern.
+2.1 Identitas visual
+MEHRAVA
+YOUR WEDDING, BEAUTIFULLY FOUND
+
+Color palette
+Warm Ivory
+
+#F6F3EF
+
+Deep Ink
+
+#342D28
+
+Mocha Brown
+
+#795C49
+
+Soft Taupe
+
+#B59B83
+
+Champagne
+
+#E8DED3
+
+Muted Grey
+
+#887D73
+
+
+
+Elemen	Rekomendasi
+Background utama	#F6F3EF
+Primary text	#342D28
+Primary accent	#795C49
+Secondary accent	#B59B83
+Surface	#FFFFFF
+Border	#E8DED3
+Muted text	#887D73
+Success	#54765D
+Warning	#B58A4C
+Error	#B75C55
+2.2 Tipografi
+Gunakan kombinasi dua karakter tipografi:
+- Playfair Display / Cormorant Garamond: judul editorial, headline, dan nama koleksi.
+- Inter: navigasi, tombol, informasi produk, deskripsi, harga, dan formulir.
+Contoh hierarki:
+Elemen	Ukuran
+Hero headline	30–36 sp
+Page title	24–28 sp
+Section title	18–20 sp
+Card title	15–17 sp
+Body	14 sp
+Caption	12 sp
+Label	11–12 sp
+2.3 Karakter komponen
+- Sudut kartu: 12–18 dp.
+- Tombol utama: 12–14 dp.
+- Input: tinggi 52–56 dp.
+- Spacing menggunakan kelipatan 4 atau 8 dp.
+- Foto vendor menggunakan rasio 4:5 atau 1:1.
+- Banner editorial menggunakan rasio 16:9.
+- Ikon menggunakan gaya outline yang konsisten.
+- Animasi ringan, tidak berlebihan.
+- Hindari terlalu banyak warna, gradient, dan dekorasi.
+3. Struktur navigasi aplikasi
+MEHRAVA mempunyai dua pengalaman aplikasi berbeda berdasarkan peran pengguna, tetapi tetap menggunakan satu sistem autentikasi dan satu identitas produk.
+3.1 Navigasi Client
+Navigasi utama menggunakan lima menu di bagian bawah layar.
+MEHRAVA — Client Navigation
+5 Main Tabs
+
+Home
+
+Explore
+
+Saved
+
+Bookings
+
+Profile
+
+
+Fungsi setiap navigasi
+1. Home — halaman utama, inspirasi, rekomendasi, dan kategori.
+2. Explore — pencarian dan penjelajahan vendor.
+3. Saved — vendor, layanan, dan inspirasi yang disimpan.
+4. Bookings — seluruh aktivitas pemesanan dan transaksi.
+5. Profile — akun, preferensi, pengaturan, dan akses menjadi vendor.
+
+Mengapa menggunakan lima menu ini?
+
+Karena aktivitas utama pelanggan adalah mencari, menyimpan, memesan, dan mengelola akun. Navigasi harus membuat fungsi tersebut selalu mudah dijangkau.
+3.2 Navigasi Vendor
+Vendor mendapatkan dashboard khusus yang berbeda dari client.
+MEHRAVA — Vendor Studio
+Home
+
+Stores
+
+Catalog
+
+Orders
+
+Profile
+
+
+Fungsi setiap navigasi
+- Home: ringkasan performa dan aktivitas bisnis.
+- Stores: pengelolaan toko dan identitas bisnis.
+- Catalog: pengelolaan layanan, produk, dan paket.
+- Orders: pemesanan, konfirmasi, dan transaksi.
+- Profile: profil vendor, rekening, pengaturan, dan akun.
+
+Vendor juga dapat mengakses fitur notifikasi, pesan, kalender ketersediaan, portofolio, dan pengaturan toko dari halaman terkait.
+3.3 Peta keseluruhan navigasi
+#chatgpt-mermaid-_r_2f8_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2f8_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2f8_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2f8_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2f8_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2f8_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2f8_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2f8_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2f8_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2f8_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2f8_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2f8_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_2f8_ p{margin:0;}#chatgpt-mermaid-_r_2f8_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2f8_ .label text,#chatgpt-mermaid-_r_2f8_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ .node rect,#chatgpt-mermaid-_r_2f8_ .node circle,#chatgpt-mermaid-_r_2f8_ .node ellipse,#chatgpt-mermaid-_r_2f8_ .node polygon,#chatgpt-mermaid-_r_2f8_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .rough-node .label text,#chatgpt-mermaid-_r_2f8_ .node .label text,#chatgpt-mermaid-_r_2f8_ .image-shape .label,#chatgpt-mermaid-_r_2f8_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2f8_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .rough-node .label,#chatgpt-mermaid-_r_2f8_ .node .label,#chatgpt-mermaid-_r_2f8_ .image-shape .label,#chatgpt-mermaid-_r_2f8_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2f8_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2f8_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2f8_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2f8_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2f8_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2f8_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2f8_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2f8_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_2f8_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2f8_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2f8_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2f8_ .icon-shape,#chatgpt-mermaid-_r_2f8_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2f8_ .icon-shape p,#chatgpt-mermaid-_r_2f8_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_2f8_ .icon-shape .label rect,#chatgpt-mermaid-_r_2f8_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2f8_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2f8_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2f8_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2f8_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2f8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2f8_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2f8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2f8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2f8_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2f8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2f8_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2f8_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2f8_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2f8_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2f8_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .node rect,#chatgpt-mermaid-_r_2f8_ .node circle,#chatgpt-mermaid-_r_2f8_ .node ellipse,#chatgpt-mermaid-_r_2f8_ .node polygon,#chatgpt-mermaid-_r_2f8_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2f8_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2f8_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2f8_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2f8_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2f8_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}MEHRAVA SplashAuthenticationUser RoleClient MainVendor StudioHomeExploreSavedBookingsProfileVendor DetailService DetailBookingPaymentTransaction TrackingDashboardStoresCatalogOrdersProfileStore ManagementService ManagementBooking ManagementClientVendor
+
+
+
+
+
+4. Rancangan UI/UX Client secara lengkap
+Bagian client merupakan sisi utama marketplace. Desainnya harus memprioritaskan pengalaman visual, kemudahan pencarian, dan proses pemesanan yang sederhana.
+4.1 Splash Screen
+
+
+Komponen:
+- Logo MEHRAVA tanpa elemen visual berlebihan.
+- Background warm ivory.
+- Tagline.
+- Animasi transisi sederhana.
+Durasi tampilan hanya selama inisialisasi aplikasi dan pemeriksaan autentikasi.
+4.2 Onboarding
+
+
+
+
+10
+
+
+
+
+
+
+Onboarding terdiri dari tiga halaman:
+Halaman	Isi
+01	Discover — temukan vendor pernikahan
+02	Explore — lihat portofolio dan katalog
+03	Book — pesan layanan secara mudah
+Tombol:
+- Skip.
+- Next.
+- Get Started.
+Onboarding hanya ditampilkan ketika pengguna pertama kali membuka aplikasi.
+4.3 Authentication
+
+
+Halaman autentikasi terdiri dari:
+
+Login
+- Email.
+- Password.
+- Show/hide password.
+- Remember session.
+- Forgot password.
+- Login with Google (opsional).
+- Link registrasi.
+Register
+- Nama lengkap.
+- Email.
+- Nomor telepon.
+- Password.
+- Konfirmasi password.
+- Persetujuan syarat dan ketentuan.
+Sistem role ditetapkan setelah autentikasi. Akun pelanggan dapat mendaftarkan toko vendor tanpa perlu membuat akun pengguna terpisah.
+4.4 Home — halaman utama client
+
+
+Home harus menjadi halaman paling menarik secara visual, tetapi tetap mudah digunakan.
+
+Urutan komponennya:
+
+A. Header
+- Logo MEHRAVA.
+- Lokasi pengguna.
+- Notification icon.
+- Message icon.
+- Profile avatar.
+B. Hero editorial
+
+Headline:
+
+Make Every Wedding Detail Beautiful.
+
+Deskripsi:
+
+Discover trusted wedding professionals and find the perfect services for your special day.
+
+Tombol: Explore Vendors.
+
+C. Search bar
+
+Placeholder: Find wedding vendors, services...
+
+Fungsi:
+- Mencari vendor.
+- Mencari layanan.
+- Mencari kategori.
+- Mencari lokasi.
+D. Wedding categories
+Venue
+
+Decoration
+
+Photography
+
+MUA
+
+Catering
+
+Fashion
+
+Entertainment
+
+More
+
+
+E. Featured vendors
+
+Kartu vendor dengan:
+- Foto utama.
+- Nama vendor.
+- Kategori.
+- Lokasi.
+- Rating jika tersedia.
+- Harga mulai.
+- Favorite button.
+F. Trending inspiration
+
+Konten visual dari vendor berupa:
+- Foto dekorasi.
+- Foto prewedding.
+- Video wedding.
+- Moodboard.
+- Inspirasi tema pernikahan.
+G. Recommended for you
+
+Rekomendasi vendor berdasarkan kategori dan interaksi pengguna, tanpa memerlukan sistem kecerdasan buatan yang kompleks pada versi pertama.
+
+H. Recently viewed
+
+Menampilkan vendor yang baru dikunjungi.
+4.5 Explore — pencarian vendor
+
+
+Explore berfungsi sebagai pusat pencarian marketplace.
+
+Fitur:
+1. Search field.
+2. Category filter.
+3. Location filter.
+4. Price range.
+5. Rating filter.
+6. Sorting.
+7. List/grid view.
+8. Recent searches.
+Kategori vendor yang direkomendasikan:
+Kategori utama	Jenis layanan
+Venue & Accommodation	Gedung, hotel, outdoor venue
+Decoration	Pelaminan, dekorasi ruangan
+Photography & Videography	Fotografer, videografer
+Makeup & Beauty	MUA, hairdo, salon
+Fashion & Attire	Gaun, kebaya, jas, busana
+Catering & Food	Catering, dessert, cake
+Entertainment	Musik, MC, performer
+Wedding Accessories	Undangan, souvenir, seserahan
+Transportation	Mobil pengantin, transportasi
+Wedding Services	Penyedia layanan pernikahan lainnya
+Kategori dapat diperluas tanpa harus membuat layout baru untuk setiap jenis vendor.
+4.6 Vendor Detail — profil toko
+
+
+Halaman ini menjadi identitas profesional setiap vendor.
+
+Struktur:
+
+A. Cover section
+- Foto cover.
+- Logo atau foto profil.
+- Nama toko.
+- Kategori.
+- Lokasi.
+- Rating dan jumlah ulasan (jika tersedia).
+- Tombol Favorite.
+- Tombol Share.
+B. Informasi bisnis
+- Deskripsi vendor.
+- Pengalaman.
+- Alamat.
+- Kontak.
+- Jam operasional.
+- Lokasi Google Maps.
+C. Navigation tabs
+- Overview.
+- Services.
+- Portfolio.
+- Reviews.
+D. Featured services
+
+Daftar layanan utama yang ditawarkan.
+
+E. Portfolio showcase
+
+Menampilkan:
+- Foto.
+- Video.
+- PDF moodboard.
+- Dokumentasi pekerjaan.
+F. Location
+
+Peta dengan pin lokasi vendor yang dapat dibuka di Google Maps.
+
+G. Review
+
+Ulasan pelanggan yang benar-benar telah melakukan transaksi sesuai kebijakan verifikasi.
+
+H. Contact vendor
+
+Tombol komunikasi langsung atau pesan melalui aplikasi.
+4.7 Universal Service Detail — detail katalog
+Ini merupakan salah satu bagian paling penting dalam desain MEHRAVA.
+
+Saya merekomendasikan satu template detail layanan universal untuk seluruh kategori vendor.
+
+
+Susunan layout:
+1. Gallery foto dan video.
+2. Nama layanan.
+3. Nama toko.
+4. Kategori.
+5. Deskripsi.
+6. Harga.
+7. Variasi paket.
+8. Detail fasilitas.
+9. Informasi tambahan.
+10. Ketersediaan.
+11. Kebijakan pembatalan.
+12. Tombol Booking.
+Template menampilkan komponen secara kondisional berdasarkan jenis layanan.
+
+Contohnya:
+Jenis vendor	Data tambahan
+Fotografer	Durasi, jumlah foto, album
+MUA	Jumlah orang, jenis makeup, touch-up
+Pelaminan	Ukuran, desain, material, instalasi
+Catering	Jumlah porsi, menu, jenis prasmanan
+Venue	Kapasitas, durasi sewa, fasilitas
+Busana	Ukuran, fitting, jenis bahan
+Videografer	Durasi dokumentasi, hasil video
+Souvenir	Jumlah minimum, bahan, personalisasi
+Dengan sistem ini, satu layout tetap fleksibel untuk berbagai bisnis.
+4.8 Portfolio & Inspiration
+
+
+
+
+19
+
+
+
+
+
+
+Portofolio bukan katalog produk.
+
+Perbedaan keduanya harus jelas:
+- Catalog: layanan yang dapat dipesan beserta harga dan ketentuannya.
+- Portfolio: karya dan hasil pekerjaan vendor.
+- Inspiration: konten yang memberikan referensi visual kepada pengguna.
+Fitur:
+- Upload foto.
+- Upload video.
+- Upload PDF moodboard.
+- Caption.
+- Kategori konten.
+- Save.
+- Share.
+- Link ke toko atau layanan terkait.
+4.9 Saved / Wishlist
+Halaman untuk menyimpan:
+- Vendor favorit.
+- Layanan favorit.
+- Inspirasi favorit.
+Pengguna dapat mengelompokkan daftar simpan berdasarkan koleksi sederhana, misalnya Decoration Ideas atau Photography References.
+
+Fitur ini bukan wedding planning, melainkan fasilitas bookmark untuk memudahkan pengguna kembali menemukan konten.
+4.10 Booking — pemesanan layanan
+
+
+Booking menggunakan alur bertahap agar tidak membingungkan pengguna.
+
+Tahap 1 — Pilih layanan
+- Nama toko.
+- Nama layanan.
+- Paket.
+- Jumlah atau kuantitas.
+- Harga.
+Tahap 2 — Detail pemesanan
+- Tanggal acara.
+- Lokasi acara.
+- Alamat.
+- Catatan khusus.
+- Informasi kontak.
+Tahap 3 — Ringkasan
+- Detail layanan.
+- Tanggal.
+- Harga.
+- Biaya tambahan jika ada.
+- Total biaya.
+- Ketentuan DP/pelunasan.
+Tahap 4 — Kirim permintaan
+
+Pelanggan menyetujui ketentuan dan mengirim booking request.
+
+Tahap 5 — Menunggu respons vendor
+
+Vendor dapat menerima atau menolak permintaan.
+4.11 Availability Calendar
+
+
+Kalender ketersediaan harus sinkron dengan data vendor.
+Status tanggal	Tampilan
+Available	Normal, dapat dipilih
+Unavailable	Redup, tidak dapat dipilih
+Pending	Menunggu konfirmasi
+Booked	Sudah dipesan
+Selected	Highlight
+Aturan penting:
+- Vendor dapat menandai tanggal tidak tersedia.
+- Sistem memeriksa tanggal sebelum booking.
+- Tanggal yang sudah dikonfirmasi tidak dapat dipesan kembali untuk layanan yang memiliki batas kapasitas satu pemesanan.
+- Untuk layanan dengan kuota, kapasitas harus dikelola secara terpisah.
+- Sistem harus melakukan pemeriksaan ulang ketika permintaan booking dikirim untuk menghindari double booking.
+4.12 Payment & Transaction Tracking
+
+
+MEHRAVA menggunakan direct bank transfer.
+
+Halaman pembayaran menampilkan:
+- Nama vendor.
+- Nama pemilik rekening.
+- Nama bank.
+- Nomor rekening.
+- Jumlah pembayaran.
+- Batas waktu pembayaran.
+- Tombol salin nomor rekening.
+- Upload bukti transfer.
+Pelanggan dapat melihat status pembayaran secara real-time berdasarkan pembaruan dari vendor.
+4.13 Booking History
+
+
+Setiap pemesanan memiliki kartu transaksi dengan:
+- Booking ID.
+- Nama vendor.
+- Nama layanan.
+- Tanggal acara.
+- Total biaya.
+- Status booking.
+- Status pembayaran.
+- Tombol detail.
+Filter:
+- All.
+- Pending.
+- Confirmed.
+- In Progress.
+- Completed.
+- Cancelled.
+4.14 Transaction Detail
+Halaman ini merupakan pusat pemantauan transaksi.
+
+Menampilkan timeline:
+#chatgpt-mermaid-_r_2jf_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2jf_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2jf_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2jf_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2jf_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2jf_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2jf_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2jf_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2jf_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2jf_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2jf_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2jf_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_2jf_ p{margin:0;}#chatgpt-mermaid-_r_2jf_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2jf_ .label text,#chatgpt-mermaid-_r_2jf_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ .node rect,#chatgpt-mermaid-_r_2jf_ .node circle,#chatgpt-mermaid-_r_2jf_ .node ellipse,#chatgpt-mermaid-_r_2jf_ .node polygon,#chatgpt-mermaid-_r_2jf_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .rough-node .label text,#chatgpt-mermaid-_r_2jf_ .node .label text,#chatgpt-mermaid-_r_2jf_ .image-shape .label,#chatgpt-mermaid-_r_2jf_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2jf_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .rough-node .label,#chatgpt-mermaid-_r_2jf_ .node .label,#chatgpt-mermaid-_r_2jf_ .image-shape .label,#chatgpt-mermaid-_r_2jf_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2jf_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2jf_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2jf_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2jf_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2jf_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2jf_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2jf_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2jf_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_2jf_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2jf_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2jf_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2jf_ .icon-shape,#chatgpt-mermaid-_r_2jf_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2jf_ .icon-shape p,#chatgpt-mermaid-_r_2jf_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_2jf_ .icon-shape .label rect,#chatgpt-mermaid-_r_2jf_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2jf_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2jf_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2jf_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2jf_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2jf_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2jf_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2jf_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2jf_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2jf_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2jf_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2jf_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2jf_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2jf_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2jf_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2jf_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .node rect,#chatgpt-mermaid-_r_2jf_ .node circle,#chatgpt-mermaid-_r_2jf_ .node ellipse,#chatgpt-mermaid-_r_2jf_ .node polygon,#chatgpt-mermaid-_r_2jf_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2jf_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2jf_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2jf_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2jf_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2jf_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Booking SubmittedWaiting Vendor ResponseVendor DecisionBooking RejectedWaiting DP PaymentProof of Transfer UploadedVendor Verifies DPBooking ConfirmedWaiting Final PaymentFinal Payment UploadedVendor Verifies Final PaymentPayment CompletedService CompletedReview & RatingRejectedAccepted
+
+
+
+
+
+Status yang harus dibedakan:
+
+Booking status
+- Pending.
+- Accepted.
+- Rejected.
+- Confirmed.
+- In Progress.
+- Completed.
+- Cancelled.
+Payment status
+- Unpaid.
+- DP Pending Verification.
+- DP Paid.
+- Remaining Payment Due.
+- Final Payment Pending Verification.
+- Fully Paid.
+- Payment Rejected.
+Jangan menggabungkan kedua status tersebut karena pemesanan dapat sudah diterima tetapi pembayaran belum selesai.
+4.15 Profile Client
+
+
+Komponen:
+- Profile picture.
+- Nama pengguna.
+- Email.
+- Nomor telepon.
+- Edit profile.
+- Saved items.
+- Booking history.
+- Notifications.
+- Messages.
+- Help center.
+- Terms and conditions.
+- Privacy policy.
+- Logout.
+Tambahkan menu Open a Vendor Store untuk pengguna yang ingin bergabung sebagai vendor.
+5. Rancangan UI/UX Vendor Studio
+Vendor Studio harus mempunyai karakter lebih fungsional dibandingkan sisi pelanggan.
+
+Pengguna vendor memerlukan sistem manajemen bisnis yang cepat, terstruktur, dan mudah dipahami.
+5.1 Vendor Dashboard
+
+
+Dashboard menjadi halaman pertama vendor setelah masuk ke mode Vendor.
+
+Komponen:
+
+A. Header
+- Greeting.
+- Store selector.
+- Notification.
+- Profile.
+B. Business overview
+- Total booking.
+- Pending booking.
+- Active booking.
+- Completed booking.
+C. Payment overview
+- Total pembayaran yang telah diverifikasi.
+- DP menunggu verifikasi.
+- Pelunasan menunggu verifikasi.
+D. Recent activity
+- Booking terbaru.
+- Pembayaran terbaru.
+- Aktivitas toko.
+E. Quick actions
+- Add service.
+- Add portfolio.
+- Manage availability.
+- View orders.
+Data keuangan harus diberi keterangan yang jelas. Karena uang ditransfer langsung ke rekening vendor, angka transaksi di aplikasi merupakan catatan transaksi, bukan saldo yang dikuasai MEHRAVA.
+5.2 Multi-Store Management
+
+
+Sistem vendor harus mendukung satu akun dengan maksimal lima toko.
+
+Contoh:
+Toko	Kategori
+Toko 1	Photography
+Toko 2	Videography
+Toko 3	Decoration
+Toko 4	Makeup
+Toko 5	Fashion
+Ketentuan:
+- Maksimal lima toko per akun.
+- Setiap toko memiliki kategori utama.
+- Setiap toko mempunyai identitas sendiri.
+- Setiap toko memiliki katalog sendiri.
+- Setiap toko memiliki portofolio sendiri.
+- Setiap toko memiliki jadwal ketersediaan sendiri.
+- Setiap toko memiliki informasi rekening sendiri.
+- Setiap toko dapat dikelola secara terpisah.
+Store selector harus tersedia di bagian atas dashboard dan halaman manajemen toko.
+
+Ketika vendor memilih toko tertentu, semua data yang tampil harus mengacu pada toko aktif tersebut.
+5.3 Create New Store
+Form pembukaan toko:
+1. Store name.
+2. Main category.
+3. Business description.
+4. Store logo.
+5. Cover image.
+6. Business address.
+7. Google Maps location.
+8. Contact number.
+9. Operating hours.
+10. Bank information.
+Sistem melakukan validasi sebelum toko dipublikasikan.
+5.4 Store Management
+
+
+Fitur:
+- Edit store information.
+- Edit address.
+- Change cover.
+- Change logo.
+- Manage contact.
+- Manage operating hours.
+- Set store visibility.
+- Manage bank account.
+- Preview public store.
+5.5 Catalog Management
+
+
+Vendor dapat membuat katalog layanan secara fleksibel.
+
+Setiap layanan mempunyai:
+
+Informasi utama
+- Service name.
+- Description.
+- Category.
+- Thumbnail.
+- Gallery.
+Pricing
+- Base price.
+- Pricing type.
+- Package options.
+- Additional services.
+Booking configuration
+- Booking availability.
+- Required booking information.
+- Capacity.
+- Booking terms.
+Informasi kategori khusus
+
+Form tambahan muncul berdasarkan kategori toko yang dipilih.
+
+Contoh:
+- Fotografer mengisi durasi dan jumlah foto.
+- MUA mengisi jumlah orang dan jenis makeup.
+- Catering mengisi jumlah porsi dan menu.
+- Dekorasi mengisi ukuran dan jenis desain.
+Vendor dapat:
+- Create.
+- Read.
+- Update.
+- Delete.
+- Publish.
+- Unpublish.
+Setiap tindakan harus memiliki konfirmasi yang tepat.
+5.6 Portfolio Management
+
+
+Fitur:
+- Upload image.
+- Upload video.
+- Upload PDF.
+- Add caption.
+- Assign category.
+- Edit content.
+- Delete content.
+- Reorder portfolio.
+Konten portofolio tidak otomatis menjadi katalog layanan.
+
+Misalnya, fotografer mengunggah foto pernikahan sebagai portofolio, tetapi layanan fotografinya tetap dibuat sebagai item katalog tersendiri.
+5.7 Availability Management
+
+
+Vendor dapat:
+- Menandai tanggal tersedia.
+- Menandai tanggal tidak tersedia.
+- Mengatur jadwal per layanan.
+- Melihat jadwal pemesanan.
+- Melihat permintaan yang menunggu konfirmasi.
+Ketersediaan dapat dikelola per toko dan, bila diperlukan, per layanan.
+5.8 Order Management
+
+
+Daftar pesanan dikelompokkan berdasarkan status.
+
+Vendor dapat membuka detail pesanan untuk melihat:
+- Identitas pelanggan.
+- Layanan yang dipilih.
+- Tanggal acara.
+- Lokasi.
+- Catatan.
+- Nilai transaksi.
+- Status pembayaran.
+Tindakan:
+- Accept booking.
+- Reject booking.
+- View transaction.
+- Verify payment.
+- Update service progress.
+- Complete order.
+5.9 Payment Management
+Halaman ini memuat:
+- Informasi rekening toko.
+- DP yang menunggu verifikasi.
+- Bukti transfer.
+- Status pembayaran.
+- Sisa pembayaran.
+- Riwayat transaksi.
+Vendor wajib memeriksa pembayaran melalui bukti transfer dan rekening banknya sendiri. Sistem tidak boleh otomatis menyatakan pembayaran berhasil hanya karena pelanggan mengunggah gambar bukti transfer.
+5.10 Vendor Profile & Settings
+- Account information.
+- Store management.
+- Bank accounts.
+- Notification preferences.
+- Password and security.
+- Help center.
+- Terms and conditions.
+- Logout.
+6. Sistem komunikasi dan notifikasi
+Komunikasi merupakan bagian penting karena pelanggan dan vendor harus dapat berkoordinasi mengenai pemesanan.
+6.1 Notification Center
+Notifikasi dibagi menjadi beberapa kategori:
+Kategori	Contoh
+Booking	Permintaan diterima vendor
+Payment	Bukti pembayaran perlu diverifikasi
+Transaction	Pembayaran berhasil diverifikasi
+Message	Pesan baru
+Store	Perubahan status toko
+System	Informasi aplikasi
+Notifikasi harus memiliki:
+- Judul.
+- Deskripsi.
+- Waktu.
+- Ikon kategori.
+- Status dibaca/belum dibaca.
+- Navigasi menuju halaman terkait.
+6.2 Messaging
+
+
+Sistem pesan dapat digunakan untuk:
+- Tanya jawab sebelum booking.
+- Konfirmasi kebutuhan.
+- Diskusi detail layanan.
+- Koordinasi setelah booking.
+Fitur dasar:
+- Text message.
+- Image attachment.
+- Timestamp.
+- Read status.
+- Notification.
+Untuk versi pertama, prioritaskan komunikasi berbasis teks dan gambar. Hindari fitur yang tidak penting seperti panggilan video atau sistem konferensi.
+6.3 Dialog, popup, dan toast
+MEHRAVA harus mempunyai standar interaksi yang konsisten.
+Komponen	Penggunaan
+Confirmation dialog	Hapus katalog, batalkan booking
+Bottom sheet	Filter dan pemilihan opsi
+Success dialog	Booking berhasil dikirim
+Warning dialog	Tanggal tidak tersedia
+Error dialog	Gagal mengunggah bukti
+Toast/snackbar	Data berhasil disimpan
+Loading indicator	Proses pengambilan data
+Empty state	Belum ada data
+Contoh dialog:
+Booking Confirmation
+
+Confirm your booking?
+Your booking request will be sent to the selected vendor for confirmation.
+
+Cancel
+
+Confirm
+
+
+Contoh komposisi dialog, bukan tombol transaksi aktif.
+7. Rancangan arsitektur teknis
+Untuk implementasi Android, saya merekomendasikan arsitektur yang modular, tetapi tidak terlalu kompleks.
+7.1 Technology stack
+Komponen	Teknologi
+Language	Kotlin
+IDE	Android Studio
+UI	XML Layout
+UI components	Material Components
+Architecture	MVVM
+Navigation	Navigation Component
+Backend	Firebase
+Authentication	Firebase Authentication
+Database	Cloud Firestore
+File storage	Firebase Storage
+Push notification	Firebase Cloud Messaging
+Image loading	Coil / Glide
+Maps	Google Maps SDK
+Location	Fused Location Provider
+Async processing	Kotlin Coroutines
+Dependency injection	Hilt (opsional)
+Saya menyarankan tetap menggunakan XML karena pendekatan ini sesuai dengan arah implementasi Android yang telah dipilih.
+7.2 Arsitektur aplikasi
+#chatgpt-mermaid-_r_2m3_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2m3_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2m3_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2m3_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2m3_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2m3_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2m3_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2m3_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2m3_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2m3_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2m3_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2m3_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_2m3_ p{margin:0;}#chatgpt-mermaid-_r_2m3_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2m3_ .label text,#chatgpt-mermaid-_r_2m3_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ .node rect,#chatgpt-mermaid-_r_2m3_ .node circle,#chatgpt-mermaid-_r_2m3_ .node ellipse,#chatgpt-mermaid-_r_2m3_ .node polygon,#chatgpt-mermaid-_r_2m3_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .rough-node .label text,#chatgpt-mermaid-_r_2m3_ .node .label text,#chatgpt-mermaid-_r_2m3_ .image-shape .label,#chatgpt-mermaid-_r_2m3_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2m3_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .rough-node .label,#chatgpt-mermaid-_r_2m3_ .node .label,#chatgpt-mermaid-_r_2m3_ .image-shape .label,#chatgpt-mermaid-_r_2m3_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2m3_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2m3_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2m3_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2m3_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2m3_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2m3_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2m3_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2m3_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_2m3_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2m3_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2m3_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2m3_ .icon-shape,#chatgpt-mermaid-_r_2m3_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2m3_ .icon-shape p,#chatgpt-mermaid-_r_2m3_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_2m3_ .icon-shape .label rect,#chatgpt-mermaid-_r_2m3_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2m3_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2m3_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2m3_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2m3_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2m3_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2m3_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2m3_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2m3_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2m3_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2m3_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2m3_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2m3_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2m3_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2m3_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2m3_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .node rect,#chatgpt-mermaid-_r_2m3_ .node circle,#chatgpt-mermaid-_r_2m3_ .node ellipse,#chatgpt-mermaid-_r_2m3_ .node polygon,#chatgpt-mermaid-_r_2m3_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2m3_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2m3_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2m3_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2m3_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2m3_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Android ApplicationPresentation LayerClient ModuleVendor ModuleShared ComponentsViewModelViewModelShared ViewModelDomain / Use CasesRepository InterfacesData LayerFirebase AuthenticationCloud FirestoreFirebase StorageFirebase Cloud MessagingGoogle Maps Services
+
+
+
+
+
+Pembagian tanggung jawab:
+
+Presentation Layer
+- Activity.
+- Fragment.
+- XML layouts.
+- Adapter.
+- ViewModel.
+- UI state.
+Domain Layer
+- Business rules.
+- Use cases.
+- Booking validation.
+- Payment status rules.
+- Store limitations.
+Data Layer
+- Repository implementation.
+- Firebase data source.
+- Model mapping.
+- File upload.
+- Data synchronization.
+7.3 Struktur package
+Contoh struktur package yang direkomendasikan:
+com.mehrava.app
+│
+├── core
+│   ├── common
+│   ├── constants
+│   ├── utils
+│   ├── extensions
+│   ├── validation
+│   └── design
+│
+├── data
+│   ├── model
+│   ├── remote
+│   ├── repository
+│   └── mapper
+│
+├── domain
+│   ├── model
+│   ├── repository
+│   └── usecase
+│
+├── feature
+│   ├── auth
+│   ├── home
+│   ├── explore
+│   ├── vendor_detail
+│   ├── service_detail
+│   ├── saved
+│   ├── booking
+│   ├── payment
+│   ├── transaction
+│   ├── messaging
+│   ├── notification
+│   ├── vendor_dashboard
+│   ├── store
+│   ├── catalog
+│   ├── portfolio
+│   ├── availability
+│   └── profile
+│
+└── navigation
+
+
+Setiap feature dapat memiliki subpackage data, domain, dan presentation sesuai kebutuhan skala modul.
+7.4 Database design — Firestore
+Struktur database harus mendukung relasi client, vendor, toko, katalog, portofolio, booking, dan pembayaran.
+
+mehrava/
+│
+├── users/{userId}
+│   ├── fullName
+│   ├── email
+│   ├── phone
+│   ├── photoUrl
+│   ├── role
+│   └── createdAt
+│
+├── stores/{storeId}
+│   ├── ownerId
+│   ├── name
+│   ├── categoryId
+│   ├── description
+│   ├── logoUrl
+│   ├── coverUrl
+│   ├── address
+│   ├── latitude
+│   ├── longitude
+│   ├── bankInfo
+│   ├── status
+│   └── createdAt
+│
+├── categories/{categoryId}
+│
+├── services/{serviceId}
+│   ├── storeId
+│   ├── name
+│   ├── description
+│   ├── price
+│   ├── pricingType
+│   ├── packages
+│   ├── specifications
+│   ├── media
+│   └── status
+│
+├── portfolios/{portfolioId}
+│   ├── storeId
+│   ├── type
+│   ├── mediaUrl
+│   ├── caption
+│   └── createdAt
+│
+├── availability/{availabilityId}
+│   ├── storeId
+│   ├── serviceId
+│   ├── date
+│   ├── status
+│   └── capacity
+│
+├── bookings/{bookingId}
+│   ├── customerId
+│   ├── vendorId
+│   ├── storeId
+│   ├── serviceId
+│   ├── eventDate
+│   ├── eventLocation
+│   ├── priceSnapshot
+│   ├── bookingStatus
+│   ├── paymentStatus
+│   └── createdAt
+│
+├── payments/{paymentId}
+│   ├── bookingId
+│   ├── paymentType
+│   ├── amount
+│   ├── proofUrl
+│   ├── verificationStatus
+│   └── verifiedAt
+│
+├── reviews/{reviewId}
+│
+├── favorites/{favoriteId}
+│
+├── conversations/{conversationId}
+│
+└── notifications/{notificationId}
+
+
+
+Catatan penting database:
+- ownerId digunakan untuk mengidentifikasi pemilik toko.
+- storeId menjadi penghubung katalog dan portofolio.
+- priceSnapshot menyimpan harga ketika booking dibuat sehingga perubahan harga katalog tidak mengubah transaksi lama.
+- Informasi rekening harus disalin sebagai snapshot pada transaksi untuk menghindari perubahan rekening yang memengaruhi pesanan lama.
+- Status booking dan payment disimpan terpisah.
+- Data booking dan pembayaran harus memiliki riwayat perubahan status.
+- Dokumen yang berisi data sensitif tidak boleh dapat dibaca oleh semua pengguna.
+Untuk Firestore, gunakan subcollection untuk data yang berkembang besar, seperti pesan, riwayat status, dan notifikasi, agar dokumen induk tidak membengkak.
+7.5 Security rules dan validasi
+Keamanan tidak boleh hanya mengandalkan tampilan Android.
+
+Implementasi wajib:
+1. Pengguna hanya dapat mengubah profil miliknya.
+2. Vendor hanya dapat mengubah toko miliknya.
+3. Vendor tidak boleh mengubah booking milik vendor lain.
+4. Client tidak boleh memverifikasi pembayaran.
+5. Hanya vendor pemilik transaksi yang dapat melakukan verifikasi pembayaran.
+6. Bukti transfer hanya dapat diakses pihak yang berwenang.
+7. Batas lima toko divalidasi melalui backend tepercaya.
+8. Status transaksi hanya dapat berubah mengikuti alur yang sah.
+9. Harga booking harus diambil dan divalidasi ulang dari sumber data yang tepercaya.
+10. Operasi penting harus menggunakan transaksi atomik atau backend tepercaya.
+Rekomendasi: gunakan Firebase Cloud Functions untuk validasi booking, batas toko, pembaruan status sensitif, dan pencegahan double booking. Jangan memberikan hak istimewa administratif kepada aplikasi Android.
+8. Alur bisnis end-to-end
+Bagian ini menentukan apakah seluruh desain benar-benar dapat bekerja sebagai marketplace.
+8.1 Alur pelanggan
+#chatgpt-mermaid-_r_2mi_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2mi_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2mi_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2mi_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2mi_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2mi_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2mi_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2mi_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2mi_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2mi_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mi_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mi_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_2mi_ p{margin:0;}#chatgpt-mermaid-_r_2mi_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2mi_ .label text,#chatgpt-mermaid-_r_2mi_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ .node rect,#chatgpt-mermaid-_r_2mi_ .node circle,#chatgpt-mermaid-_r_2mi_ .node ellipse,#chatgpt-mermaid-_r_2mi_ .node polygon,#chatgpt-mermaid-_r_2mi_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .rough-node .label text,#chatgpt-mermaid-_r_2mi_ .node .label text,#chatgpt-mermaid-_r_2mi_ .image-shape .label,#chatgpt-mermaid-_r_2mi_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2mi_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .rough-node .label,#chatgpt-mermaid-_r_2mi_ .node .label,#chatgpt-mermaid-_r_2mi_ .image-shape .label,#chatgpt-mermaid-_r_2mi_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2mi_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2mi_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mi_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mi_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2mi_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2mi_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2mi_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2mi_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_2mi_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2mi_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mi_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2mi_ .icon-shape,#chatgpt-mermaid-_r_2mi_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2mi_ .icon-shape p,#chatgpt-mermaid-_r_2mi_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_2mi_ .icon-shape .label rect,#chatgpt-mermaid-_r_2mi_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2mi_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2mi_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2mi_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2mi_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2mi_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2mi_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2mi_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2mi_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mi_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2mi_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mi_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2mi_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2mi_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2mi_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2mi_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .node rect,#chatgpt-mermaid-_r_2mi_ .node circle,#chatgpt-mermaid-_r_2mi_ .node ellipse,#chatgpt-mermaid-_r_2mi_ .node polygon,#chatgpt-mermaid-_r_2mi_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2mi_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2mi_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2mi_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2mi_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mi_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Open MEHRAVALogin / RegisterHomeExplore VendorVendor DetailChoose ServiceSelect PackageCheck AvailabilityFill Booking InformationSubmit RequestWait Vendor ApprovalApproved?RejectedTransfer DPUpload ProofWait VerificationBooking ConfirmedComplete Remaining PaymentService CompletedSubmit ReviewNoYes
+
+
+
+
+
+8.2 Alur vendor
+#chatgpt-mermaid-_r_2mp_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_2mp_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2mp_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_2mp_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_2mp_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_2mp_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_2mp_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_2mp_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_2mp_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_2mp_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mp_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mp_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_2mp_ p{margin:0;}#chatgpt-mermaid-_r_2mp_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_2mp_ .label text,#chatgpt-mermaid-_r_2mp_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ .node rect,#chatgpt-mermaid-_r_2mp_ .node circle,#chatgpt-mermaid-_r_2mp_ .node ellipse,#chatgpt-mermaid-_r_2mp_ .node polygon,#chatgpt-mermaid-_r_2mp_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .rough-node .label text,#chatgpt-mermaid-_r_2mp_ .node .label text,#chatgpt-mermaid-_r_2mp_ .image-shape .label,#chatgpt-mermaid-_r_2mp_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_2mp_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .rough-node .label,#chatgpt-mermaid-_r_2mp_ .node .label,#chatgpt-mermaid-_r_2mp_ .image-shape .label,#chatgpt-mermaid-_r_2mp_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_2mp_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_2mp_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mp_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mp_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_2mp_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2mp_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2mp_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2mp_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_2mp_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_2mp_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_2mp_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_2mp_ .icon-shape,#chatgpt-mermaid-_r_2mp_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_2mp_ .icon-shape p,#chatgpt-mermaid-_r_2mp_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_2mp_ .icon-shape .label rect,#chatgpt-mermaid-_r_2mp_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_2mp_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_2mp_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_2mp_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_2mp_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_2mp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_2mp_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_2mp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_2mp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mp_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_2mp_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_2mp_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2mp_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_2mp_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_2mp_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_2mp_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .node rect,#chatgpt-mermaid-_r_2mp_ .node circle,#chatgpt-mermaid-_r_2mp_ .node ellipse,#chatgpt-mermaid-_r_2mp_ .node polygon,#chatgpt-mermaid-_r_2mp_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_2mp_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_2mp_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_2mp_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_2mp_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_2mp_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Vendor LoginVendor DashboardSelect StoreManage CatalogManage PortfolioManage AvailabilityReceive BookingReview RequestAccept?Reject BookingWait DPCheck Transfer ProofPayment Valid?Reject Payment ProofVerify DPConfirm BookingDeliver ServiceVerify Final PaymentComplete OrderNoYesNoYes
+
+
+
+
+
+8.3 Aturan DP dan pelunasan
+Sistem pembayaran harus mendukung ketentuan yang dapat ditentukan oleh vendor.
+
+Contoh:
+Komponen	Nilai
+Total layanan	Rp5.000.000
+DP	30%
+Pembayaran DP	Rp1.500.000
+Pelunasan	Rp3.500.000
+Perhitungan:
+\[
+DP = Total \times PersentaseDP
+\]
+
+\[
+Pelunasan = Total - DP
+\]
+
+Vendor harus dapat mengatur:
+- Persentase atau nominal DP.
+- Tenggat pembayaran.
+- Tenggat pelunasan.
+- Ketentuan pembatalan.
+- Ketentuan pengembalian dana.
+Jika pelanggan membayar DP secara langsung ke vendor, MEHRAVA mencatat pembayaran tersebut berdasarkan proses verifikasi. MEHRAVA tidak boleh mengklaim bahwa dana sudah diterima hanya berdasarkan status unggah bukti.
+8.4 Mekanisme pembatalan
+Buat kebijakan pembatalan yang jelas.
+
+Contoh:
+- Sebelum vendor menerima booking: pelanggan dapat membatalkan permintaan.
+- Setelah diterima: pembatalan mengikuti ketentuan vendor.
+- Setelah DP: refund mengikuti perjanjian yang disepakati.
+- Setelah layanan selesai: transaksi tidak dapat dibatalkan.
+Setiap transaksi sebaiknya memiliki dokumen kesepakatan yang dapat dilihat pelanggan dan vendor, berisi layanan, harga, jadwal, DP, pelunasan, dan kebijakan pembatalan.
+9. Struktur halaman dan daftar screen
+Berikut daftar halaman yang harus menjadi acuan desain dan implementasi.
+Modul	Screen	Prioritas
+Authentication	Splash	P0
+Authentication	Onboarding	P1
+Authentication	Login	P0
+Authentication	Register	P0
+Client	Home	P0
+Client	Explore	P0
+Client	Search Results	P0
+Client	Filter	P1
+Client	Vendor Detail	P0
+Client	Service Detail	P0
+Client	Portfolio Viewer	P1
+Client	Saved	P1
+Client	Booking Form	P0
+Client	Availability Calendar	P0
+Client	Booking Summary	P0
+Client	Payment	P0
+Client	Payment Proof	P0
+Client	Booking History	P0
+Client	Transaction Detail	P0
+Client	Profile	P0
+Shared	Messages	P1
+Shared	Notifications	P1
+Vendor	Dashboard	P0
+Vendor	Store List	P0
+Vendor	Create Store	P0
+Vendor	Store Detail/Edit	P0
+Vendor	Catalog List	P0
+Vendor	Add/Edit Service	P0
+Vendor	Portfolio Management	P1
+Vendor	Availability Management	P0
+Vendor	Booking Management	P0
+Vendor	Booking Detail	P0
+Vendor	Payment Verification	P0
+Vendor	Bank Account	P0
+Vendor	Profile & Settings	P0
+P0 berarti harus tersedia untuk MVP marketplace yang berfungsi. P1 merupakan fitur lanjutan yang tetap masuk dalam rancangan penuh.
+10. Standar UX profesional
+Aplikasi yang bagus bukan hanya mempunyai tampilan menarik. Setiap interaksi harus mudah dipahami dan memiliki respons yang jelas.
+
+Berikut standar yang harus diterapkan.
+10.1 Konsistensi antarmuka
+- Header memiliki struktur konsisten.
+- Tombol utama selalu memiliki warna yang sama.
+- Formulir menggunakan pola yang sama.
+- Ikon tidak berubah gaya antarhalaman.
+- Status transaksi menggunakan warna dan label konsisten.
+- Setiap halaman memiliki hierarki visual yang jelas.
+10.2 Loading, error, dan empty state
+
+
+Loading State
+
+Skeleton loading ketika data sedang dimuat.
+
+
+
+Empty State
+
+Ilustrasi dan pesan ketika data belum tersedia.
+
+
+
+Error State
+
+Informasi kesalahan dan tindakan untuk mencoba kembali.
+
+
+
+Success State
+
+Konfirmasi ketika tindakan berhasil.
+
+
+10.3 Accessibility
+- Ukuran teks dapat dibaca.
+- Kontras warna mencukupi.
+- Tombol memiliki area sentuh yang nyaman.
+- Gambar memiliki deskripsi alternatif yang relevan.
+- Tidak menggunakan warna sebagai satu-satunya penanda status.
+- Mendukung ukuran layar Android yang berbeda.
+- Formulir memiliki pesan validasi yang jelas.
+10.4 Performance
+- Gunakan pagination pada daftar vendor.
+- Kompres foto sebelum upload.
+- Gunakan thumbnail untuk galeri.
+- Terapkan caching gambar.
+- Hindari listener Firestore yang tidak diperlukan.
+- Gunakan pagination untuk pesan dan transaksi.
+- Jangan memuat seluruh portofolio sekaligus.
+- Sediakan fallback ketika koneksi internet terputus.
+11. Rencana implementasi pengembangan
+Saya menyarankan pengembangan dilakukan bertahap, meskipun rancangan produk mencakup keseluruhan aplikasi.
+Development roadmap
+1. Phase 1 — Foundation & Design System
+   - Project structure.
+   - Authentication.
+   - Theme dan typography.
+   - Color palette.
+   - Navigation.
+   - Shared components.
+2. Phase 2 — Client Marketplace
+   - Home.
+   - Explore.
+   - Search.
+   - Vendor detail.
+   - Service detail.
+   - Portfolio.
+   - Saved.
+3. Phase 3 — Vendor Studio
+   - Dashboard.
+   - Multi-store.
+   - Store management.
+   - Catalog CRUD.
+   - Portfolio management.
+   - Availability.
+4. Phase 4 — Booking & Transactions
+   - Booking request.
+   - Calendar validation.
+   - Vendor approval.
+   - DP.
+   - Payment verification.
+   - Pelunasan.
+   - Transaction tracking.
+5. Phase 5 — Communication & Integration
+   - Messaging.
+   - Notifications.
+   - Google Maps.
+   - Firebase integration.
+   - Security rules.
+6. Phase 6 — Testing & Release
+   - Functional testing.
+   - UI testing.
+   - Security testing.
+   - End-to-end testing.
+   - Performance optimization.
+   - Release preparation.
+
+11.1 Strategi pengujian
+Setiap modul harus diuji secara mandiri dan terintegrasi.
+Area	Skenario pengujian
+Authentication	Login, register, logout
+Authorization	Pembatasan akses client/vendor
+Store	Maksimal lima toko per akun
+Catalog	CRUD dan validasi harga
+Portfolio	Upload foto, video, PDF
+Availability	Pencegahan double booking
+Booking	Permintaan, penerimaan, penolakan
+Payment	Upload dan verifikasi bukti
+Transaction	Konsistensi status transaksi
+Maps	Akurasi koordinat
+Notification	Pengiriman dan navigasi
+Security	Akses data antar-pengguna
+12. Prioritas produk: MVP dan pengembangan lanjutan
+Walaupun desain mencakup seluruh fitur, tidak semua fitur harus dikembangkan sekaligus.
+Fitur	MVP	Pengembangan lanjutan
+Authentication	Wajib	
+Client Home	Wajib	
+Explore Vendor	Wajib	
+Vendor Detail	Wajib	
+Universal Catalog	Wajib	
+Vendor Dashboard	Wajib	
+Multi-Store	Wajib	
+Booking	Wajib	
+Availability	Wajib	
+Direct Transfer	Wajib	
+Transaction Tracking	Wajib	
+Portfolio	Wajib	
+Messaging		Lanjutan
+Review & Rating		Lanjutan
+Advanced Recommendation		Lanjutan
+Advanced Analytics		Lanjutan
+Satu hal yang penting: MVP bukan berarti hanya membuat tampilan. Fitur inti harus benar-benar terhubung dengan Firebase dan memiliki alur bisnis yang berfungsi.
+13. Rekomendasi keputusan desain final
+Dari keseluruhan rancangan, ada beberapa keputusan yang harus dijadikan standar agar pengembangan MEHRAVA tidak mengalami perubahan arsitektur berulang kali.
+Komponen	Keputusan final
+Produk	MEHRAVA Wedding Marketplace
+Target pengguna	Client dan Vendor
+Desain	Editorial Hybrid
+Redesign	Seluruh aplikasi
+Navigation Client	Home, Explore, Saved, Bookings, Profile
+Navigation Vendor	Home, Stores, Catalog, Orders, Profile
+Account	Satu akun dengan role dan akses vendor
+Multi-store	Maksimal lima toko per akun
+Catalog	Satu universal layout
+Portfolio	Terpisah dari katalog
+Booking	Request dan vendor approval
+Availability	Kalender dinamis
+Payment	Direct bank transfer
+Transaction	DP dan pelunasan
+Tracking	Booking status dan payment status terpisah
+Backend	Firebase
+UI Android	Kotlin XML
+Architecture	MVVM + Repository
+13.1 Gambaran hasil akhir yang dituju
+
+
+Client Experience
+
+Premium, visual, inspiratif, dan sederhana untuk menemukan layanan pernikahan.
+
+
+
+Vendor Experience
+
+Profesional, informatif, dan efisien untuk mengelola bisnis dan pesanan.
+
+
+
+Marketplace Experience
+
+Katalog universal yang fleksibel untuk seluruh jenis vendor.
+
+
+
+Transaction Experience
+
+Pemesanan, pembayaran, dan pelacakan transaksi yang transparan.
+
+
+13.2 Hal yang tidak boleh dikompromikan
+Ada lima prinsip yang menurut saya harus dipertahankan sepanjang pengembangan:
+1. Client-first experience: pengalaman pelanggan harus tetap sederhana dan menarik. Jangan membuatnya terasa seperti aplikasi administrasi.
+2. Universal vendor system: semua jenis vendor harus dapat menggunakan struktur toko dan katalog yang sama tanpa membuat layout khusus untuk masing-masing kategori.
+3. Clear business separation: konten inspirasi, portofolio, katalog, dan transaksi tidak boleh tercampur.
+4. Reliable transaction: status pembayaran harus berdasarkan verifikasi, bukan sekadar unggah bukti transfer.
+5. Consistent editorial identity: seluruh halaman harus memiliki identitas visual yang sama, baik client maupun vendor.
+14. Tahap selanjutnya: menjadikan rancangan sebagai blueprint implementasi
+Saya merekomendasikan kita tidak langsung menulis kode seluruh aplikasi. Lebih baik mengunci desain dan spesifikasi teknis terlebih dahulu agar hasil akhirnya tidak perlu dirombak berulang kali.
+
+Urutan pengerjaan yang paling tepat:
+MEHRAVA Design & Development Blueprint
+1. Tahap 1
+   Complete UI/UX Screen Specification
+   
+   Desain detail setiap halaman, komponen, ukuran, posisi, navigasi, dan interaksi. Mencakup seluruh halaman client dan vendor.
+2. Tahap 2
+   Design System & XML Component Blueprint
+   
+   Spesifikasi warna, typography, dimens, drawable, reusable XML layouts, RecyclerView, dan Material Components.
+3. Tahap 3 — Firebase & Database Blueprint
+   
+   Firestore schema, collection relationships, Storage structure, security rules, dan Cloud Functions.
+4. Tahap 4 — Business Logic Specification
+   
+   Seluruh mekanisme multi-store, katalog, availability, booking, DP, pelunasan, dan verifikasi transaksi.
+5. Tahap 5 — Android Development Prompt
+   
+   Prompt implementasi bertahap untuk Android Studio dengan Kotlin XML, MVVM, dan Firebase, disertai kriteria pengujian setiap fase.
+
+Rekomendasi saya: mulai dari Tahap 1, yaitu membuat spesifikasi visual dan interaksi seluruh screen MEHRAVA secara rinci. Jangan mulai dari coding dashboard atau database sebelum pola UI dan alur navigasinya benar-benar terkunci.
+
+Dengan pendekatan ini, MEHRAVA dapat berkembang menjadi marketplace pernikahan yang konsisten, profesional, mudah dikembangkan, dan siap menjadi produk Android yang sesungguhnya.

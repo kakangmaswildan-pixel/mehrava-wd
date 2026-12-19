@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mehrava_bg">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/dividerBottomVendor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/space_xl">
+
+            <!-- Hero Cover + Store Profile Icon -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="240dp">
+
+                <ImageView
+                    android:id="@+id/ivCover"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:contentDescription="@string/store_detail"
+                    android:focusable="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_hero_wedding" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp"
+                    android:background="@drawable/bg_top_scrim" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hero_scrim" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_md">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivLogo"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:background="@color/mehrava_surface"
+                        android:clickable="true"
+                        android:contentDescription="@string/store_profile_icon"
+                        android:focusable="true"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_launcher_monogram"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Mehrava.Circle"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="2dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvStoreName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/playfair_display"
+                            android:textColor="@color/white"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStoreMeta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                            android:textColor="@color/mehrava_primary_container" />
+
+                        <TextView
+                            android:id="@+id/tvStoreTagline"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                            android:textColor="@color/white"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Sleek Gold-Bordered Promotion Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPromoBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_md"
+                android:layout_marginTop="@dimen/space_md"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/mehrava_surface"
+                app:cardCornerRadius="@dimen/radius_card"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/mehrava_primary"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/framePromoImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="128dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:id="@+id/ivPromoBanner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="true"
+                            android:contentDescription="@string/store_promo_banner"
+                            android:focusable="true"
+                            android:scaleType="centerCrop" />
+
+                        <TextView
+                            android:id="@+id/tvPromoBadgeOverlay"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:layout_margin="@dimen/space_sm"
+                            android:background="@drawable/bg_status_badge"
+                            android:backgroundTint="@color/mehrava_primary"
+                            android:paddingHorizontal="@dimen/space_xs"
+                            android:paddingVertical="4dp"
+                            android:textAppearance="@style/TextAppearance.Mehrava.Badge"
+                            android:textColor="@color/mehrava_on_primary" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:id="@+id/tvPromoBadgeInline"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_xs"
+                            android:background="@drawable/bg_status_badge"
+                            android:backgroundTint="@color/mehrava_primary_container"
+                            android:paddingHorizontal="@dimen/space_xs"
+                            android:paddingVertical="3dp"
+                            android:textAppearance="@style/TextAppearance.Mehrava.Badge"
+                            android:textColor="@color/mehrava_on_primary_container"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvPromoHeadline"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.Mehrava.SectionTitle"
+                                    android:textSize="16sp" />
+
+                                <TextView
+                                    android:id="@+id/tvPromoDescription"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="3"
+                                    android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                                    android:textSize="13sp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnClaimPromoWa"
+                                style="@style/Widget.Mehrava.Button.Outlined"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_sm"
+                                android:minHeight="@dimen/touch_target_min"
+                                android:paddingHorizontal="@dimen/space_sm"
+                                android:text="@string/promo_ask_short"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 4-Tab Bar with Clean Hairline -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@color/mehrava_surface"
+                app:tabIndicatorColor="@color/mehrava_primary"
+                app:tabIndicatorHeight="2dp"
+                app:tabMode="fixed"
+                app:tabSelectedTextColor="@color/mehrava_primary"
+                app:tabTextColor="@color/mehrava_text_secondary">
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vendor_tab_profile" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vendor_tab_catalog" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vendor_tab_gallery" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vendor_tab_reviews" />
+            </com.google.android.material.tabs.TabLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/mehrava_border" />
+
+            <!-- Tab 0: Clean Editorial Vendor Profile (Flat Hairline Sections) -->
+            <LinearLayout
+                android:id="@+id/sectionOverview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <!-- Unified Subtle Stats Strip -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/mehrava_surface_subtle"
+                    app:cardCornerRadius="@dimen/radius_card"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/mehrava_border"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingVertical="@dimen/space_sm">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvStatRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                                android:textColor="@color/mehrava_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/store_stat_rating"
+                                android:textAppearance="@style/TextAppearance.Mehrava.Caption" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="28dp"
+                            android:background="@color/mehrava_border" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvStatCompleted"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                                android:textColor="@color/mehrava_text_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/store_stat_completed"
+                                android:textAppearance="@style/TextAppearance.Mehrava.Caption" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="28dp"
+                            android:background="@color/mehrava_border" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvStatCatalog"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                                android:textColor="@color/mehrava_text_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/store_stat_catalog"
+                                android:textAppearance="@style/TextAppearance.Mehrava.Caption" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="28dp"
+                            android:background="@color/mehrava_border" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvStatSince"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                                android:textColor="@color/mehrava_text_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="@string/store_stat_since"
+                                android:textAppearance="@style/TextAppearance.Mehrava.Caption" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Section 1: About Vendor (Flat Typographic Section) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/vendor_profile_section_title"
+                    android:textAppearance="@style/TextAppearance.Mehrava.SectionTitle"
+                    android:textSize="18sp" />
+
+                <LinearLayout
+                    android:id="@+id/rowOwnerExperience"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvOwnerInfo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvExperienceBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_xs"
+                        android:background="@drawable/bg_status_badge"
+                        android:backgroundTint="@color/mehrava_primary_container"
+                        android:paddingHorizontal="@dimen/space_xs"
+                        android:paddingVertical="4dp"
+                        android:textAppearance="@style/TextAppearance.Mehrava.Badge"
+                        android:textColor="@color/mehrava_on_primary_container"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:lineSpacingExtra="4dp"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                    android:textColor="@color/mehrava_text_primary" />
+
+                <TextView
+                    android:id="@+id/tvFacilitiesLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="@string/store_facilities"
+                    android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvFacilities"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="@string/operating_hours"
+                    android:textAppearance="@style/TextAppearance.Mehrava.CardTitle" />
+
+                <TextView
+                    android:id="@+id/tvHours"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Body" />
+
+                <TextView
+                    android:id="@+id/tvMinLeadTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                    android:textColor="@color/mehrava_primary" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="@dimen/space_lg"
+                    android:background="@color/mehrava_border" />
+
+                <!-- Section 2: Studio Location & Service Area -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/location"
+                    android:textAppearance="@style/TextAppearance.Mehrava.SectionTitle"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                    android:textColor="@color/mehrava_text_primary" />
+
+                <LinearLayout
+                    android:id="@+id/tvServiceAreaRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/store_service_area"
+                        android:textAppearance="@style/TextAppearance.Mehrava.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/tvServiceArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/TextAppearance.Mehrava.Body" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenMaps"
+                    style="@style/Widget.Mehrava.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:text="@string/open_in_maps"
+                    app:icon="@drawable/ic_location" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="@dimen/space_lg"
+                    android:background="@color/mehrava_border" />
+
+                <!-- Section 3: CS WhatsApp & Social Media -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vendor_social_section"
+                    android:textAppearance="@style/TextAppearance.Mehrava.SectionTitle"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardCsWhatsapp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/mehrava_primary_container"
+                    app:cardCornerRadius="@dimen/radius_card"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/mehrava_outline"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vendor_cs_whatsapp_title"
+                            android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                            android:textColor="@color/mehrava_on_primary_container" />
+
+                        <TextView
+                            android:id="@+id/tvCsWaSubtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/vendor_cs_whatsapp_subtitle"
+                            android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                            android:textColor="@color/mehrava_on_primary_container" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWhatsapp"
+                            style="@style/Widget.Mehrava.Button.Primary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:text="@string/vendor_cs_whatsapp_cta"
+                            app:icon="@drawable/ic_chat" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRequestQuotation"
+                            style="@style/Widget.Mehrava.Button.Outlined"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:text="@string/quotation_request_cta"
+                            app:icon="@drawable/ic_orders" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Compact Paired Social Pills (2 Columns, Adaptive Width) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnInstagram"
+                        style="@style/Widget.Mehrava.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_photo_library" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTiktok"
+                        style="@style/Widget.Mehrava.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_link" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFacebook"
+                        style="@style/Widget.Mehrava.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_link" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnWebsite"
+                        style="@style/Widget.Mehrava.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_link" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEmail"
+                        style="@style/Widget.Mehrava.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_xs"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_email" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnContact"
+                        style="@style/Widget.Mehrava.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_call" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvNoSocialHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/vendor_no_social_hint"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvVerifiedBankBadge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:background="@drawable/bg_status_badge"
+                    android:backgroundTint="@color/status_accepted_bg"
+                    android:paddingHorizontal="@dimen/space_sm"
+                    android:paddingVertical="@dimen/space_xs"
+                    android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                    android:textColor="@color/status_accepted"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Tab 1: Catalog -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddCatalogInStore"
+                style="@style/Widget.Mehrava.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_md"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/store_add_catalog"
+                android:visibility="gone"
+                app:icon="@drawable/ic_add" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvStoreServices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:padding="@dimen/space_sm"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvServicesEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_2xl"
+                android:text="@string/store_services_empty"
+                android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                android:visibility="gone" />
+
+            <!-- Tab 2: Vendor Gallery -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnManageGalleryInStore"
+                style="@style/Widget.Mehrava.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/space_md"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/vendor_manage_gallery"
+                android:visibility="gone"
+                app:icon="@drawable/ic_photo_library" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvStorePortfolio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:padding="@dimen/space_sm"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvPortfolioEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_2xl"
+                android:text="@string/store_portfolio_empty"
+                android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                android:visibility="gone" />
+
+            <!-- Tab 3: Reviews -->
+            <LinearLayout
+                android:id="@+id/containerReviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvReviewsEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/space_2xl"
+                android:text="@string/reviews_empty"
+                android:textAppearance="@style/TextAppearance.Mehrava.Body"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <View
+        android:id="@+id/dividerBottomVendor"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/mehrava_border"
+        app:layout_constraintBottom_toTopOf="@id/bottomVendorBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Sticky Clean Bottom Action Bar -->
+    <LinearLayout
+        android:id="@+id/bottomVendorBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/mehrava_surface"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/space_md"
+        android:paddingVertical="@dimen/space_sm"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBottomCatalog"
+            style="@style/Widget.Mehrava.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:layout_weight="1"
+            android:text="@string/vendor_view_catalog_cta"
+            app:icon="@drawable/ic_store" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBottomWhatsapp"
+            style="@style/Widget.Mehrava.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.2"
+            android:text="@string/vendor_cs_whatsapp_cta"
+            app:icon="@drawable/ic_chat" />
+    </LinearLayout>
+
+    <!-- Top Floating Action Bar -->
+    <LinearLayout
+        android:id="@+id/topOverlayBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_xs"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_avatar_circle"
+            android:backgroundTint="@color/mehrava_scrim_dark"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnEditStore"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:background="@drawable/bg_avatar_circle"
+            android:backgroundTint="@color/mehrava_scrim_dark"
+            android:contentDescription="@string/edit_store"
+            android:padding="12dp"
+            android:src="@drawable/ic_edit"
+            android:visibility="gone"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/btnFavorite"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:background="@drawable/bg_avatar_circle"
+            android:backgroundTint="@color/mehrava_scrim_dark"
+            android:contentDescription="@string/save_favorite"
+            android:padding="12dp"
+            android:src="@drawable/ic_heart_outline"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/btnShare"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_avatar_circle"
+            android:backgroundTint="@color/mehrava_scrim_dark"
+            android:contentDescription="@string/share"
+            android:padding="12dp"
+            android:src="@drawable/ic_share"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:indeterminateTint="@color/mehrava_primary"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@+id/errorState"
+        layout="@layout/layout_error_state"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/mehrava_bg"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

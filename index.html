@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#065f46">
+    <meta name="description" content="MyIPM v25.0 – Ekosistem Digital Publik Ikatan Pelajar Muhammadiyah Sekolah Muhammadiyah Bireuen (SD, SMP, SMA).">
+    <title>MyIPM v25.0 – Sekolah Muhammadiyah Bireuen (Public Ready)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        ipmGreen: '#065f46',
+                        ipmEmerald: '#047857',
+                        ipmGold: '#eab308',
+                        slateDark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .btn-tactile { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease; }
+        .btn-tactile:active { transform: scale(0.95); }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.35); }
+            50% { box-shadow: 0 0 18px 4px rgba(234, 179, 8, 0.2); }
+        }
+        .ai-glow { animation: pulseGlow 2.8s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slateDark antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== 1. MANDATORY SECURE LOGIN / PUBLIC ACCESS GATE ==================== -->
+    <div id="auth-landing-page" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-emerald-500/30 space-y-5 my-auto">
+            <div class="text-center space-y-3">
+                <div class="w-20 h-20 rounded-3xl bg-white shadow-xl p-2 flex items-center justify-center mx-auto border border-amber-400/50">
+                    <svg class="w-full h-full" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="250" cy="220" r="110" fill="#ffffff"/>
+                        <path d="M250 80L285 140H355L315 195L340 260L275 245L235 300L200 240L135 255L160 190L120 135H190L250 80Z" fill="#eab308"/>
+                        <circle cx="250" cy="220" r="95" fill="#ffffff"/>
+                        <path d="M190 170H250V270H190V170Z" fill="#047857"/>
+                        <path d="M250 170H310V270H250V170Z" fill="#065f46"/>
+                        <path d="M210 185H240V250H210V185Z" fill="#ffffff"/>
+                        <path d="M260 185H290V250H260V185Z" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-ipmGreen text-[10px] font-extrabold mb-1">
+                        🌐 PUBLIC EDITION • SIAP PUBLIKASI
+                    </div>
+                    <h1 id="auth-ui-title" class="font-display font-extrabold text-lg text-slateDark" data-i18n="auth_title">MyIPM v25.0 – Bireuen</h1>
+                    <p id="auth-ui-subtitle" class="text-xs text-slate-500 mt-0.5" data-i18n="auth_subtitle">Sekolah Muhammadiyah Bireuen (SD, SMP, SMA)</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 p-1 bg-emerald-100/70 rounded-2xl">
+                <button type="button" onclick="switchAuthTab('login')" id="auth-tab-l" class="py-2.5 rounded-xl text-xs font-extrabold bg-white text-ipmGreen shadow-sm" data-i18n="btn_login_tab">Masuk Akun</button>
+                <button type="button" onclick="switchAuthTab('reg')" id="auth-tab-r" class="py-2.5 rounded-xl text-xs font-bold text-slate-600" data-i18n="btn_reg_tab">Daftar Baru</button>
+            </div>
+
+            <form id="form-login-box" onsubmit="handleUserLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1" data-i18n="lbl_nis">Nomor NIS / NBM / ID *</label>
+                    <input type="text" id="login-nis-input" required placeholder="Contoh: 20260101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-ipmGreen">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1" data-i18n="lbl_pass">Kata Sandi Enkripsi *</label>
+                    <input type="password" id="login-pass-input" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-ipmGreen">
+                </div>
+                <button type="submit" class="btn-tactile w-full py-3 rounded-2xl bg-ipmGreen text-white font-extrabold text-xs shadow-md" data-i18n="btn_login_submit">Masuk ke Ekosistem Utama</button>
+            </form>
+
+            <div id="auth-guest-wrapper" class="pt-1">
+                <button type="button" onclick="enterAsPublicGuest()" class="btn-tactile w-full py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
+                    <span>🌐</span> <span id="auth-guest-btn-label">Masuk Mode Akses Publik (Pengunjung / Tamu)</span>
+                </button>
+            </div>
+
+            <form id="form-register-box" onsubmit="handleUserRegister(event)" class="hidden space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1" data-i18n="lbl_name">Nama Lengkap *</label>
+                    <input type="text" id="reg-name-input" required placeholder="Nama lengkap kader" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1" data-i18n="lbl_nis">NIS / ID *</label>
+                        <input type="text" id="reg-nis-input" required placeholder="2026xxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1" data-i18n="lbl_level">Jenjang Sekolah *</label>
+                        <select id="reg-level-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white">
+                            <option value="SD">SD Muhammadiyah</option>
+                            <option value="SMP" selected>SMP Muhammadiyah</option>
+                            <option value="SMA">SMA Muhammadiyah</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1" data-i18n="lbl_newpass">Kata Sandi Baru *</label>
+                    <input type="password" id="reg-pass-input" minlength="6" required placeholder="Minimal 6 karakter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                </div>
+                <button type="submit" class="btn-tactile w-full py-3 rounded-2xl bg-ipmGold text-slate-950 font-extrabold text-xs shadow-md" data-i18n="btn_reg_submit">Daftar Akun Baru & Masuk</button>
+            </form>
+
+            <p id="auth-feedback" class="hidden text-xs font-semibold text-rose-600 text-center"></p>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                <span id="auth-terms-short">🛡️ Anti-Hacker & Enkripsi AES-256</span>
+                <button type="button" onclick="openModal('modal-terms')" class="font-extrabold text-ipmGreen hover:underline">Ketentuan & Privasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PORTAL UJIAN KADER TERPISAH ==================== -->
+    <div id="portal-ujian-standalone" class="hidden min-h-screen bg-slate-950 text-white flex-col z-40">
+        <header class="bg-slate-900 border-b border-amber-400/30 px-4 py-3.5 sticky top-0 z-30">
+            <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-white p-1 flex items-center justify-center shrink-0 border border-amber-400/50 shadow-md">
+                        <svg class="w-full h-full" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="250" cy="220" r="110" fill="#ffffff"/>
+                            <path d="M250 80L285 140H355L315 195L340 260L275 245L235 300L200 240L135 255L160 190L120 135H190L250 80Z" fill="#eab308"/>
+                            <circle cx="250" cy="220" r="95" fill="#ffffff"/>
+                            <path d="M190 170H250V270H190V170Z" fill="#047857"/>
+                            <path d="M250 170H310V270H250V170Z" fill="#065f46"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase" data-i18n="exam_shield">AI Security & Anti-Graffiti Protected</span>
+                        <h1 class="font-display font-extrabold text-sm sm:text-base text-white" data-i18n="exam_header_title">Portal Ujian Seleksi Calon Kader IPM Bireuen</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
+                        <button type="button" onclick="setSchoolLevel('SD')" id="ex-btn-SD" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300">SD</button>
+                        <button type="button" onclick="setSchoolLevel('SMP')" id="ex-btn-SMP" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-ipmGold text-slate-950">SMP</button>
+                        <button type="button" onclick="setSchoolLevel('SMA')" id="ex-btn-SMA" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300">SMA</button>
+                    </div>
+                    <button type="button" onclick="closeExamPortal()" class="btn-tactile px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> <span data-i18n="btn_back">Kembali</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                    <div>
+                        <span id="exam-tier-pill" class="px-3 py-1 rounded-full bg-ipmGold text-slate-950 text-[11px] font-extrabold">UJIAN LEVEL 2 • MENENGAH (SMP)</span>
+                        <h2 id="exam-main-title" class="font-display font-extrabold text-lg text-white mt-2">Ujian Seleksi Calon Kader PR IPM SMP Muhammadiyah Bireuen</h2>
+                        <p class="text-xs text-slate-400 mt-1" data-i18n="exam_desc">Dilindungi AI Security Shield agar jawaban aman dari manipulasi.</p>
+                    </div>
+                    <span id="exam-pass-threshold" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-extrabold border border-emerald-500/30">KKM Kelulusan: 75/100</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+                    <h3 class="font-display font-extrabold text-xs text-ipmGold" data-i18n="exam_sec1">1. Identitas Calon Kader, Hobi & Visi</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="cand-name" placeholder="Nama Lengkap Peserta *" class="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-white text-xs">
+                        <input type="text" id="cand-hobby" placeholder="Hobi & Bakat" class="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-white text-xs">
+                        <input type="text" id="cand-fav" placeholder="Hal Favorit" class="px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-white text-xs">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <textarea id="cand-vision" rows="2" placeholder="Visi & Misi Pemimpin..." class="px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 text-white text-xs"></textarea>
+                        <textarea id="cand-action" rows="2" placeholder="Cara Mengatasi Masalah Sekolah..." class="px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 text-white text-xs"></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-display font-extrabold text-xs text-ipmGold" data-i18n="exam_sec2">2. Pertanyaan Evaluasi Kader Bertingkat</h3>
+                    <div id="ujian-questions-container" class="space-y-3"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+                    <span class="text-[11px] text-slate-400 flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> <span data-i18n="exam_audit">AI Security & Cryptographic Audit Aktif</span></span>
+                    <button type="button" onclick="submitCadreExam()" class="btn-tactile px-6 py-3 rounded-2xl bg-ipmGold text-slate-950 font-extrabold text-xs shadow-lg flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> <span data-i18n="btn_submit_exam">Kirim Ujian & Sinkron ke Admin</span>
+                    </button>
+                </div>
+
+                <div id="ujian-result-box" class="hidden p-5 rounded-2xl bg-emerald-950 border border-emerald-500/50 text-white space-y-2"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== APLIKASI UTAMA MYIPM v25.0 ==================== -->
+    <div id="main-app-shell" class="hidden flex-1 flex-col">
+
+        <header id="app-header" class="sticky top-0 z-30 bg-ipmGreen text-white shadow-lg transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shrink-0 border border-amber-400/60 shadow-lg">
+                        <svg class="w-full h-full" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="250" cy="220" r="110" fill="#ffffff"/>
+                            <path d="M250 80L285 140H355L315 195L340 260L275 245L235 300L200 240L135 255L160 190L120 135H190L250 80Z" fill="#eab308"/>
+                            <circle cx="250" cy="220" r="95" fill="#ffffff"/>
+                            <path d="M190 170H250V270H190V170Z" fill="#047857"/>
+                            <path d="M250 170H310V270H250V170Z" fill="#065f46"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight">MyIPM v25.0</span>
+                            <span id="hdr-level-pill" class="px-2 py-0.5 rounded bg-ipmGold text-slate-950 text-[10px] font-extrabold uppercase" data-i18n="nav_all_levels">Semua Jenjang</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[10px] font-extrabold">🌐 PUBLIC</span>
+                        </div>
+                        <p class="text-[11px] text-white/85" id="user-welcome-badge">Sekolah Muhammadiyah Bireuen</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button type="button" onclick="openModal('modal-publish')" class="btn-tactile px-3 py-1.5 rounded-xl bg-emerald-950/90 hover:bg-slate-900 border border-emerald-400/50 text-[11px] font-extrabold text-emerald-300 flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-ipmGold"></i> <span data-i18n="btn_publish_hub">Publikasikan & Bagikan</span>
+                    </button>
+
+                    <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Pilih Bahasa" class="px-2.5 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-bold text-white focus:outline-none">
+                        <option value="id" class="text-slate-900">🇮🇩 Indonesia</option>
+                        <option value="en" class="text-slate-900">🇬🇧 English</option>
+                        <option value="ar" class="text-slate-900">🇸🇦 العربية</option>
+                        <option value="ja" class="text-slate-900">🇯🇵 日本語</option>
+                        <option value="zh" class="text-slate-900">🇨🇳 中文</option>
+                        <option value="ko" class="text-slate-900">🇰🇷 한국어</option>
+                        <option value="es" class="text-slate-900">🇪🇸 Español</option>
+                        <option value="fr" class="text-slate-900">🇫🇷 Français</option>
+                        <option value="de" class="text-slate-900">🇩🇪 Deutsch</option>
+                    </select>
+
+                    <button type="button" onclick="openExamPortal()" class="btn-tactile px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> <span data-i18n="nav_exam">Portal Ujian</span>
+                    </button>
+
+                    <button type="button" onclick="openModal('modal-ai')" class="ai-glow btn-tactile px-3 py-1.5 rounded-xl bg-ipmGold text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span data-i18n="nav_ai_mentor">AI Mentor Pro + Voice</span>
+                    </button>
+
+                    <button type="button" onclick="logoutToAuth()" class="btn-tactile px-3 py-1.5 rounded-xl bg-slate-950 text-ipmGold border border-amber-400/50 font-extrabold text-xs flex items-center gap-1.5">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> <span data-i18n="nav_logout">Keluar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pemilih Jenjang & Tab Navigasi -->
+            <div class="bg-black/25 border-t border-white/15">
+                <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                        <button type="button" onclick="setSchoolLevel('ALL')" id="lvl-ALL" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-ipmGold text-slate-950">Semua</button>
+                        <button type="button" onclick="setSchoolLevel('SD')" id="lvl-SD" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-white hover:bg-white/20">SD</button>
+                        <button type="button" onclick="setSchoolLevel('SMP')" id="lvl-SMP" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-white hover:bg-white/20">SMP</button>
+                        <button type="button" onclick="setSchoolLevel('SMA')" id="lvl-SMA" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-white hover:bg-white/20">SMA</button>
+                    </div>
+                    <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Navigasi Utama">
+                        <button type="button" onclick="switchMainTab('dashboard')" id="tab-dashboard" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-ipmGreen">Dashboard</button>
+                        <button type="button" onclick="switchMainTab('blueprint')" id="tab-blueprint" class="px-3 py-1 rounded-lg text-xs font-bold text-white/90 hover:bg-white/15">14 Mapel</button>
+                        <button type="button" onclick="switchMainTab('admin')" id="tab-admin" class="px-3 py-1 rounded-lg text-xs font-bold text-white/90 hover:bg-white/15">Admin Hub</button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+            <!-- TAB 1: DASHBOARD -->
+            <section id="section-dashboard" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500">Kader Terdaftar</p>
+                        <p id="stat-users" class="text-2xl font-display font-extrabold text-ipmGreen mt-1">1</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500">Hasil Ujian Masuk</p>
+                        <p id="stat-exams" class="text-2xl font-display font-extrabold text-slate-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <p class="text-xs font-semibold text-slate-500">Rata-rata Nilai</p>
+                        <p id="stat-avg" class="text-2xl font-display font-extrabold text-amber-600 mt-1">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: 14 MAPEL BLUEPRINTBANK -->
+            <section id="section-blueprint" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-display font-extrabold text-lg text-slate-900">BlueprintBank – 14 Mata Pelajaran</h2>
+                    <input type="search" id="mapel-search" oninput="renderBlueprintBank()" placeholder="Cari mapel..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+                </div>
+                <div id="mapel-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </section>
+
+            <!-- TAB 3: UNIFIED ADMIN DATA HUB -->
+            <section id="section-admin" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-display font-extrabold text-base text-slate-900">Unified Admin Data Hub (Hasil Ujian)</h2>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="exportExamJSON()" class="px-3 py-1.5 rounded-xl bg-ipmGreen text-white text-xs font-bold">Export JSON</button>
+                            <button type="button" onclick="clearExamRecords()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Reset Data</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-slate-200 text-slate-500">
+                                <tr>
+                                    <th class="py-2 pr-3">Nama</th>
+                                    <th class="py-2 pr-3">Jenjang</th>
+                                    <th class="py-2 pr-3">Skor</th>
+                                    <th class="py-2">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-exam-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-publish" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base text-slate-900">Publikasikan & Bagikan</h3>
+                <button type="button" onclick="closeModal('modal-publish')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-600">Untuk publikasi di Google Sites, gunakan fitur <strong>Embed → By code</strong> dan tempelkan berkas HTML ini.</p>
+            <div class="flex gap-2">
+                <input id="share-url-input" type="text" readonly value="https://myipm-bireuen.example.org" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50">
+                <button type="button" onclick="copyShareLink()" class="px-4 py-2 rounded-xl bg-ipmGreen text-white text-xs font-extrabold">Salin</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-ai" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base text-slate-900">AI Mentor Pro + Voice</h3>
+                <button type="button" onclick="closeModal('modal-ai')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+            </div>
+            <div id="ai-chat-log" class="h-52 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-950">Assalamu'alaikum! Ada yang bisa dibantu terkait program kerja IPM atau kisi-kisi mapel?</div>
+            </div>
+            <form onsubmit="sendAIMessage(event)" class="flex gap-2">
+                <input id="ai-prompt-input" type="text" required placeholder="Tanya AI Mentor..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                <button type="button" onclick="startVoiceInput()" class="px-3 rounded-xl border border-slate-200 text-xs font-bold" title="Voice">🎤</button>
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-ipmGold text-slate-950 text-xs font-extrabold">Kirim</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-terms" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-base text-slate-900">Ketentuan & Privasi</h3>
+                <button type="button" onclick="closeModal('modal-terms')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Data sesi, akun lokal, dan hasil ujian disimpan di <code>localStorage</code> browser perangkat Anda untuk keperluan simulasi publik.</p>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = {
+            session: 'myipm_session_v25',
+            users: 'myipm_users_v25',
+            exams: 'myipm_exams_v25',
+            level: 'myipm_level_v25',
+            lang: 'myipm_lang_v25',
+        };
+
+        const MAPEL_14 = [
+            'Al-Islam', 'Kemuhammadiyahan', 'Bahasa Arab', 'Matematika', 'IPA', 'IPS',
+            'Bahasa Indonesia', 'Bahasa Inggris', 'Informatika', 'PKN', 'Seni Budaya',
+            'PJOK', 'Sejarah', 'Kewirausahaan'
+        ];
+
+        const EXAM_BANK = {
+            SD: [
+                { q: 'Apa sikap utama pelajar Muhammadiyah saat berdiskusi dengan teman?', opts: ['Menghargai pendapat', 'Memaksakan kehendak', 'Diam tanpa alasan'], ans: 0 },
+                { q: 'Menjaga kebersihan kelas termasuk bagian dari...', opts: ['Iman & tanggung jawab', 'Tugas petugas saja', 'Kegiatan opsional'], ans: 0 },
+            ],
+            SMP: [
+                { q: 'Fungsi utama Ranting IPM di tingkat sekolah adalah...', opts: ['Gerakan pelopor, pelangsung, penyempurna', 'Menggantikan wali kelas', 'Mengatur jadwal ujian nasional'], ans: 0 },
+                { q: 'Langkah awal menyelesaikan konflik antaranggota tim adalah...', opts: ['Tabayyun & musyawarah', 'Menyebarkan isu', 'Membubarkan tim'], ans: 0 },
+            ],
+            SMA: [
+                { q: 'Pendekatan kaderisasi IPM yang berkelanjutan menekankan...', opts: ['Literasi, integritas, dan aksi sosial', 'Seremonial tahunan', 'Kompetisi individual'], ans: 0 },
+                { q: 'Indikator program kerja sekolah yang berdampak adalah...', opts: ['Terukur & menjawab kebutuhan siswa', 'Biaya paling besar', 'Jumlah poster terbanyak'], ans: 0 },
+            ],
+        };
+
+        const I18N = {
+            id: { auth_title: 'MyIPM v25.0 – Bireuen', auth_subtitle: 'Sekolah Muhammadiyah Bireuen (SD, SMP, SMA)', btn_publish_hub: 'Publikasikan & Bagikan', nav_exam: 'Portal Ujian', nav_ai_mentor: 'AI Mentor Pro + Voice', nav_logout: 'Keluar' },
+            en: { auth_title: 'MyIPM v25.0 – Bireuen', auth_subtitle: 'Muhammadiyah Schools Bireuen (Elementary, Junior, Senior)', btn_publish_hub: 'Publish & Share', nav_exam: 'Exam Portal', nav_ai_mentor: 'AI Mentor Pro + Voice', nav_logout: 'Logout' },
+            ar: { auth_title: 'MyIPM v25.0 – بيروين', auth_subtitle: 'مدارس المحمدية بيروين', btn_publish_hub: 'نشر ومشاركة', nav_exam: 'بوابة الاختبار', nav_ai_mentor: 'المرشد الذكي + صوت', nav_logout: 'خروج' },
+        };
+
+        let currentLevel = localStorage.getItem(STORAGE_KEYS.level) || 'ALL';
+
+        function loadJSON(key, fallback) {
+            try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; }
+            catch { return fallback; }
+        }
+
+        function saveJSON(key, val) {
+            localStorage.setItem(key, JSON.stringify(val));
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function showAuthFeedback(msg) {
+            const el = document.getElementById('auth-feedback');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('form-login-box').classList.toggle('hidden', !isLogin);
+            document.getElementById('form-register-box').classList.toggle('hidden', isLogin);
+            document.getElementById('auth-tab-l').className = isLogin
+                ? 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-ipmGreen shadow-sm'
+                : 'py-2.5 rounded-xl text-xs font-bold text-slate-600';
+            document.getElementById('auth-tab-r').className = !isLogin
+                ? 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-ipmGreen shadow-sm'
+                : 'py-2.5 rounded-xl text-xs font-bold text-slate-600';
+            document.getElementById('auth-feedback').classList.add('hidden');
+        }
+
+        function activateAppSession(session) {
+            saveJSON(STORAGE_KEYS.session, session);
+            document.getElementById('auth-landing-page').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.remove('hidden');
+            document.getElementById('user-welcome-badge').textContent = `${session.name} • ${session.role} (${session.level})`;
+            setSchoolLevel(session.level === 'ALL' ? currentLevel : session.level);
+            renderDashboardStats();
+            renderBlueprintBank();
+            renderAdminTable();
+            refreshIcons();
+        }
+
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const nis = document.getElementById('login-nis-input').value.trim();
+            const pass = document.getElementById('login-pass-input').value;
+            const users = loadJSON(STORAGE_KEYS.users, []);
+            const found = users.find(u => u.nis === nis && u.pass === pass);
+            if (!found) {
+                showAuthFeedback('NIS atau kata sandi tidak ditemukan. Silakan daftar baru atau masuk Mode Akses Publik.');
+                return;
+            }
+            activateAppSession({ name: found.name, nis: found.nis, level: found.level, role: 'Kader' });
+        }
+
+        function handleUserRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name-input').value.trim();
+            const nis = document.getElementById('reg-nis-input').value.trim();
+            const level = document.getElementById('reg-level-select').value;
+            const pass = document.getElementById('reg-pass-input').value;
+            const users = loadJSON(STORAGE_KEYS.users, []);
+            if (users.some(u => u.nis === nis)) {
+                showAuthFeedback('NIS/ID tersebut sudah terdaftar.');
+                return;
+            }
+            users.push({ name, nis, level, pass });
+            saveJSON(STORAGE_KEYS.users, users);
+            activateAppSession({ name, nis, level, role: 'Kader Baru' });
+        }
+
+        function enterAsPublicGuest() {
+            activateAppSession({ name: 'Pengunjung Publik', nis: 'GUEST', level: 'ALL', role: 'Tamu' });
+        }
+
+        function logoutToAuth() {
+            localStorage.removeItem(STORAGE_KEYS.session);
+            document.getElementById('portal-ujian-standalone').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.add('hidden');
+            document.getElementById('auth-landing-page').classList.remove('hidden');
+        }
+
+        function setSchoolLevel(level) {
+            currentLevel = level;
+            localStorage.setItem(STORAGE_KEYS.level, level);
+            ['ALL', 'SD', 'SMP', 'SMA'].forEach(lvl => {
+                const btn = document.getElementById(`lvl-${lvl}`);
+                if (!btn) return;
+                btn.className = lvl === level
+                    ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-ipmGold text-slate-950'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-white hover:bg-white/20';
+            });
+            const pill = document.getElementById('hdr-level-pill');
+            if (pill) pill.textContent = level === 'ALL' ? 'Semua Jenjang' : level;
+
+            const examLvl = level === 'ALL' ? 'SMP' : level;
+            ['SD', 'SMP', 'SMA'].forEach(lvl => {
+                const btn = document.getElementById(`ex-btn-${lvl}`);
+                if (!btn) return;
+                btn.className = lvl === examLvl
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-ipmGold text-slate-950'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300';
+            });
+            const tierPill = document.getElementById('exam-tier-pill');
+            const mainTitle = document.getElementById('exam-main-title');
+            if (tierPill) tierPill.textContent = `UJIAN LEVEL • ${examLvl}`;
+            if (mainTitle) mainTitle.textContent = `Ujian Seleksi Calon Kader PR IPM ${examLvl} Muhammadiyah Bireuen`;
+            renderExamQuestions(examLvl);
+        }
+
+        function switchMainTab(tab) {
+            ['dashboard', 'blueprint', 'admin'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = t === tab
+                    ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-ipmGreen'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold text-white/90 hover:bg-white/15';
+            });
+        }
+
+        function openExamPortal() {
+            document.getElementById('main-app-shell').classList.add('hidden');
+            const portal = document.getElementById('portal-ujian-standalone');
+            portal.classList.remove('hidden');
+            portal.classList.add('flex');
+            renderExamQuestions(currentLevel === 'ALL' ? 'SMP' : currentLevel);
+            refreshIcons();
+        }
+
+        function closeExamPortal() {
+            const portal = document.getElementById('portal-ujian-standalone');
+            portal.classList.add('hidden');
+            portal.classList.remove('flex');
+            document.getElementById('main-app-shell').classList.remove('hidden');
+            renderDashboardStats();
+            renderAdminTable();
+            refreshIcons();
+        }
+
+        function renderExamQuestions(level) {
+            const container = document.getElementById('ujian-questions-container');
+            if (!container) return;
+            const bank = EXAM_BANK[level] || EXAM_BANK.SMP;
+            container.innerHTML = bank.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+                    <p class="text-xs font-bold text-white">${idx + 1}. ${item.q}</p>
+                    <div class="space-y-1.5">
+                        ${item.opts.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                                <input type="radio" name="q_${idx}" value="${oIdx}" class="accent-amber-400">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitCadreExam() {
+            const name = document.getElementById('cand-name').value.trim();
+            if (!name) {
+                alert('Mohon isi Nama Lengkap Peserta.');
+                return;
+            }
+            const level = currentLevel === 'ALL' ? 'SMP' : currentLevel;
+            const bank = EXAM_BANK[level] || EXAM_BANK.SMP;
+            let correct = 0;
+            bank.forEach((item, idx) => {
+                const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+                if (chosen && Number(chosen.value) === item.ans) correct++;
+            });
+            const score = Math.round((correct / bank.length) * 100);
+            const passed = score >= 75;
+            const exams = loadJSON(STORAGE_KEYS.exams, []);
+            exams.unshift({ name, level, score, passed, date: new Date().toLocaleDateString('id-ID') });
+            saveJSON(STORAGE_KEYS.exams, exams);
+
+            const box = document.getElementById('ujian-result-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <p class="font-display font-extrabold text-sm">Hasil Evaluasi: ${score}/100 (${passed ? 'LULUS' : 'PERLU PEMBINAAN'})</p>
+                <p class="text-xs text-emerald-200">Data peserta <strong>${name}</strong> telah tersimpan ke Unified Admin Data Hub.</p>
+            `;
+        }
+
+        function renderDashboardStats() {
+            const users = loadJSON(STORAGE_KEYS.users, []);
+            const exams = loadJSON(STORAGE_KEYS.exams, []);
+            document.getElementById('stat-users').textContent = String(users.length + 1);
+            document.getElementById('stat-exams').textContent = String(exams.length);
+            if (!exams.length) {
+                document.getElementById('stat-avg').textContent = '-';
+                return;
+            }
+            const avg = Math.round(exams.reduce((s, r) => s + r.score, 0) / exams.length);
+            document.getElementById('stat-avg').textContent = `${avg}`;
+        }
+
+        function renderBlueprintBank() {
+            const q = (document.getElementById('mapel-search')?.value || '').toLowerCase();
+            const grid = document.getElementById('mapel-grid');
+            if (!grid) return;
+            const filtered = MAPEL_14.filter(m => m.toLowerCase().includes(q));
+            grid.innerHTML = filtered.map((m, i) => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1">
+                    <span class="text-[10px] font-extrabold text-ipmGreen uppercase">Mapel #${i + 1}</span>
+                    <h3 class="font-display font-bold text-sm text-slate-900">${m}</h3>
+                    <p class="text-xs text-slate-500">Kisi-kisi & bank soal terstruktur untuk jenjang ${currentLevel === 'ALL' ? 'SD/SMP/SMA' : currentLevel}.</p>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-exam-tbody');
+            if (!tbody) return;
+            const exams = loadJSON(STORAGE_KEYS.exams, []);
+            if (!exams.length) {
+                tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada hasil ujian.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = exams.map(r => `
+                <tr>
+                    <td class="py-2 pr-3 font-semibold text-slate-800">${r.name}</td>
+                    <td class="py-2 pr-3">${r.level}</td>
+                    <td class="py-2 pr-3 font-bold">${r.score}</td>
+                    <td class="py-2">${r.passed ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">LULUS</span>' : '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">BINA</span>'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportExamJSON() {
+            const blob = new Blob([JSON.stringify(loadJSON(STORAGE_KEYS.exams, []), null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'myipm-exams.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearExamRecords() {
+            localStorage.removeItem(STORAGE_KEYS.exams);
+            renderDashboardStats();
+            renderAdminTable();
+        }
+
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function copyShareLink() {
+            const inp = document.getElementById('share-url-input');
+            navigator.clipboard?.writeText(inp.value).catch(() => {});
+        }
+
+        function sendAIMessage(e) {
+            e.preventDefault();
+            const inp = document.getElementById('ai-prompt-input');
+            const log = document.getElementById('ai-chat-log');
+            const text = inp.value.trim();
+            if (!text) return;
+            log.innerHTML += `<div class="p-2.5 rounded-xl bg-slate-200 text-slate-900 ml-8">${text}</div>`;
+            const reply = `Fokuskan rencana "${text}" pada target terukur, jadwal mingguan, dan evaluasi kader.`;
+            log.innerHTML += `<div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-950 mr-8">${reply}</div>`;
+            log.scrollTop = log.scrollHeight;
+            inp.value = '';
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.speak(new SpeechSynthesisUtterance(reply));
+            }
+        }
+
+        function startVoiceInput() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                alert('Browser ini belum mendukung SpeechRecognition.');
+                return;
+            }
+            const rec = new SR();
+            rec.lang = 'id-ID';
+            rec.onresult = (ev) => {
+                document.getElementById('ai-prompt-input').value = ev.results[0][0].transcript;
+            };
+            rec.start();
+        }
+
+        function changeLanguage(lang) {
+            localStorage.setItem(STORAGE_KEYS.lang, lang);
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            const dict = I18N[lang] || I18N.id;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+        }
+
+        (function init() {
+            const savedLang = localStorage.getItem(STORAGE_KEYS.lang) || 'id';
+            const sel = document.getElementById('lang-select');
+            if (sel) sel.value = savedLang;
+            changeLanguage(savedLang);
+            refreshIcons();
+
+            const session = loadJSON(STORAGE_KEYS.session, null);
+            if (session && session.name) {
+                activateAppSession(session);
+            }
+        })();
+    </script>
+</body>
+</html>

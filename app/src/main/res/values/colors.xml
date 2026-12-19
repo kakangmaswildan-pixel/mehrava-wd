@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MEHRAVA Master Editorial Palette — Light Mode (Clean White & Champagne Gold) -->
+    <color name="mehrava_bg">#FAF9F6</color>
+    <color name="mehrava_surface">#FFFFFF</color>
+    <color name="mehrava_surface_subtle">#F4F1EA</color>
+    <color name="mehrava_surface_elevated">#FFFFFF</color>
+    <color name="mehrava_surface_nav">#FFFFFF</color>
+
+    <color name="mehrava_primary">#B08D46</color>
+    <color name="mehrava_on_primary">#FFFFFF</color>
+    <color name="mehrava_primary_container">#F7F0E0</color>
+    <color name="mehrava_on_primary_container">#2D2310</color>
+
+    <color name="mehrava_secondary">#8C7242</color>
+    <color name="mehrava_on_secondary">#FFFFFF</color>
+    <color name="mehrava_secondary_container">#F5F0E6</color>
+    <color name="mehrava_on_secondary_container">#2A241B</color>
+
+    <color name="mehrava_text_primary">#1C1917</color>
+    <color name="mehrava_text_secondary">#6E6862</color>
+    <color name="mehrava_text_muted">#968E86</color>
+    <color name="mehrava_border">#EAE4DA</color>
+    <color name="mehrava_outline">#D6CBB8</color>
+
+    <color name="mehrava_scrim_dark">#991A1612</color>
+    <color name="mehrava_scrim_light">#CCFFFFFF</color>
+    <color name="mehrava_badge_overlay_bg">#F2FFFFFF</color>
+
+    <!-- Semantic Feedback & Status Colors (WCAG AA compliant) -->
+    <color name="status_pending">#8A6326</color>
+    <color name="status_pending_bg">#FBF1E1</color>
+    <color name="status_accepted">#3E6348</color>
+    <color name="status_accepted_bg">#E9F2EB</color>
+    <color name="status_confirmed">#2E5E4E</color>
+    <color name="status_confirmed_bg">#E3F0EC</color>
+    <color name="status_in_progress">#3A5678</color>
+    <color name="status_in_progress_bg">#E7EFF7</color>
+    <color name="status_completed">#2E5A87</color>
+    <color name="status_completed_bg">#E3EEF9</color>
+    <color name="status_rejected">#A3443E</color>
+    <color name="status_rejected_bg">#FBEAEA</color>
+    <color name="status_cancelled">#615953</color>
+    <color name="status_cancelled_bg">#EFECE8</color>
+
+    <!-- Legacy aliases kept for full resource compatibility -->
+    <color name="warm_ivory">@color/mehrava_bg</color>
+    <color name="espresso">@color/mehrava_text_primary</color>
+    <color name="champagne">@color/mehrava_primary</color>
+    <color name="champagne_dark">@color/mehrava_primary</color>
+    <color name="soft_beige">@color/mehrava_surface_subtle</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="text_primary">@color/mehrava_text_primary</color>
+    <color name="text_secondary">@color/mehrava_text_secondary</color>
+    <color name="text_hint">@color/mehrava_text_muted</color>
+    <color name="divider_color">@color/mehrava_border</color>
+</resources>

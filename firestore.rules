@@ -1,0 +1,360 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidString(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 2048 &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string && (url == "" || isValidUrl(url));
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function hasVendorCapability() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        (
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'VENDOR' ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('hasVendorAccess', false) == true
+        );
+    }
+
+    // Master Categories (read-only for authenticated users)
+    match /categories/{categoryId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // Users collection: strict owner-only access with immutable role/email/authProvider
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid) &&
+        request.resource.data.uid == uid &&
+        isValidString(request.resource.data.fullName, 1, 100) &&
+        isValidEmail(request.resource.data.email) &&
+        request.resource.data.role in ['CLIENT', 'VENDOR'] &&
+        request.resource.data.get('authProvider', 'PASSWORD') in ['PASSWORD', 'GOOGLE'] &&
+        isValidString(request.resource.data.phone, 0, 30) &&
+        isValidOptionalUrl(request.resource.data.photoUrl) &&
+        request.resource.data.createdAt is number &&
+        request.resource.data.createdAt > 0;
+
+      allow update: if isOwner(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly([
+            'fullName', 'phone', 'photoUrl', 'hasVendorAccess',
+            'vendorOnboarded', 'vendorBusinessName', 'vendorOwnerTitle',
+            'vendorContactPhone', 'vendorCity', 'vendorBio',
+            'vendorYearsExperience', 'vendorInstagram',
+            'updatedAt', 'lastLoginAt'
+          ]) &&
+        isValidString(request.resource.data.fullName, 1, 100) &&
+        isValidString(request.resource.data.phone, 0, 30) &&
+        isValidOptionalUrl(request.resource.data.photoUrl);
+
+      allow delete: if false;
+    }
+
+    // Stores collection: soft-delete lifecycle, owner CRUD, and verified aggregate updates
+    match /stores/{storeId} {
+      allow read: if isAuthenticated() &&
+        (
+          (resource.data.isPublished == true && resource.data.get('status', 'PUBLISHED') != 'ARCHIVED') ||
+          resource.data.ownerId == request.auth.uid
+        );
+
+      allow create: if isAuthenticated() &&
+        hasVendorCapability() &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.storeId == storeId &&
+        request.resource.data.get('status', 'PUBLISHED') in ['DRAFT', 'PUBLISHED', 'HIDDEN'] &&
+        isValidString(request.resource.data.name, 1, 120) &&
+        isValidString(request.resource.data.category, 1, 60) &&
+        isValidOptionalUrl(request.resource.data.logoUrl) &&
+        isValidOptionalUrl(request.resource.data.coverUrl) &&
+        isValidOptionalUrl(request.resource.data.get('promoBannerUrl', ''));
+
+      allow update: if isAuthenticated() && (
+        (
+          resource.data.ownerId == request.auth.uid &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.storeId == resource.data.storeId &&
+          request.resource.data.get('status', 'PUBLISHED') in ['DRAFT', 'PUBLISHED', 'HIDDEN', 'ARCHIVED'] &&
+          isValidString(request.resource.data.name, 1, 120) &&
+          isValidOptionalUrl(request.resource.data.get('promoBannerUrl', ''))
+        ) ||
+        (
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['ratingAvg', 'reviewCount', 'completedBookingCount', 'updatedAt']) &&
+          request.resource.data.get('ratingAvg', 0) is number &&
+          request.resource.data.get('ratingAvg', 0) >= 0 &&
+          request.resource.data.get('ratingAvg', 0) <= 5
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Services collection: soft-delete lifecycle, active non-archived listings readable
+    match /services/{serviceId} {
+      allow read: if isAuthenticated() &&
+        (
+          (resource.data.isActive == true && resource.data.get('status', 'ACTIVE') != 'ARCHIVED') ||
+          resource.data.vendorId == request.auth.uid
+        );
+
+      allow create: if isAuthenticated() &&
+        hasVendorCapability() &&
+        request.resource.data.vendorId == request.auth.uid &&
+        request.resource.data.serviceId == serviceId &&
+        request.resource.data.get('status', 'ACTIVE') in ['DRAFT', 'ACTIVE'] &&
+        isValidString(request.resource.data.name, 1, 120) &&
+        isValidString(request.resource.data.category, 1, 60) &&
+        request.resource.data.price is number &&
+        request.resource.data.price >= 0 &&
+        isValidOptionalUrl(request.resource.data.imageUrl);
+
+      allow update: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid &&
+        request.resource.data.vendorId == resource.data.vendorId &&
+        request.resource.data.serviceId == resource.data.serviceId &&
+        request.resource.data.get('status', 'ACTIVE') in ['DRAFT', 'ACTIVE', 'ARCHIVED'] &&
+        isValidString(request.resource.data.name, 1, 120) &&
+        request.resource.data.price is number &&
+        request.resource.data.price >= 0;
+
+      allow delete: if false;
+    }
+
+    // Portfolios collection: readable when active; owner manages soft-delete/CRUD
+    match /portfolios/{portfolioId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.get('status', 'ACTIVE') != 'ARCHIVED' || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        hasVendorCapability() &&
+        request.resource.data.vendorId == request.auth.uid &&
+        request.resource.data.portfolioId == portfolioId &&
+        request.resource.data.get('status', 'ACTIVE') == 'ACTIVE' &&
+        isValidOptionalUrl(request.resource.data.mediaUrl);
+
+      allow update: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid &&
+        request.resource.data.vendorId == resource.data.vendorId &&
+        request.resource.data.get('status', 'ACTIVE') in ['ACTIVE', 'ARCHIVED'];
+
+      allow delete: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid;
+    }
+
+    // Availability calendar collection (deterministic ID {scope}_{yyyy-MM-dd})
+    match /availability/{availabilityId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.availabilityId == availabilityId &&
+        request.resource.data.status in ['AVAILABLE', 'UNAVAILABLE', 'PENDING', 'BOOKED'] &&
+        (
+          request.resource.data.vendorId == request.auth.uid ||
+          (
+            request.resource.data.status == 'PENDING' &&
+            request.resource.data.bookingId is string &&
+            request.resource.data.bookingId.size() > 0
+          )
+        );
+
+      allow update: if isAuthenticated() &&
+        request.resource.data.status in ['AVAILABLE', 'UNAVAILABLE', 'PENDING', 'BOOKED'] &&
+        (
+          resource.data.vendorId == request.auth.uid ||
+          (resource.data.status == 'AVAILABLE' && request.resource.data.status == 'PENDING') ||
+          (
+            resource.data.bookingId is string &&
+            resource.data.bookingId.size() > 0 &&
+            exists(/databases/$(database)/documents/bookings/$(resource.data.bookingId)) &&
+            get(/databases/$(database)/documents/bookings/$(resource.data.bookingId)).data.clientId == request.auth.uid &&
+            request.resource.data.status == 'AVAILABLE'
+          )
+        );
+
+      allow delete: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid;
+    }
+
+    // Favorites / Saved collection: strict owner access
+    match /favorites/{favoriteId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Bookings collection: participating client or vendor only with audit fields
+    match /bookings/{bookingId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.vendorId != request.auth.uid &&
+        request.resource.data.status == 'PENDING' &&
+        request.resource.data.get('paymentStatus', 'UNPAID') == 'UNPAID' &&
+        request.resource.data.bookingId == bookingId &&
+        request.resource.data.servicePrice is number &&
+        request.resource.data.servicePrice >= 0 &&
+        request.resource.data.get('quotationId', '') is string;
+
+      allow update: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly([
+            'status', 'paymentStatus', 'statusReason', 'hasReview', 'updatedAt',
+            'acceptedAt', 'confirmedAt', 'inProgressAt', 'completedAt', 'cancelledAt'
+          ]) &&
+        request.resource.data.status in ['PENDING', 'ACCEPTED', 'REJECTED', 'CONFIRMED', 'IN_PROGRESS', 'CANCELLED', 'COMPLETED'] &&
+        request.resource.data.get('paymentStatus', 'UNPAID') in [
+          'UNPAID', 'DP_PENDING_VERIFICATION', 'DP_PAID',
+          'REMAINING_DUE', 'FINAL_PENDING_VERIFICATION',
+          'FULLY_PAID', 'PAYMENT_REJECTED'
+        ];
+
+      allow delete: if false;
+    }
+
+    // Payments collection (Direct bank transfer proof records + verification audit)
+    match /payments/{paymentId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.verificationStatus == 'PENDING' &&
+        request.resource.data.paymentType in ['DP', 'FINAL'] &&
+        request.resource.data.amount is number &&
+        request.resource.data.amount > 0;
+
+      allow update: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['verificationStatus', 'verifiedAt', 'verifiedBy', 'rejectionReason']) &&
+        request.resource.data.verificationStatus in ['VERIFIED', 'REJECTED'];
+
+      allow delete: if false;
+    }
+
+    // Custom Vendor Quotations / Lead Inquiries
+    match /vendorQuotations/{quotationId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.quotationId == quotationId &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.vendorId != request.auth.uid &&
+        request.resource.data.status == 'REQUESTED' &&
+        isValidString(request.resource.data.storeId, 1, 128) &&
+        isValidString(request.resource.data.eventDate, 1, 40) &&
+        isValidString(request.resource.data.eventLocation, 1, 200) &&
+        isValidString(request.resource.data.clientRequirements, 1, 1500) &&
+        request.resource.data.get('guestEstimate', 0) is number &&
+        request.resource.data.get('guestEstimate', 0) >= 0 &&
+        request.resource.data.get('budgetEstimate', 0) is number &&
+        request.resource.data.get('budgetEstimate', 0) >= 0 &&
+        request.resource.data.createdAt is number &&
+        request.resource.data.createdAt > 0;
+
+      allow update: if isAuthenticated() && (
+        (
+          resource.data.vendorId == request.auth.uid &&
+          resource.data.status == 'REQUESTED' &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['quotedPrice', 'quotedDpPercent', 'vendorNotes', 'status', 'updatedAt']) &&
+          request.resource.data.status in ['QUOTED', 'DECLINED'] &&
+          (
+            request.resource.data.status == 'DECLINED' ||
+            (
+              request.resource.data.quotedPrice is number &&
+              request.resource.data.quotedPrice > 0 &&
+              request.resource.data.quotedDpPercent is number &&
+              request.resource.data.quotedDpPercent >= 1 &&
+              request.resource.data.quotedDpPercent <= 100
+            )
+          ) &&
+          isValidString(request.resource.data.get('vendorNotes', ''), 0, 1500)
+        ) ||
+        (
+          resource.data.clientId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'convertedBookingId', 'updatedAt']) &&
+          (
+            (resource.data.status == 'QUOTED' && request.resource.data.status in ['ACCEPTED', 'DECLINED']) ||
+            (
+              resource.data.status in ['QUOTED', 'ACCEPTED'] &&
+              request.resource.data.status == 'CONVERTED' &&
+              isValidString(request.resource.data.get('convertedBookingId', ''), 1, 128)
+            )
+          )
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Verified Reviews collection (1:1 keyed by bookingId, immutable after submission)
+    match /reviews/{reviewId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.reviewId == reviewId &&
+        request.resource.data.bookingId == reviewId &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.rating is number &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5 &&
+        isValidString(request.resource.data.get('comment', ''), 0, 1000) &&
+        exists(/databases/$(database)/documents/bookings/$(reviewId)) &&
+        get(/databases/$(database)/documents/bookings/$(reviewId)).data.clientId == request.auth.uid &&
+        get(/databases/$(database)/documents/bookings/$(reviewId)).data.status == 'COMPLETED';
+
+      allow update, delete: if false;
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() &&
+        isValidString(request.resource.data.userId, 1, 128) &&
+        isValidString(request.resource.data.title, 1, 160);
+      allow update: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

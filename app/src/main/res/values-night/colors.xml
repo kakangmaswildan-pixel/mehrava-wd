@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MEHRAVA Master Editorial Palette — High-Contrast Dark Mode (Obsidian & Soft Gold) -->
+    <color name="mehrava_bg">#121110</color>
+    <color name="mehrava_surface">#1B1917</color>
+    <color name="mehrava_surface_subtle">#26231F</color>
+    <color name="mehrava_surface_elevated">#22201D</color>
+    <color name="mehrava_surface_nav">#171513</color>
+
+    <color name="mehrava_primary">#DEC088</color>
+    <color name="mehrava_on_primary">#221A0E</color>
+    <color name="mehrava_primary_container">#332B1D</color>
+    <color name="mehrava_on_primary_container">#F7EFE0</color>
+
+    <color name="mehrava_secondary">#C9B28B</color>
+    <color name="mehrava_on_secondary">#221A0E</color>
+    <color name="mehrava_secondary_container">#2B261E</color>
+    <color name="mehrava_on_secondary_container">#F2EAE0</color>
+
+    <color name="mehrava_text_primary">#F5F3EF</color>
+    <color name="mehrava_text_secondary">#B8B0A7</color>
+    <color name="mehrava_text_muted">#8E867D</color>
+    <color name="mehrava_border">#302C27</color>
+    <color name="mehrava_outline">#52493D</color>
+
+    <color name="mehrava_scrim_dark">#CC121110</color>
+    <color name="mehrava_scrim_light">#CC1B1917</color>
+    <color name="mehrava_badge_overlay_bg">#E61B1917</color>
+
+    <!-- Semantic Status Colors (High contrast on dark surfaces) -->
+    <color name="status_pending">#E8C285</color>
+    <color name="status_pending_bg">#362A19</color>
+    <color name="status_accepted">#92C9A0</color>
+    <color name="status_accepted_bg">#1D2E22</color>
+    <color name="status_confirmed">#83C9B2</color>
+    <color name="status_confirmed_bg">#192E28</color>
+    <color name="status_in_progress">#94BBE3</color>
+    <color name="status_in_progress_bg">#1C2836</color>
+    <color name="status_completed">#92C0F0</color>
+    <color name="status_completed_bg">#1A2B3D</color>
+    <color name="status_rejected">#F09992</color>
+    <color name="status_rejected_bg">#3A1F1D</color>
+    <color name="status_cancelled">#C2B9B2</color>
+    <color name="status_cancelled_bg">#2E2926</color>
+</resources>
