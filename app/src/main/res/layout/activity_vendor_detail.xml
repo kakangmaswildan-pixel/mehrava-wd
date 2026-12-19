@@ -524,7 +524,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardMapPreview"
                     android:layout_width="match_parent"
-                    android:layout_height="140dp"
+                    android:layout_height="180dp"
                     android:layout_marginTop="@dimen/space_sm"
                     android:clickable="true"
                     android:focusable="true"
@@ -537,34 +537,33 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent">
 
-                        <ImageView
-                            android:id="@+id/ivMapPreview"
+                        <com.google.android.gms.maps.MapView
+                            android:id="@+id/mapView"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="@string/location"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/img_service_placeholder" />
+                            android:layout_height="match_parent" />
 
                         <View
+                            android:id="@+id/mapOverlay"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="@color/mehrava_scrim_dark"
-                            android:alpha="0.25" />
+                            android:background="?attr/selectableItemBackground" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="@dimen/space_sm"
                             android:background="@drawable/bg_status_badge"
                             android:backgroundTint="@color/mehrava_surface"
+                            android:elevation="4dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:paddingHorizontal="@dimen/space_md"
-                            android:paddingVertical="@dimen/space_xs">
+                            android:paddingVertical="4dp">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
                                 android:contentDescription="@null"
                                 android:src="@drawable/ic_location"
                                 app:tint="@color/mehrava_primary" />

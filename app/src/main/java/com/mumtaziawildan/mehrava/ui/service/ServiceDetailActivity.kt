@@ -15,6 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 import com.mumtaziawildan.mehrava.BuildConfig
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.FavoriteItem
@@ -115,18 +118,31 @@ class ServiceDetailActivity : AppCompatActivity() {
         observeData()
         serviceViewModel.loadServiceDetail(serviceId)
         marketplaceViewModel.loadFavorites(currentUid)
+        binding.mapView.onCreate(savedInstanceState)
     }
 
     override fun onPause() {
         super.onPause()
+        binding.mapView.onPause()
         hasPausedOnce = true
     }
 
     override fun onResume() {
         super.onResume()
+        binding.mapView.onResume()
         if (hasPausedOnce && serviceId.isNotBlank()) {
             serviceViewModel.loadServiceDetail(serviceId)
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        binding.mapView.onDestroy()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        binding.mapView.onSaveInstanceState(outState)
     }
 
     private fun setupCarousels() {
@@ -312,19 +328,24 @@ class ServiceDetailActivity : AppCompatActivity() {
         if (hasLocation) {
             val lat = service.latitude
             val lng = service.longitude
-            val query = if (lat != 0.0 && lng != 0.0) "$lat,$lng" else service.location
-            val staticMapUrl = if (com.mumtaziawildan.mehrava.data.remote.GooglePlacesService.hasValidApiKey()) {
-                "https://maps.googleapis.com/maps/api/staticmap?center=${Uri.encode(query)}&zoom=15&size=600x300&markers=color:red%7C${Uri.encode(query)}&key=${BuildConfig.MAPS_API_KEY}"
-            } else {
-                null
+            binding.mapView.getMapAsync { googleMap ->
+                googleMap.uiSettings.isMapToolbarEnabled = false
+                googleMap.uiSettings.isZoomControlsEnabled = false
+                googleMap.uiSettings.isScrollGesturesEnabled = false
+                googleMap.uiSettings.isZoomGesturesEnabled = false
+                googleMap.uiSettings.isRotateGesturesEnabled = false
+
+                val target = if (lat != 0.0 && lng != 0.0) {
+                    LatLng(lat, lng)
+                } else {
+                    LatLng(3.1833, 96.65)
+                }
+                googleMap.addMarker(MarkerOptions().position(target).title(service.name))
+                googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(target, 15f))
             }
-            Glide.with(this)
-                .load(staticMapUrl ?: R.drawable.img_hero_wedding)
-                .centerCrop()
-                .placeholder(R.drawable.img_service_placeholder)
-                .into(binding.ivMapPreview)
 
             binding.cardMapPreview.setOnClickListener { openLocationInMaps() }
+            binding.mapOverlay.setOnClickListener { openLocationInMaps() }
         }
 
         binding.tvDescription.text = service.description.ifBlank { "-" }
