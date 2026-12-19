@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/mehrava_primary</item>
@@ -42,36 +43,35 @@
 
     <style name="Theme.Mehrava" parent="Base.Theme.Mehrava" />
 
-    <!-- Editorial Typography (Playfair Display + Inter) -->
+    <!-- Modern Clean Typography (Inter) - Familiar for Indonesian Users -->
     <style name="TextAppearance.Mehrava.Brand" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="fontFamily">@font/playfair_display</item>
-        <item name="android:fontFamily">@font/playfair_display</item>
-        <item name="android:textSize">34sp</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">32sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.04</item>
         <item name="android:textColor">@color/mehrava_text_primary</item>
     </style>
 
     <style name="TextAppearance.Mehrava.HeroHeadline" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="fontFamily">@font/playfair_display</item>
-        <item name="android:fontFamily">@font/playfair_display</item>
-        <item name="android:textSize">26sp</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">24sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:lineSpacingExtra">4dp</item>
     </style>
 
     <style name="TextAppearance.Mehrava.PageTitle" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="fontFamily">@font/playfair_display</item>
-        <item name="android:fontFamily">@font/playfair_display</item>
-        <item name="android:textSize">25sp</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/mehrava_text_primary</item>
     </style>
 
     <style name="TextAppearance.Mehrava.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
-        <item name="fontFamily">@font/playfair_display</item>
-        <item name="android:fontFamily">@font/playfair_display</item>
-        <item name="android:textSize">19sp</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/mehrava_text_primary</item>
     </style>
