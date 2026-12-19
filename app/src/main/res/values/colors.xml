@@ -43,6 +43,17 @@
     <color name="status_cancelled">#615953</color>
     <color name="status_cancelled_bg">#EFECE8</color>
 
+    <color name="plum_900">#2D1524</color>
+    <color name="plum_800">#3D1E32</color>
+    <color name="rose_100">#F9EBEA</color>
+    <color name="paper_0">#FFFFFF</color>
+    <color name="ivory_50">#FDFBF7</color>
+    <color name="border_subtle">#EAE4DA</color>
+    <color name="champagne_500">#B08D46</color>
+    <color name="terracotta_500">#C85A32</color>
+    <color name="status_warning">#C68A2E</color>
+    <color name="status_success">#3E6348</color>
+
     <!-- Legacy aliases kept for full resource compatibility -->
     <color name="warm_ivory">@color/mehrava_bg</color>
     <color name="espresso">@color/mehrava_text_primary</color>

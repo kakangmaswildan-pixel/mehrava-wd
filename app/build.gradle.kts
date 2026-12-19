@@ -89,9 +89,10 @@ dependencies {
     implementation(libs.lifecycleViewModelKtx)
     implementation(libs.lifecycleLiveDataKtx)
 
-    // Google Maps & Location
+    // Google Maps, Location & Places SDK
     implementation(libs.playServicesMaps)
     implementation(libs.playServicesLocation)
+    implementation("com.google.android.libraries.places:places:3.3.0")
 
     // OkHttp
     implementation(libs.okhttp)
