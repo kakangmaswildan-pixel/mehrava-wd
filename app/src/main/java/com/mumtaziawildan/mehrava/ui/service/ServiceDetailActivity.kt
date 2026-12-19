@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import com.mumtaziawildan.mehrava.BuildConfig
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.FavoriteItem
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -306,6 +307,26 @@ class ServiceDetailActivity : AppCompatActivity() {
 
         // Body & Details
         binding.tvLocation.text = service.location.ifBlank { "-" }
+        val hasLocation = service.location.isNotBlank() || (service.latitude != 0.0 && service.longitude != 0.0)
+        binding.cardMapPreview.visibility = if (hasLocation) View.VISIBLE else View.GONE
+        if (hasLocation) {
+            val lat = service.latitude
+            val lng = service.longitude
+            val query = if (lat != 0.0 && lng != 0.0) "$lat,$lng" else service.location
+            val staticMapUrl = if (com.mumtaziawildan.mehrava.data.remote.GooglePlacesService.hasValidApiKey()) {
+                "https://maps.googleapis.com/maps/api/staticmap?center=${Uri.encode(query)}&zoom=15&size=600x300&markers=color:red%7C${Uri.encode(query)}&key=${BuildConfig.MAPS_API_KEY}"
+            } else {
+                null
+            }
+            Glide.with(this)
+                .load(staticMapUrl ?: R.drawable.img_hero_wedding)
+                .centerCrop()
+                .placeholder(R.drawable.img_service_placeholder)
+                .into(binding.ivMapPreview)
+
+            binding.cardMapPreview.setOnClickListener { openLocationInMaps() }
+        }
+
         binding.tvDescription.text = service.description.ifBlank { "-" }
         binding.tvCancellationPolicy.text = service.cancellationPolicy.ifBlank {
             getString(R.string.default_cancellation_policy)

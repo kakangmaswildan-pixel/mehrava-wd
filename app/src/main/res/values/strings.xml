@@ -407,6 +407,7 @@
     <string name="clear_all_filters">Reset</string>
     <string name="filter_status_title">Filter Status Pesanan</string>
     <string name="filter_active_desc">%1$d filter aktif</string>
+    <string name="tap_to_view_map">Ketuk untuk Buka Peta</string>
 
     <!-- Vendor Onboarding Form -->
     <string name="vendor_onboarding_title">Mulai Jadi Vendor</string>

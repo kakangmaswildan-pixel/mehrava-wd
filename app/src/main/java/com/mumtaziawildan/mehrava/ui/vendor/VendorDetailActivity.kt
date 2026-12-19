@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
+import com.mumtaziawildan.mehrava.BuildConfig
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.FavoriteItem
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -411,6 +412,25 @@ class VendorDetailActivity : AppCompatActivity() {
 
         // Location
         binding.tvAddress.text = store.address.ifBlank { store.city.ifBlank { "-" } }
+        val hasStoreLocation = binding.tvAddress.text.toString() != "-" || (store.latitude != 0.0 && store.longitude != 0.0)
+        binding.cardMapPreview.visibility = if (hasStoreLocation) View.VISIBLE else View.GONE
+        if (hasStoreLocation) {
+            val lat = store.latitude
+            val lng = store.longitude
+            val query = if (lat != 0.0 && lng != 0.0) "$lat,$lng" else store.address.ifBlank { store.city }
+            val staticMapUrl = if (com.mumtaziawildan.mehrava.data.remote.GooglePlacesService.hasValidApiKey()) {
+                "https://maps.googleapis.com/maps/api/staticmap?center=${Uri.encode(query)}&zoom=15&size=600x300&markers=color:red%7C${Uri.encode(query)}&key=${BuildConfig.MAPS_API_KEY}"
+            } else {
+                null
+            }
+            Glide.with(this)
+                .load(staticMapUrl ?: R.drawable.img_hero_wedding)
+                .centerCrop()
+                .placeholder(R.drawable.img_service_placeholder)
+                .into(binding.ivMapPreview)
+
+            binding.cardMapPreview.setOnClickListener { openMaps() }
+        }
         if (store.serviceArea.isNotBlank()) {
             binding.tvServiceAreaRow.visibility = View.VISIBLE
             binding.tvServiceArea.text = store.serviceArea
