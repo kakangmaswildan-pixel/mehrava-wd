@@ -1,23 +1,26 @@
 package com.mumtaziawildan.mehrava.ui.client
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
-import androidx.appcompat.widget.SearchView
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.Booking
 import com.mumtaziawildan.mehrava.data.model.BookingStatus
 import com.mumtaziawildan.mehrava.data.model.Resource
 import com.mumtaziawildan.mehrava.databinding.FragmentClientOrdersBinding
 import com.mumtaziawildan.mehrava.ui.booking.OrderAdapter
-import com.mumtaziawildan.mehrava.ui.service.CategoryAdapter
-import com.mumtaziawildan.mehrava.utils.AuthUiHelper
+import com.mumtaziawildan.mehrava.ui.booking.StatusFilterSheetHelper
+import com.mumtaziawildan.mehrava.ui.booking.TransactionDetailActivity
 import com.mumtaziawildan.mehrava.utils.OrderFilterUtils
+import com.mumtaziawildan.mehrava.viewmodel.AuthViewModel
 import com.mumtaziawildan.mehrava.viewmodel.BookingViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ViewModelFactory
 
@@ -26,146 +29,160 @@ class ClientOrdersFragment : Fragment() {
     private var _binding: FragmentClientOrdersBinding? = null
     private val binding get() = _binding!!
 
-    private val bookingViewModel: BookingViewModel by viewModels { ViewModelFactory(requireContext()) }
+    private val authViewModel: AuthViewModel by activityViewModels { ViewModelFactory(requireContext()) }
+    private val bookingViewModel: BookingViewModel by activityViewModels { ViewModelFactory(requireContext()) }
 
     private lateinit var orderAdapter: OrderAdapter
-    private lateinit var statusAdapter: CategoryAdapter
-
-    private var fullOrderList: List<Booking> = emptyList()
+    private var allOrders: List<Booking> = emptyList()
     private var currentQuery: String = ""
-    private var selectedStatus: OrderFilterUtils.StatusFilter = OrderFilterUtils.StatusFilter.ALL
+    private var statusFilter: OrderFilterUtils.StatusFilter = OrderFilterUtils.StatusFilter.ALL
+    private var isUpdatingQuickChips: Boolean = false
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentClientOrdersBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val uid = authViewModel.getCurrentUser()?.uid ?: return
 
-        val currentUser = AuthUiHelper.requireAuthenticatedUser(requireActivity()) ?: return
-
-        setupAdapterAndFilters()
-        observeData()
-
-        bookingViewModel.loadClientBookings(currentUser.uid)
-    }
-
-    private fun setupAdapterAndFilters() {
-        val statusLabels = OrderFilterUtils.StatusFilter.entries.map { it.label }
-        statusAdapter = CategoryAdapter(statusLabels, selectedStatus.label) { label ->
-            selectedStatus = OrderFilterUtils.StatusFilter.entries
-                .firstOrNull { it.label == label } ?: OrderFilterUtils.StatusFilter.ALL
-            applyFilters()
-        }
-        binding.rvStatusFilters.adapter = statusAdapter
-
-        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                currentQuery = query.orEmpty()
-                applyFilters()
-                binding.searchView.clearFocus()
-                return true
-            }
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                currentQuery = newText.orEmpty()
-                applyFilters()
-                return true
-            }
-        })
-
-        binding.layoutEmpty.btnResetFilter.setOnClickListener {
-            currentQuery = ""
-            binding.searchView.setQuery("", false)
-            binding.searchView.clearFocus()
-            selectedStatus = OrderFilterUtils.StatusFilter.ALL
-            statusAdapter.selectCategory(selectedStatus.label)
-            applyFilters()
+        savedInstanceState?.getString(KEY_STATUS_FILTER)?.let { saved ->
+            statusFilter = runCatching { OrderFilterUtils.StatusFilter.valueOf(saved) }
+                .getOrDefault(OrderFilterUtils.StatusFilter.ALL)
         }
 
         orderAdapter = OrderAdapter(
-            isVendorView = false,
-            onPrimaryAction = { },
-            onSecondaryAction = { booking ->
-                MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.cancel_order)
-                    .setMessage(R.string.confirm_cancel_order)
-                    .setPositiveButton(R.string.yes) { _, _ ->
-                        bookingViewModel.updateBookingStatus(booking.bookingId, BookingStatus.CANCELLED.name)
-                    }
-                    .setNegativeButton(R.string.no, null)
-                    .show()
-            }
+            isVendorMode = false,
+            onDetailClick = { booking ->
+                val intent = Intent(requireContext(), TransactionDetailActivity::class.java)
+                intent.putExtra(TransactionDetailActivity.EXTRA_BOOKING_ID, booking.bookingId)
+                intent.putExtra(TransactionDetailActivity.EXTRA_IS_VENDOR, false)
+                startActivity(intent)
+            },
+            onCancelClick = { booking -> confirmCancel(booking) }
         )
+        binding.rvOrders.layoutManager = LinearLayoutManager(requireContext())
         binding.rvOrders.adapter = orderAdapter
-    }
 
-    private fun applyFilters() {
-        val filtered = OrderFilterUtils.filterAndSort(
-            bookings = fullOrderList,
-            query = currentQuery,
-            statusFilter = selectedStatus
-        )
-        if (filtered.isEmpty()) {
-            val hasFilter = currentQuery.isNotBlank() || selectedStatus != OrderFilterUtils.StatusFilter.ALL
-            binding.layoutEmpty.layoutEmpty.visibility = View.VISIBLE
-            binding.layoutEmpty.tvEmptyMessage.text = if (hasFilter) {
-                getString(R.string.no_search_results)
-            } else {
-                getString(R.string.no_orders_yet)
-            }
-            binding.layoutEmpty.btnResetFilter.visibility = if (hasFilter) View.VISIBLE else View.GONE
-        } else {
-            binding.layoutEmpty.layoutEmpty.visibility = View.GONE
+        binding.etSearch.doAfterTextChanged {
+            currentQuery = it?.toString().orEmpty()
+            applyFilter()
         }
-        orderAdapter.submitList(filtered)
-    }
+        binding.cgStatusQuickFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+            if (isUpdatingQuickChips) return@setOnCheckedStateChangeListener
+            val target = when (checkedIds.firstOrNull()) {
+                R.id.chipQuickPending -> OrderFilterUtils.StatusFilter.PENDING
+                R.id.chipQuickAccepted -> OrderFilterUtils.StatusFilter.ACCEPTED
+                R.id.chipQuickInProgress -> OrderFilterUtils.StatusFilter.IN_PROGRESS
+                R.id.chipQuickCompleted -> OrderFilterUtils.StatusFilter.COMPLETED
+                R.id.chipQuickClosed -> OrderFilterUtils.StatusFilter.CLOSED
+                else -> OrderFilterUtils.StatusFilter.ALL
+            }
+            if (statusFilter != target) {
+                statusFilter = target
+                applyFilter()
+            }
+        }
+        binding.btnFilter.setOnClickListener {
+            StatusFilterSheetHelper.show(
+                context = requireContext(),
+                layoutInflater = layoutInflater,
+                currentFilter = statusFilter
+            ) { selected ->
+                statusFilter = selected
+                applyFilter()
+            }
+        }
+        StatusFilterSheetHelper.updateBadge(binding.btnFilter, binding.tvFilterBadge, statusFilter)
+        syncQuickChips()
+        binding.errorState.btnRetry.setOnClickListener { bookingViewModel.loadClientBookings(uid) }
 
-    private fun observeData() {
-        bookingViewModel.clientBookings.observe(viewLifecycleOwner) { resource ->
-            when (resource) {
+        bookingViewModel.clientBookings.observe(viewLifecycleOwner) { res ->
+            when (res) {
                 is Resource.Loading -> {
                     binding.progressBar.visibility = View.VISIBLE
-                    binding.layoutEmpty.layoutEmpty.visibility = View.GONE
+                    binding.emptyState.root.visibility = View.GONE
+                    binding.errorState.root.visibility = View.GONE
                 }
                 is Resource.Success -> {
                     binding.progressBar.visibility = View.GONE
-                    fullOrderList = resource.data
-                    applyFilters()
+                    binding.errorState.root.visibility = View.GONE
+                    allOrders = res.data
+                    applyFilter()
                 }
                 is Resource.Error -> {
                     binding.progressBar.visibility = View.GONE
-                    if (fullOrderList.isEmpty()) {
-                        binding.layoutEmpty.layoutEmpty.visibility = View.VISIBLE
-                        binding.layoutEmpty.tvEmptyMessage.text = resource.message
-                        binding.layoutEmpty.btnResetFilter.visibility = View.GONE
-                    }
-                    Toast.makeText(requireContext(), resource.message, Toast.LENGTH_SHORT).show()
+                    binding.rvOrders.visibility = View.GONE
+                    binding.emptyState.root.visibility = View.GONE
+                    binding.errorState.root.visibility = View.VISIBLE
+                    binding.errorState.tvErrorMessage.text = res.message
                 }
             }
         }
 
-        bookingViewModel.isUpdateLoading.observe(viewLifecycleOwner) { isLoading ->
-            binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-        }
-
         bookingViewModel.updateEvent.observe(viewLifecycleOwner) { event ->
-            val resource = event.getContentIfNotHandled() ?: return@observe
-            if (resource is Resource.Success) {
-                Toast.makeText(requireContext(), "Pesanan berhasil dibatalkan", Toast.LENGTH_SHORT).show()
-            } else if (resource is Resource.Error) {
-                Toast.makeText(requireContext(), resource.message, Toast.LENGTH_LONG).show()
+            val res = event.getContentIfNotHandled() ?: return@observe
+            when (res) {
+                is Resource.Success -> Snackbar.make(binding.root, R.string.status_updated, Snackbar.LENGTH_SHORT).show()
+                is Resource.Error -> Snackbar.make(binding.root, res.message, Snackbar.LENGTH_LONG).show()
+                is Resource.Loading -> Unit
             }
         }
+
+        bookingViewModel.loadClientBookings(uid)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_STATUS_FILTER, statusFilter.name)
+    }
+
+    private fun applyFilter() {
+        StatusFilterSheetHelper.updateBadge(binding.btnFilter, binding.tvFilterBadge, statusFilter)
+        syncQuickChips()
+        val filtered = OrderFilterUtils.filterAndSort(allOrders, currentQuery, statusFilter)
+        orderAdapter.submitList(filtered)
+        binding.rvOrders.visibility = if (filtered.isEmpty()) View.GONE else View.VISIBLE
+        binding.emptyState.root.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+        binding.emptyState.tvEmptyTitle.setText(R.string.no_orders_yet)
+        binding.emptyState.tvEmptySubtitle.setText(R.string.no_orders_subtitle)
+        binding.emptyState.btnEmptyAction.visibility = View.GONE
+    }
+
+    private fun syncQuickChips() {
+        val targetId = when (statusFilter) {
+            OrderFilterUtils.StatusFilter.PENDING -> R.id.chipQuickPending
+            OrderFilterUtils.StatusFilter.ACCEPTED -> R.id.chipQuickAccepted
+            OrderFilterUtils.StatusFilter.IN_PROGRESS -> R.id.chipQuickInProgress
+            OrderFilterUtils.StatusFilter.COMPLETED -> R.id.chipQuickCompleted
+            OrderFilterUtils.StatusFilter.CLOSED -> R.id.chipQuickClosed
+            OrderFilterUtils.StatusFilter.ALL -> R.id.chipQuickAll
+        }
+        if (binding.cgStatusQuickFilter.checkedChipId != targetId) {
+            isUpdatingQuickChips = true
+            binding.cgStatusQuickFilter.check(targetId)
+            isUpdatingQuickChips = false
+        }
+    }
+
+    private fun confirmCancel(booking: Booking) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.cancel_order)
+            .setMessage(R.string.confirm_cancel_order)
+            .setPositiveButton(R.string.yes) { _, _ ->
+                bookingViewModel.updateBookingStatus(booking.bookingId, BookingStatus.CANCELLED.name)
+            }
+            .setNegativeButton(R.string.no, null)
+            .show()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private const val KEY_STATUS_FILTER = "key_status_filter"
     }
 }

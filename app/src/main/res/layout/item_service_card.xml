@@ -1,109 +1,139 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeColor="@color/soft_beige"
-    app:strokeWidth="1dp">
+    android:layout_margin="@dimen/space_2xs"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="wrap_content">
 
         <ImageView
-            android:id="@+id/iv_service_image"
-            android:layout_width="match_parent"
-            android:layout_height="140dp"
+            android:id="@+id/ivServiceImage"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@null"
             android:scaleType="centerCrop"
-            android:src="@drawable/ic_image_placeholder"
-            android:contentDescription="@string/service_name" />
+            android:src="@drawable/img_service_placeholder"
+            app:layout_constraintDimensionRatio="H,4:3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvCategoryBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/space_xs"
+            android:background="@drawable/bg_status_badge"
+            android:backgroundTint="@color/mehrava_badge_overlay_bg"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/space_xs"
+            android:paddingVertical="@dimen/space_2xs"
+            android:textAppearance="@style/TextAppearance.Mehrava.Badge"
+            android:textColor="@color/mehrava_text_primary"
+            app:layout_constraintStart_toStartOf="@id/ivServiceImage"
+            app:layout_constraintTop_toTopOf="@id/ivServiceImage" />
+
+        <ImageButton
+            android:id="@+id/btnFavorite"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_avatar_circle"
+            android:backgroundTint="@color/mehrava_scrim_dark"
+            android:contentDescription="@string/save_favorite"
+            android:padding="12dp"
+            android:src="@drawable/ic_heart_outline"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/ivServiceImage"
+            app:layout_constraintTop_toTopOf="@id/ivServiceImage"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvServiceName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_sm"
+            android:layout_marginTop="@dimen/space_sm"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivServiceImage" />
+
+        <TextView
+            android:id="@+id/tvVendorName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_sm"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvServiceName" />
+
+        <TextView
+            android:id="@+id/tvPrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:layout_marginTop="@dimen/space_xs"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Mehrava.Price"
+            app:layout_constraintBottom_toTopOf="@id/layoutVendorActions"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvVendorName"
+            app:layout_goneMarginBottom="@dimen/space_sm" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/layoutVendorActions"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="12dp">
+            android:layout_marginHorizontal="@dimen/space_xs"
+            android:layout_marginBottom="@dimen/space_xs"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
-            <TextView
-                android:id="@+id/tv_category_badge"
-                android:layout_width="wrap_content"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEdit"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_status_badge"
-                android:backgroundTint="@color/soft_beige"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="2dp"
-                android:textColor="@color/espresso"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                tools:text="Photography" />
+                android:layout_weight="1"
+                android:minHeight="@dimen/touch_target_min"
+                android:text="@string/edit"
+                android:textAllCaps="false"
+                android:textColor="@color/mehrava_primary"
+                android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/tv_service_name"
-                android:layout_width="match_parent"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/espresso"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="Prewedding Minimalist Package" />
-
-            <TextView
-                android:id="@+id/tv_vendor_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                tools:text="Wildan Photography Studio" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:src="@drawable/ic_location"
-                    app:tint="@color/text_secondary"
-                    android:contentDescription="@string/location" />
-
-                <TextView
-                    android:id="@+id/tv_location"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11sp"
-                    tools:text="Bandung" />
-
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_price"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textColor="@color/champagne_dark"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="Rp 5.500.000" />
-
+                android:layout_weight="1"
+                android:minHeight="@dimen/touch_target_min"
+                android:text="@string/delete"
+                android:textAllCaps="false"
+                android:textColor="@color/status_rejected"
+                android:textSize="12sp" />
         </LinearLayout>
 
-    </LinearLayout>
-
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_dashboard"
-        android:icon="@drawable/ic_dashboard"
+        android:icon="@drawable/ic_home"
         android:title="@string/nav_dashboard" />
     <item
-        android:id="@+id/nav_business"
-        android:icon="@drawable/ic_business"
-        android:title="@string/nav_business" />
+        android:id="@+id/nav_stores"
+        android:icon="@drawable/ic_store"
+        android:title="@string/nav_stores" />
     <item
-        android:id="@+id/nav_booking"
+        android:id="@+id/nav_services"
+        android:icon="@drawable/ic_services"
+        android:title="@string/nav_catalog" />
+    <item
+        android:id="@+id/nav_orders"
         android:icon="@drawable/ic_orders"
-        android:title="@string/nav_booking" />
+        android:title="@string/nav_orders" />
     <item
-        android:id="@+id/nav_crm"
-        android:icon="@drawable/ic_crm"
-        android:title="@string/nav_crm" />
-    <item
-        android:id="@+id/nav_analytics"
-        android:icon="@drawable/ic_analytics"
-        android:title="@string/nav_analytics" />
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/nav_profile" />
 </menu>

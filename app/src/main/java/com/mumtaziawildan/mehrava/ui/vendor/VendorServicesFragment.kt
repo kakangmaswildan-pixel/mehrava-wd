@@ -5,20 +5,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
-import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.GridLayoutManager
+import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.Resource
 import com.mumtaziawildan.mehrava.data.model.Service
+import com.mumtaziawildan.mehrava.data.model.Store
 import com.mumtaziawildan.mehrava.databinding.FragmentVendorServicesBinding
 import com.mumtaziawildan.mehrava.ui.service.AddEditServiceActivity
 import com.mumtaziawildan.mehrava.ui.service.ServiceAdapter
-import com.mumtaziawildan.mehrava.utils.AuthUiHelper
-import com.mumtaziawildan.mehrava.utils.ServiceFilterUtils
+import com.mumtaziawildan.mehrava.utils.ThemePreferenceManager
+import com.mumtaziawildan.mehrava.viewmodel.AuthViewModel
+import com.mumtaziawildan.mehrava.viewmodel.MarketplaceViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ServiceViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ViewModelFactory
 
@@ -27,18 +29,15 @@ class VendorServicesFragment : Fragment() {
     private var _binding: FragmentVendorServicesBinding? = null
     private val binding get() = _binding!!
 
-    private val serviceViewModel: ServiceViewModel by viewModels { ViewModelFactory(requireContext()) }
+    private val authViewModel: AuthViewModel by activityViewModels { ViewModelFactory(requireContext()) }
+    private val serviceViewModel: ServiceViewModel by activityViewModels { ViewModelFactory(requireContext()) }
+    private val marketplaceViewModel: MarketplaceViewModel by activityViewModels { ViewModelFactory(requireContext()) }
 
     private lateinit var serviceAdapter: ServiceAdapter
-    private var currentVendorId: String = ""
-    private var fullVendorServices: List<Service> = emptyList()
-    private var currentQuery: String = ""
+    private var allVendorServices: List<Service> = emptyList()
+    private var selectedStoreFilterId: String = ""
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentVendorServicesBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -46,137 +45,150 @@ class VendorServicesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val currentUser = AuthUiHelper.requireAuthenticatedUser(requireActivity()) ?: return
-        currentVendorId = currentUser.uid
+        val uid = authViewModel.getCurrentUser()?.uid ?: return
 
-        setupAdapter()
-        setupListeners()
-        observeData()
-
-        serviceViewModel.loadVendorServices(currentVendorId)
-    }
-
-    private fun setupAdapter() {
-        serviceAdapter = ServiceAdapter { service ->
-            val options = arrayOf("Edit Layanan", "Hapus Layanan")
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(service.name)
-                .setItems(options) { _, which ->
-                    when (which) {
-                        0 -> {
-                            val intent = Intent(requireContext(), AddEditServiceActivity::class.java).apply {
-                                putExtra("SERVICE_ID", service.serviceId)
-                            }
-                            startActivity(intent)
-                        }
-                        1 -> {
-                            MaterialAlertDialogBuilder(requireContext())
-                                .setTitle(R.string.delete_service)
-                                .setMessage(R.string.confirm_delete_service)
-                                .setPositiveButton(R.string.yes) { _, _ ->
-                                    serviceViewModel.deleteService(service.serviceId)
-                                }
-                                .setNegativeButton(R.string.no, null)
-                                .show()
-                        }
-                    }
-                }
-                .show()
-        }
-
-        binding.rvVendorServices.layoutManager = GridLayoutManager(requireContext(), 2)
-        binding.rvVendorServices.adapter = serviceAdapter
-    }
-
-    private fun setupListeners() {
-        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                currentQuery = query.orEmpty()
-                applyFilter()
-                binding.searchView.clearFocus()
-                return true
-            }
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                currentQuery = newText.orEmpty()
-                applyFilter()
-                return true
-            }
-        })
-
-        binding.layoutEmpty.btnResetFilter.setOnClickListener {
-            currentQuery = ""
-            binding.searchView.setQuery("", false)
-            binding.searchView.clearFocus()
-            applyFilter()
-        }
+        serviceAdapter = ServiceAdapter(
+            isVendorMode = true,
+            onItemClick = { openEditService(it) },
+            onEditClick = { openEditService(it) },
+            onDeleteClick = { confirmDelete(it) }
+        )
+        binding.rvServices.layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.rvServices.adapter = serviceAdapter
 
         binding.fabAddService.setOnClickListener {
             val intent = Intent(requireContext(), AddEditServiceActivity::class.java)
+            val preselected = selectedStoreFilterId.ifBlank { ThemePreferenceManager.getActiveStoreId(requireContext()) }
+            if (preselected.isNotBlank()) {
+                intent.putExtra(AddEditServiceActivity.EXTRA_STORE_ID, preselected)
+            }
             startActivity(intent)
         }
-    }
-
-    private fun applyFilter() {
-        val filtered = ServiceFilterUtils.filterAndSort(
-            services = fullVendorServices,
-            query = currentQuery
-        )
-        if (filtered.isEmpty()) {
-            val hasQuery = currentQuery.isNotBlank()
-            binding.layoutEmpty.layoutEmpty.visibility = View.VISIBLE
-            binding.layoutEmpty.tvEmptyMessage.text = if (hasQuery) {
-                "Layanan untuk \"${currentQuery.trim()}\" tidak ditemukan."
-            } else {
-                getString(R.string.no_services_found)
-            }
-            binding.layoutEmpty.btnResetFilter.visibility = if (hasQuery) View.VISIBLE else View.GONE
-        } else {
-            binding.layoutEmpty.layoutEmpty.visibility = View.GONE
+        binding.btnPortfolio.setOnClickListener {
+            startActivity(Intent(requireContext(), PortfolioManageActivity::class.java))
         }
-        serviceAdapter.submitList(filtered)
-    }
+        binding.btnAvailability.setOnClickListener {
+            startActivity(Intent(requireContext(), AvailabilityActivity::class.java))
+        }
+        binding.errorState.btnRetry.setOnClickListener { serviceViewModel.loadVendorServices(uid) }
 
-    private fun observeData() {
-        serviceViewModel.vendorServices.observe(viewLifecycleOwner) { resource ->
-            when (resource) {
+        marketplaceViewModel.ownerStores.observe(viewLifecycleOwner) { res ->
+            if (res is Resource.Success) {
+                renderStoreChips(res.data)
+            }
+        }
+
+        serviceViewModel.vendorServices.observe(viewLifecycleOwner) { res ->
+            when (res) {
                 is Resource.Loading -> {
                     binding.progressBar.visibility = View.VISIBLE
-                    binding.layoutEmpty.layoutEmpty.visibility = View.GONE
+                    binding.emptyState.root.visibility = View.GONE
+                    binding.errorState.root.visibility = View.GONE
                 }
                 is Resource.Success -> {
                     binding.progressBar.visibility = View.GONE
-                    fullVendorServices = resource.data
-                    applyFilter()
+                    binding.errorState.root.visibility = View.GONE
+                    allVendorServices = res.data
+                    applyStoreFilter()
                 }
                 is Resource.Error -> {
                     binding.progressBar.visibility = View.GONE
-                    if (fullVendorServices.isEmpty()) {
-                        binding.layoutEmpty.layoutEmpty.visibility = View.VISIBLE
-                        binding.layoutEmpty.tvEmptyMessage.text = resource.message
-                        binding.layoutEmpty.btnResetFilter.visibility = View.GONE
-                    }
-                    Toast.makeText(requireContext(), resource.message, Toast.LENGTH_LONG).show()
+                    binding.rvServices.visibility = View.GONE
+                    binding.emptyState.root.visibility = View.GONE
+                    binding.errorState.root.visibility = View.VISIBLE
+                    binding.errorState.tvErrorMessage.text = res.message
                 }
             }
-        }
-
-        serviceViewModel.isDeleteLoading.observe(viewLifecycleOwner) { isDeleting ->
-            binding.progressBar.visibility = if (isDeleting) View.VISIBLE else View.GONE
         }
 
         serviceViewModel.deleteEvent.observe(viewLifecycleOwner) { event ->
-            val resource = event.getContentIfNotHandled() ?: return@observe
-            when (resource) {
-                is Resource.Success -> {
-                    Toast.makeText(requireContext(), R.string.service_deleted, Toast.LENGTH_SHORT).show()
-                }
-                is Resource.Error -> {
-                    Toast.makeText(requireContext(), resource.message, Toast.LENGTH_LONG).show()
-                }
+            val res = event.getContentIfNotHandled() ?: return@observe
+            when (res) {
+                is Resource.Success -> Snackbar.make(binding.root, R.string.service_deleted, Snackbar.LENGTH_SHORT).show()
+                is Resource.Error -> Snackbar.make(binding.root, res.message, Snackbar.LENGTH_LONG).show()
                 is Resource.Loading -> Unit
             }
         }
+
+        marketplaceViewModel.loadOwnerStores(uid)
+        serviceViewModel.loadVendorServices(uid)
+    }
+
+    private fun renderStoreChips(stores: List<Store>) {
+        if (stores.size <= 1) {
+            if (stores.size == 1) {
+                ThemePreferenceManager.setActiveStoreId(requireContext(), stores.first().storeId)
+            }
+            binding.scrollStoreChips.visibility = View.GONE
+            selectedStoreFilterId = ""
+            applyStoreFilter()
+            return
+        }
+
+        binding.scrollStoreChips.visibility = View.VISIBLE
+        binding.cgStoreFilter.removeAllViews()
+
+        if (selectedStoreFilterId.isNotBlank() && stores.none { it.storeId == selectedStoreFilterId }) {
+            selectedStoreFilterId = ""
+        }
+
+        val allChip = Chip(requireContext()).apply {
+            id = View.generateViewId()
+            text = getString(R.string.all_stores)
+            isCheckable = true
+            isChecked = selectedStoreFilterId.isBlank()
+            setOnClickListener {
+                selectedStoreFilterId = ""
+                applyStoreFilter()
+            }
+        }
+        binding.cgStoreFilter.addView(allChip)
+
+        stores.forEach { store ->
+            val chip = Chip(requireContext()).apply {
+                id = View.generateViewId()
+                text = store.name
+                isCheckable = true
+                isChecked = selectedStoreFilterId == store.storeId
+                setOnClickListener {
+                    selectedStoreFilterId = store.storeId
+                    ThemePreferenceManager.setActiveStoreId(requireContext(), store.storeId)
+                    applyStoreFilter()
+                }
+            }
+            binding.cgStoreFilter.addView(chip)
+        }
+    }
+
+    private fun applyStoreFilter() {
+        val filtered = if (selectedStoreFilterId.isBlank()) {
+            allVendorServices
+        } else {
+            allVendorServices.filter { it.storeId == selectedStoreFilterId }
+        }
+        serviceAdapter.submitList(filtered)
+        binding.rvServices.visibility = if (filtered.isEmpty()) View.GONE else View.VISIBLE
+        binding.emptyState.root.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+        binding.emptyState.tvEmptyTitle.setText(R.string.no_services_found)
+        binding.emptyState.tvEmptySubtitle.setText(R.string.empty_stores_subtitle)
+        binding.emptyState.btnEmptyAction.visibility = View.GONE
+    }
+
+    private fun openEditService(service: Service) {
+        val intent = Intent(requireContext(), AddEditServiceActivity::class.java)
+        intent.putExtra(AddEditServiceActivity.EXTRA_SERVICE_ID, service.serviceId)
+        startActivity(intent)
+    }
+
+    private fun confirmDelete(service: Service) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.delete_service)
+            .setMessage(R.string.confirm_delete_service)
+            .setPositiveButton(R.string.delete) { _, _ ->
+                serviceViewModel.deleteService(service.serviceId)
+            }
+            .setNegativeButton(R.string.no, null)
+            .show()
     }
 
     override fun onDestroyView() {

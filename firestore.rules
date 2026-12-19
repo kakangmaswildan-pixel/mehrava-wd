@@ -2,120 +2,28 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ===============================================================
-    // Assumed Data Model
-    // ===============================================================
-    //
-    // This security rules file assumes the following data structures:
-    //
-    // Collection: users
-    // Document ID: {uid} (Firebase Auth UID)
-    // Fields:
-    //   - uid: string (required, immutable, must equal {uid})
-    //   - fullName: string (required, 1..100 chars)
-    //   - email: string (required, immutable, valid email, 5..254 chars, matches auth token email on create if present)
-    //   - role: string (required, immutable, 'CLIENT' or 'VENDOR')
-    //   - phone: string (required, 0..30 chars)
-    //   - photoUrl: string (required, '' or valid http/https URL, 0..2048 chars)
-    //   - createdAt: number (required, immutable, > 0, epoch millis)
-    //
-    // Collection: services
-    // Document ID: {serviceId}
-    // Fields:
-    //   - serviceId: string (required, immutable, must equal {serviceId})
-    //   - vendorId: string (required, immutable, must equal creator UID)
-    //   - vendorName: string (required, 0..100 chars)
-    //   - name: string (required, 1..120 chars)
-    //   - category: string (required, 1..60 chars)
-    //   - price: number (required, >= 0, <= 10000000000)
-    //   - description: string (required, 0..3000 chars)
-    //   - imageUrl: string (required, '' or valid http/https URL, 0..2048 chars)
-    //   - location: string (required, 1..200 chars)
-    //   - isActive: bool (required)
-    //   - createdAt: number (required, immutable, > 0, epoch millis)
-    //   - updatedAt: number (required, > 0, epoch millis)
-    //
-    // Collection: bookings
-    // Document ID: {bookingId}
-    // Fields:
-    //   - bookingId: string (required, immutable, must equal {bookingId})
-    //   - clientId: string (required, immutable, must equal creator UID)
-    //   - clientName: string (required, immutable, 0..100 chars)
-    //   - vendorId: string (required, immutable, 1..128 chars, != clientId)
-    //   - serviceId: string (required, immutable, 1..128 chars)
-    //   - serviceName: string (required, immutable, 1..120 chars)
-    //   - servicePrice: number (required, immutable, >= 0, <= 10000000000)
-    //   - eventDate: string (required, immutable, 1..60 chars)
-    //   - eventLocation: string (required, immutable, 1..200 chars)
-    //   - note: string (required, immutable, 0..1000 chars)
-    //   - status: string (required, 'PENDING' on create; valid state transitions on update)
-    //   - createdAt: number (required, immutable, > 0, epoch millis)
-    //   - updatedAt: number (required, > 0, epoch millis)
-    //
-    // ===============================================================
-
-    // ===============================================================
-    // Helper Functions
-    // ===============================================================
-
-    // Check if the request is from an authenticated Firebase Auth user
     function isAuthenticated() {
       return request.auth != null;
     }
 
-    // Check if the authenticated user owns the document by path UID
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Verify UID field matches the authenticated user on create
-    function uidUnchanged() {
-      return !('uid' in request.resource.data) ||
-        request.resource.data.uid == request.auth.uid;
-    }
-
-    // Verify UID field is not modified on update
-    function uidNotModified() {
-      return !('uid' in request.resource.data) ||
-        request.resource.data.uid == resource.data.uid;
-    }
-
-    // Check that all required fields exist on the resulting document
-    function hasRequiredFields(fields) {
-      return request.resource.data.keys().hasAll(fields);
-    }
-
-    // Check that no unexpected fields exist on the resulting document
-    function hasOnlyAllowedFields(fields) {
-      return request.resource.data.keys().hasOnly(fields);
-    }
-
-    // Check that specified immutable fields were not changed on update
-    function areImmutableFieldsUnchanged(fields) {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
-    }
-
-    // Validate string type and inclusive length bounds
     function isValidString(value, minLen, maxLen) {
-      return value is string &&
-        value.size() >= minLen &&
-        value.size() <= maxLen;
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
     }
 
-    // Validate URL format (must start with https:// or http://)
     function isValidUrl(url) {
       return url is string &&
         url.size() <= 2048 &&
         (url.matches("^https://.*") || url.matches("^http://.*"));
     }
 
-    // Validate optional URL field (allows empty string or valid http/https URL)
     function isValidOptionalUrl(url) {
-      return url is string &&
-        (url == "" || isValidUrl(url));
+      return url is string && (url == "" || isValidUrl(url));
     }
 
-    // Validate email format and bounded length
     function isValidEmail(email) {
       return email is string &&
         email.size() >= 5 &&
@@ -123,167 +31,328 @@ service cloud.firestore {
         email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
 
-    // Retrieve the authenticated user's role safely from /users/{uid}
-    function hasUserRole(role) {
+    function hasVendorCapability() {
       return isAuthenticated() &&
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
-    }
-
-    // ===============================================================
-    // Domain Validators (Used in BOTH create and update)
-    // ===============================================================
-
-    function isValidUser(data, userId) {
-      let allowedFields = ['uid', 'fullName', 'email', 'role', 'phone', 'photoUrl', 'createdAt'];
-      return hasOnlyAllowedFields(allowedFields) &&
-        hasRequiredFields(allowedFields) &&
-        isValidString(data.uid, 1, 128) &&
-        data.uid == userId &&
-        isValidString(data.fullName, 1, 100) &&
-        isValidEmail(data.email) &&
-        data.role in ['CLIENT', 'VENDOR'] &&
-        isValidString(data.phone, 0, 30) &&
-        isValidOptionalUrl(data.photoUrl) &&
-        data.createdAt is number &&
-        data.createdAt > 0;
-    }
-
-    function isValidService(data, serviceId) {
-      let allowedFields = [
-        'serviceId', 'vendorId', 'vendorName', 'name', 'category',
-        'price', 'description', 'imageUrl', 'location', 'isActive',
-        'createdAt', 'updatedAt'
-      ];
-      return hasOnlyAllowedFields(allowedFields) &&
-        hasRequiredFields(allowedFields) &&
-        isValidString(data.serviceId, 1, 128) &&
-        data.serviceId == serviceId &&
-        isValidString(data.vendorId, 1, 128) &&
-        isValidString(data.vendorName, 0, 100) &&
-        isValidString(data.name, 1, 120) &&
-        isValidString(data.category, 1, 60) &&
-        data.price is number &&
-        data.price >= 0 &&
-        data.price <= 10000000000 &&
-        isValidString(data.description, 0, 3000) &&
-        isValidOptionalUrl(data.imageUrl) &&
-        isValidString(data.location, 1, 200) &&
-        data.isActive is bool &&
-        data.createdAt is number &&
-        data.createdAt > 0 &&
-        data.updatedAt is number &&
-        data.updatedAt > 0;
-    }
-
-    function isValidBooking(data, bookingId) {
-      let allowedFields = [
-        'bookingId', 'clientId', 'clientName', 'vendorId', 'serviceId',
-        'serviceName', 'servicePrice', 'eventDate', 'eventLocation',
-        'note', 'status', 'createdAt', 'updatedAt'
-      ];
-      return hasOnlyAllowedFields(allowedFields) &&
-        hasRequiredFields(allowedFields) &&
-        isValidString(data.bookingId, 1, 128) &&
-        data.bookingId == bookingId &&
-        isValidString(data.clientId, 1, 128) &&
-        isValidString(data.clientName, 0, 100) &&
-        isValidString(data.vendorId, 1, 128) &&
-        data.vendorId != data.clientId &&
-        isValidString(data.serviceId, 1, 128) &&
-        isValidString(data.serviceName, 1, 120) &&
-        data.servicePrice is number &&
-        data.servicePrice >= 0 &&
-        data.servicePrice <= 10000000000 &&
-        isValidString(data.eventDate, 1, 60) &&
-        isValidString(data.eventLocation, 1, 200) &&
-        isValidString(data.note, 0, 1000) &&
-        data.status in ['PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED', 'COMPLETED'] &&
-        data.createdAt is number &&
-        data.createdAt > 0 &&
-        data.updatedAt is number &&
-        data.updatedAt > 0;
-    }
-
-    function isValidBookingStatusTransition() {
-      let prevStatus = resource.data.status;
-      let nextStatus = request.resource.data.status;
-      let isClientCancel = resource.data.clientId == request.auth.uid &&
-        prevStatus == 'PENDING' &&
-        nextStatus == 'CANCELLED';
-      let isVendorUpdate = resource.data.vendorId == request.auth.uid &&
         (
-          (prevStatus == 'PENDING' && nextStatus in ['ACCEPTED', 'REJECTED']) ||
-          (prevStatus == 'ACCEPTED' && nextStatus == 'COMPLETED')
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'VENDOR' ||
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('hasVendorAccess', false) == true
         );
-      return isClientCancel || isVendorUpdate;
     }
 
-    // ===============================================================
-    // Collection Rules
-    // ===============================================================
+    // Master Categories (read-only for authenticated users)
+    match /categories/{categoryId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
 
-    // Users collection: strict owner-only access (contains PII: email, phone)
+    // Users collection: strict owner-only access with immutable role/email/authProvider
     match /users/{uid} {
       allow read: if isOwner(uid);
 
       allow create: if isOwner(uid) &&
-        uidUnchanged() &&
-        isValidUser(request.resource.data, uid) &&
-        (!('email' in request.auth.token) ||
-          !(request.auth.token.email is string) ||
-          request.resource.data.email.lower() == request.auth.token.email.lower());
+        request.resource.data.uid == uid &&
+        isValidString(request.resource.data.fullName, 1, 100) &&
+        isValidEmail(request.resource.data.email) &&
+        request.resource.data.role in ['CLIENT', 'VENDOR'] &&
+        request.resource.data.get('authProvider', 'PASSWORD') in ['PASSWORD', 'GOOGLE'] &&
+        isValidString(request.resource.data.phone, 0, 30) &&
+        isValidOptionalUrl(request.resource.data.photoUrl) &&
+        request.resource.data.createdAt is number &&
+        request.resource.data.createdAt > 0;
 
       allow update: if isOwner(uid) &&
-        uidNotModified() &&
-        isValidUser(request.resource.data, uid) &&
-        areImmutableFieldsUnchanged(['uid', 'email', 'role', 'createdAt']) &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'phone', 'photoUrl']);
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly([
+            'fullName', 'phone', 'photoUrl', 'hasVendorAccess',
+            'vendorOnboarded', 'vendorBusinessName', 'vendorOwnerTitle',
+            'vendorContactPhone', 'vendorCity', 'vendorBio',
+            'vendorYearsExperience', 'vendorInstagram',
+            'updatedAt', 'lastLoginAt'
+          ]) &&
+        isValidString(request.resource.data.fullName, 1, 100) &&
+        isValidString(request.resource.data.phone, 0, 30) &&
+        isValidOptionalUrl(request.resource.data.photoUrl);
 
       allow delete: if false;
     }
 
-    // Services collection: active listings readable by authenticated users;
-    // vendors manage their own services
+    // Stores collection: soft-delete lifecycle, owner CRUD, and verified aggregate updates
+    match /stores/{storeId} {
+      allow read: if isAuthenticated() &&
+        (
+          (resource.data.isPublished == true && resource.data.get('status', 'PUBLISHED') != 'ARCHIVED') ||
+          resource.data.ownerId == request.auth.uid
+        );
+
+      allow create: if isAuthenticated() &&
+        hasVendorCapability() &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.storeId == storeId &&
+        request.resource.data.get('status', 'PUBLISHED') in ['DRAFT', 'PUBLISHED', 'HIDDEN'] &&
+        isValidString(request.resource.data.name, 1, 120) &&
+        isValidString(request.resource.data.category, 1, 60) &&
+        isValidOptionalUrl(request.resource.data.logoUrl) &&
+        isValidOptionalUrl(request.resource.data.coverUrl) &&
+        isValidOptionalUrl(request.resource.data.get('promoBannerUrl', ''));
+
+      allow update: if isAuthenticated() && (
+        (
+          resource.data.ownerId == request.auth.uid &&
+          request.resource.data.ownerId == resource.data.ownerId &&
+          request.resource.data.storeId == resource.data.storeId &&
+          request.resource.data.get('status', 'PUBLISHED') in ['DRAFT', 'PUBLISHED', 'HIDDEN', 'ARCHIVED'] &&
+          isValidString(request.resource.data.name, 1, 120) &&
+          isValidOptionalUrl(request.resource.data.get('promoBannerUrl', ''))
+        ) ||
+        (
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['ratingAvg', 'reviewCount', 'completedBookingCount', 'updatedAt']) &&
+          request.resource.data.get('ratingAvg', 0) is number &&
+          request.resource.data.get('ratingAvg', 0) >= 0 &&
+          request.resource.data.get('ratingAvg', 0) <= 5
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Services collection: soft-delete lifecycle, active non-archived listings readable
     match /services/{serviceId} {
       allow read: if isAuthenticated() &&
-        (resource.data.isActive == true || resource.data.vendorId == request.auth.uid);
+        (
+          (resource.data.isActive == true && resource.data.get('status', 'ACTIVE') != 'ARCHIVED') ||
+          resource.data.vendorId == request.auth.uid
+        );
 
-      allow create: if hasUserRole('VENDOR') &&
+      allow create: if isAuthenticated() &&
+        hasVendorCapability() &&
         request.resource.data.vendorId == request.auth.uid &&
-        isValidService(request.resource.data, serviceId);
+        request.resource.data.serviceId == serviceId &&
+        request.resource.data.get('status', 'ACTIVE') in ['DRAFT', 'ACTIVE'] &&
+        isValidString(request.resource.data.name, 1, 120) &&
+        isValidString(request.resource.data.category, 1, 60) &&
+        request.resource.data.price is number &&
+        request.resource.data.price >= 0 &&
+        isValidOptionalUrl(request.resource.data.imageUrl);
 
       allow update: if isAuthenticated() &&
         resource.data.vendorId == request.auth.uid &&
-        isValidService(request.resource.data, serviceId) &&
-        areImmutableFieldsUnchanged(['serviceId', 'vendorId', 'createdAt']);
+        request.resource.data.vendorId == resource.data.vendorId &&
+        request.resource.data.serviceId == resource.data.serviceId &&
+        request.resource.data.get('status', 'ACTIVE') in ['DRAFT', 'ACTIVE', 'ARCHIVED'] &&
+        isValidString(request.resource.data.name, 1, 120) &&
+        request.resource.data.price is number &&
+        request.resource.data.price >= 0;
+
+      allow delete: if false;
+    }
+
+    // Portfolios collection: readable when active; owner manages soft-delete/CRUD
+    match /portfolios/{portfolioId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.get('status', 'ACTIVE') != 'ARCHIVED' || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        hasVendorCapability() &&
+        request.resource.data.vendorId == request.auth.uid &&
+        request.resource.data.portfolioId == portfolioId &&
+        request.resource.data.get('status', 'ACTIVE') == 'ACTIVE' &&
+        isValidOptionalUrl(request.resource.data.mediaUrl);
+
+      allow update: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid &&
+        request.resource.data.vendorId == resource.data.vendorId &&
+        request.resource.data.get('status', 'ACTIVE') in ['ACTIVE', 'ARCHIVED'];
 
       allow delete: if isAuthenticated() &&
         resource.data.vendorId == request.auth.uid;
     }
 
-    // Bookings collection: readable only by participating client or vendor;
-    // created only by clients; status updated via strict role-based state machine
+    // Availability calendar collection (deterministic ID {scope}_{yyyy-MM-dd})
+    match /availability/{availabilityId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.availabilityId == availabilityId &&
+        request.resource.data.status in ['AVAILABLE', 'UNAVAILABLE', 'PENDING', 'BOOKED'] &&
+        (
+          request.resource.data.vendorId == request.auth.uid ||
+          (
+            request.resource.data.status == 'PENDING' &&
+            request.resource.data.bookingId is string &&
+            request.resource.data.bookingId.size() > 0
+          )
+        );
+
+      allow update: if isAuthenticated() &&
+        request.resource.data.status in ['AVAILABLE', 'UNAVAILABLE', 'PENDING', 'BOOKED'] &&
+        (
+          resource.data.vendorId == request.auth.uid ||
+          (resource.data.status == 'AVAILABLE' && request.resource.data.status == 'PENDING') ||
+          (
+            resource.data.bookingId is string &&
+            resource.data.bookingId.size() > 0 &&
+            exists(/databases/$(database)/documents/bookings/$(resource.data.bookingId)) &&
+            get(/databases/$(database)/documents/bookings/$(resource.data.bookingId)).data.clientId == request.auth.uid &&
+            request.resource.data.status == 'AVAILABLE'
+          )
+        );
+
+      allow delete: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid;
+    }
+
+    // Favorites / Saved collection: strict owner access
+    match /favorites/{favoriteId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Bookings collection: participating client or vendor only with audit fields
     match /bookings/{bookingId} {
       allow read: if isAuthenticated() &&
         (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid);
 
-      allow create: if hasUserRole('CLIENT') &&
+      allow create: if isAuthenticated() &&
         request.resource.data.clientId == request.auth.uid &&
         request.resource.data.vendorId != request.auth.uid &&
         request.resource.data.status == 'PENDING' &&
-        isValidBooking(request.resource.data, bookingId);
+        request.resource.data.get('paymentStatus', 'UNPAID') == 'UNPAID' &&
+        request.resource.data.bookingId == bookingId &&
+        request.resource.data.servicePrice is number &&
+        request.resource.data.servicePrice >= 0 &&
+        request.resource.data.get('quotationId', '') is string;
 
       allow update: if isAuthenticated() &&
         (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid) &&
-        isValidBooking(request.resource.data, bookingId) &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
-        isValidBookingStatusTransition();
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly([
+            'status', 'paymentStatus', 'statusReason', 'hasReview', 'updatedAt',
+            'acceptedAt', 'confirmedAt', 'inProgressAt', 'completedAt', 'cancelledAt'
+          ]) &&
+        request.resource.data.status in ['PENDING', 'ACCEPTED', 'REJECTED', 'CONFIRMED', 'IN_PROGRESS', 'CANCELLED', 'COMPLETED'] &&
+        request.resource.data.get('paymentStatus', 'UNPAID') in [
+          'UNPAID', 'DP_PENDING_VERIFICATION', 'DP_PAID',
+          'REMAINING_DUE', 'FINAL_PENDING_VERIFICATION',
+          'FULLY_PAID', 'PAYMENT_REJECTED'
+        ];
 
       allow delete: if false;
     }
 
-    // Default deny for all other paths and collections
+    // Payments collection (Direct bank transfer proof records + verification audit)
+    match /payments/{paymentId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.verificationStatus == 'PENDING' &&
+        request.resource.data.paymentType in ['DP', 'FINAL'] &&
+        request.resource.data.amount is number &&
+        request.resource.data.amount > 0;
+
+      allow update: if isAuthenticated() &&
+        resource.data.vendorId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['verificationStatus', 'verifiedAt', 'verifiedBy', 'rejectionReason']) &&
+        request.resource.data.verificationStatus in ['VERIFIED', 'REJECTED'];
+
+      allow delete: if false;
+    }
+
+    // Custom Vendor Quotations / Lead Inquiries
+    match /vendorQuotations/{quotationId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.quotationId == quotationId &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.vendorId != request.auth.uid &&
+        request.resource.data.status == 'REQUESTED' &&
+        isValidString(request.resource.data.storeId, 1, 128) &&
+        isValidString(request.resource.data.eventDate, 1, 40) &&
+        isValidString(request.resource.data.eventLocation, 1, 200) &&
+        isValidString(request.resource.data.clientRequirements, 1, 1500) &&
+        request.resource.data.get('guestEstimate', 0) is number &&
+        request.resource.data.get('guestEstimate', 0) >= 0 &&
+        request.resource.data.get('budgetEstimate', 0) is number &&
+        request.resource.data.get('budgetEstimate', 0) >= 0 &&
+        request.resource.data.createdAt is number &&
+        request.resource.data.createdAt > 0;
+
+      allow update: if isAuthenticated() && (
+        (
+          resource.data.vendorId == request.auth.uid &&
+          resource.data.status == 'REQUESTED' &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['quotedPrice', 'quotedDpPercent', 'vendorNotes', 'status', 'updatedAt']) &&
+          request.resource.data.status in ['QUOTED', 'DECLINED'] &&
+          (
+            request.resource.data.status == 'DECLINED' ||
+            (
+              request.resource.data.quotedPrice is number &&
+              request.resource.data.quotedPrice > 0 &&
+              request.resource.data.quotedDpPercent is number &&
+              request.resource.data.quotedDpPercent >= 1 &&
+              request.resource.data.quotedDpPercent <= 100
+            )
+          ) &&
+          isValidString(request.resource.data.get('vendorNotes', ''), 0, 1500)
+        ) ||
+        (
+          resource.data.clientId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'convertedBookingId', 'updatedAt']) &&
+          (
+            (resource.data.status == 'QUOTED' && request.resource.data.status in ['ACCEPTED', 'DECLINED']) ||
+            (
+              resource.data.status in ['QUOTED', 'ACCEPTED'] &&
+              request.resource.data.status == 'CONVERTED' &&
+              isValidString(request.resource.data.get('convertedBookingId', ''), 1, 128)
+            )
+          )
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Verified Reviews collection (1:1 keyed by bookingId, immutable after submission)
+    match /reviews/{reviewId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.reviewId == reviewId &&
+        request.resource.data.bookingId == reviewId &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.rating is number &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5 &&
+        isValidString(request.resource.data.get('comment', ''), 0, 1000) &&
+        exists(/databases/$(database)/documents/bookings/$(reviewId)) &&
+        get(/databases/$(database)/documents/bookings/$(reviewId)).data.clientId == request.auth.uid &&
+        get(/databases/$(database)/documents/bookings/$(reviewId)).data.status == 'COMPLETED';
+
+      allow update, delete: if false;
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() &&
+        isValidString(request.resource.data.userId, 1, 128) &&
+        isValidString(request.resource.data.title, 1, 160);
+      allow update: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

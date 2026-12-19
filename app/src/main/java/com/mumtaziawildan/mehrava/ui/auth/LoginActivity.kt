@@ -1,16 +1,15 @@
 package com.mumtaziawildan.mehrava.ui.auth
 
-import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
-import android.text.InputType
 import android.view.View
-import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.mumtaziawildan.mehrava.R
@@ -18,216 +17,163 @@ import com.mumtaziawildan.mehrava.data.model.Resource
 import com.mumtaziawildan.mehrava.databinding.ActivityLoginBinding
 import com.mumtaziawildan.mehrava.utils.AuthUiHelper
 import com.mumtaziawildan.mehrava.utils.AuthValidator
+import com.mumtaziawildan.mehrava.utils.EdgeToEdgeHelper
+import com.mumtaziawildan.mehrava.utils.GoogleAuthHelper
 import com.mumtaziawildan.mehrava.utils.NetworkUtils
+import com.mumtaziawildan.mehrava.utils.ThemePreferenceManager
 import com.mumtaziawildan.mehrava.viewmodel.AuthViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ViewModelFactory
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
-    private val viewModel: AuthViewModel by viewModels { ViewModelFactory(this) }
+    private val authViewModel: AuthViewModel by viewModels { ViewModelFactory(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemePreferenceManager.applySavedTheme(this)
         super.onCreate(savedInstanceState)
-
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeHelper.enable(this, binding.root)
 
-        setupListeners()
-        observeViewModel()
+        binding.etEmail.doAfterTextChanged { binding.tilEmail.error = null }
+        binding.etPassword.doAfterTextChanged { binding.tilPassword.error = null }
 
-        // Check active session without flashing the login form
-        val currentUser = viewModel.getCurrentUser()
-        if (currentUser != null) {
-            showSessionLoadingState()
-            if (savedInstanceState == null) {
-                viewModel.restoreSession()
-            }
-        }
-    }
-
-    private fun setupListeners() {
-        binding.etEmail.doAfterTextChanged {
-            binding.tilEmail.error = null
-            hideErrorBanner()
-        }
-        binding.etPassword.doAfterTextChanged {
-            binding.tilPassword.error = null
-            hideErrorBanner()
-        }
-
-        binding.btnLogin.setOnClickListener {
-            hideErrorBanner()
-            val email = binding.etEmail.text.toString().trim()
-            val password = binding.etPassword.text.toString()
-
-            val emailResult = AuthValidator.validateEmail(email)
-            if (!emailResult.isValid) {
-                binding.tilEmail.error = emailResult.errorMessage
-                binding.etEmail.requestFocus()
-                return@setOnClickListener
-            }
-
-            val passwordResult = AuthValidator.validateLoginPassword(password)
-            if (!passwordResult.isValid) {
-                binding.tilPassword.error = passwordResult.errorMessage
-                binding.etPassword.requestFocus()
-                return@setOnClickListener
-            }
-
-            if (!NetworkUtils.isNetworkAvailable(this)) {
-                showErrorBanner(getString(R.string.no_internet_error))
-                return@setOnClickListener
-            }
-
-            viewModel.login(email, password)
-        }
-
-        binding.tvForgotPassword.setOnClickListener {
-            showForgotPasswordDialog()
-        }
-
-        binding.tvGoToRegister.setOnClickListener {
+        binding.btnLogin.setOnClickListener { attemptLogin() }
+        binding.btnGoogleSignIn.setOnClickListener { attemptGoogleSignIn() }
+        binding.btnForgotPassword.setOnClickListener { showForgotPasswordDialog() }
+        binding.btnGoToRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
 
-        binding.btnRetrySession.setOnClickListener {
-            showSessionLoadingState()
-            viewModel.restoreSession()
-        }
+        observeAuth()
+    }
 
-        binding.btnSwitchAccount.setOnClickListener {
-            viewModel.logout()
-            binding.sessionOverlay.visibility = View.GONE
+    private fun attemptLogin() {
+        val email = binding.etEmail.text?.toString()?.trim().orEmpty()
+        val password = binding.etPassword.text?.toString().orEmpty()
+
+        val emailResult = AuthValidator.validateEmail(email)
+        val passResult = AuthValidator.validateLoginPassword(password)
+        binding.tilEmail.error = emailResult.errorMessage
+        binding.tilPassword.error = passResult.errorMessage
+        if (!emailResult.isValid || !passResult.isValid) return
+
+        if (!NetworkUtils.isNetworkAvailable(this)) {
+            showMessage(getString(R.string.no_internet_error))
+            return
+        }
+        authViewModel.login(email, password)
+    }
+
+    private fun attemptGoogleSignIn() {
+        if (!NetworkUtils.isNetworkAvailable(this)) {
+            showMessage(getString(R.string.no_internet_error))
+            return
+        }
+        setGoogleLoading(true)
+        lifecycleScope.launch {
+            when (val result = GoogleAuthHelper.requestGoogleIdToken(this@LoginActivity)) {
+                is GoogleAuthHelper.CredentialResult.Success -> {
+                    authViewModel.signInWithGoogle(result.idToken)
+                }
+                is GoogleAuthHelper.CredentialResult.Cancelled -> {
+                    setGoogleLoading(false)
+                }
+                is GoogleAuthHelper.CredentialResult.Error -> {
+                    setGoogleLoading(false)
+                    showMessage(result.message)
+                }
+            }
         }
     }
 
-    private fun observeViewModel() {
-        viewModel.isAuthLoading.observe(this) { isLoading ->
-            binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-            binding.btnLogin.isEnabled = !isLoading
-            binding.tvGoToRegister.isEnabled = !isLoading
-            binding.tvForgotPassword.isEnabled = !isLoading
-        }
-
-        viewModel.authEvent.observe(this) { event ->
-            val resource = event.getContentIfNotHandled() ?: return@observe
-            when (resource) {
-                is Resource.Success -> {
-                    AuthUiHelper.navigateToHomeByRole(this, resource.data.role)
-                }
-                is Resource.Error -> {
-                    showErrorBanner(resource.message)
-                }
-                is Resource.Loading -> Unit
-            }
-        }
-
-        viewModel.isResetLoading.observe(this) { isLoading ->
-            if (binding.sessionOverlay.visibility != View.VISIBLE) {
-                binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-                binding.btnLogin.isEnabled = !isLoading
-            }
-        }
-
-        viewModel.resetPasswordEvent.observe(this) { event ->
-            val resource = event.getContentIfNotHandled() ?: return@observe
-            when (resource) {
-                is Resource.Success -> {
-                    hideErrorBanner()
-                    Toast.makeText(this, R.string.reset_password_sent, Toast.LENGTH_LONG).show()
-                }
-                is Resource.Error -> {
-                    showErrorBanner(resource.message)
-                }
-                is Resource.Loading -> Unit
-            }
-        }
-
-        viewModel.profileState.observe(this) { resource ->
-            when (resource) {
-                is Resource.Loading -> {
-                    showSessionLoadingState()
-                }
-                is Resource.Success -> {
-                    AuthUiHelper.navigateToHomeByRole(this, resource.data.role)
-                }
-                is Resource.Error -> {
-                    if (viewModel.getCurrentUser() == null || viewModel.isInvalidSessionError(resource.cause)) {
-                        binding.sessionOverlay.visibility = View.GONE
-                        showErrorBanner(resource.message)
-                    } else {
-                        showSessionErrorState(resource.message)
-                    }
-                }
-            }
-        }
+    private fun setGoogleLoading(loading: Boolean) {
+        binding.progressBar.visibility = if (loading) View.VISIBLE else View.GONE
+        binding.btnLogin.isEnabled = !loading
+        binding.btnGoogleSignIn.isEnabled = !loading
+        binding.btnGoToRegister.isEnabled = !loading
+        binding.btnForgotPassword.isEnabled = !loading
     }
 
     private fun showForgotPasswordDialog() {
-        val paddingPx = (20 * resources.displayMetrics.density).toInt()
-        val container = FrameLayout(this).apply {
-            setPadding(paddingPx, paddingPx / 2, paddingPx, 0)
-        }
-        val til = TextInputLayout(this).apply {
+        val inputLayout = TextInputLayout(this).apply {
             hint = getString(R.string.email)
-            boxBackgroundMode = TextInputLayout.BOX_BACKGROUND_OUTLINE
+            setPadding(48, 24, 48, 0)
         }
-        val input = TextInputEditText(this).apply {
-            inputType = InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        val editText = TextInputEditText(this).apply {
+            inputType = android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
             setText(binding.etEmail.text?.toString()?.trim().orEmpty())
         }
-        til.addView(input)
-        container.addView(til)
+        inputLayout.addView(editText)
 
-        val dialog = MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.reset_password_title)
             .setMessage(R.string.reset_password_message)
-            .setView(container)
-            .setPositiveButton(R.string.send, null)
+            .setView(inputLayout)
+            .setPositiveButton(R.string.send) { _, _ ->
+                val email = editText.text?.toString()?.trim().orEmpty()
+                val check = AuthValidator.validateEmail(email)
+                if (!check.isValid) {
+                    showMessage(check.errorMessage ?: getString(R.string.error_occurred))
+                } else {
+                    authViewModel.sendPasswordResetEmail(email)
+                }
+            }
             .setNegativeButton(R.string.no, null)
-            .create()
+            .show()
+    }
 
-        dialog.setOnShowListener {
-            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
-                val email = input.text?.toString()?.trim().orEmpty()
-                val validation = AuthValidator.validateEmail(email)
-                if (!validation.isValid) {
-                    til.error = validation.errorMessage
-                    return@setOnClickListener
+    private fun observeAuth() {
+        authViewModel.isAuthLoading.observe(this) { loading ->
+            setGoogleLoading(loading)
+        }
+
+        authViewModel.authEvent.observe(this) { event ->
+            val resource = event.getContentIfNotHandled() ?: return@observe
+            when (resource) {
+                is Resource.Success -> AuthUiHelper.navigateToHomeByRole(this, resource.data.role)
+                is Resource.Error -> {
+                    val errCode = (resource.cause as? com.google.firebase.auth.FirebaseAuthException)?.errorCode
+                    val msg = resource.message
+                    val isUserNotFound = errCode == "ERROR_USER_NOT_FOUND"
+
+                    if (isUserNotFound) {
+                        binding.tilEmail.error = getString(R.string.error_user_not_found_hint)
+                        val email = binding.etEmail.text?.toString()?.trim().orEmpty()
+                        Snackbar.make(binding.root, resource.message, Snackbar.LENGTH_LONG)
+                            .setAction(R.string.register) {
+                                startActivity(
+                                    Intent(this, RegisterActivity::class.java)
+                                        .putExtra(RegisterActivity.EXTRA_PREFILL_EMAIL, email)
+                                )
+                            }
+                            .show()
+                    } else {
+                        binding.tilPassword.error = getString(R.string.error_wrong_password_or_google)
+                        Snackbar.make(binding.root, resource.message, Snackbar.LENGTH_LONG)
+                            .setAction(R.string.forgot_password_prompt) {
+                                showForgotPasswordDialog()
+                            }
+                            .show()
+                    }
                 }
-                if (!NetworkUtils.isNetworkAvailable(this)) {
-                    til.error = getString(R.string.no_internet_error)
-                    return@setOnClickListener
-                }
-                dialog.dismiss()
-                viewModel.sendPasswordResetEmail(email)
+                is Resource.Loading -> Unit
             }
         }
-        dialog.show()
+
+        authViewModel.resetPasswordEvent.observe(this) { event ->
+            val resource = event.getContentIfNotHandled() ?: return@observe
+            when (resource) {
+                is Resource.Success -> Toast.makeText(this, R.string.reset_password_sent, Toast.LENGTH_LONG).show()
+                is Resource.Error -> showMessage(resource.message)
+                is Resource.Loading -> Unit
+            }
+        }
     }
 
-    private fun showSessionLoadingState() {
-        binding.sessionOverlay.visibility = View.VISIBLE
-        binding.sessionProgress.visibility = View.VISIBLE
-        binding.tvSessionStatus.visibility = View.VISIBLE
-        binding.layoutSessionError.visibility = View.GONE
-    }
-
-    private fun showSessionErrorState(message: String) {
-        binding.sessionOverlay.visibility = View.VISIBLE
-        binding.sessionProgress.visibility = View.GONE
-        binding.tvSessionStatus.visibility = View.GONE
-        binding.layoutSessionError.visibility = View.VISIBLE
-        binding.tvSessionError.text = message
-    }
-
-    private fun showErrorBanner(message: String) {
-        binding.cardError.visibility = View.VISIBLE
-        binding.tvErrorMessage.text = message
-    }
-
-    private fun hideErrorBanner() {
-        binding.cardError.visibility = View.GONE
+    private fun showMessage(message: String) {
+        Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
     }
 }

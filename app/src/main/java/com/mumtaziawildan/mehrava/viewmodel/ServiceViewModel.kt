@@ -94,4 +94,28 @@ class ServiceViewModel(private val repository: ServiceRepository) : ViewModel() 
             }
         }
     }
+
+    private val _storeServices = MutableLiveData<Resource<List<Service>>>()
+    val storeServices: LiveData<Resource<List<Service>>> = _storeServices
+    private var storeServicesJob: Job? = null
+
+    fun loadServicesByStore(storeId: String, includeInactive: Boolean = false) {
+        storeServicesJob?.cancel()
+        storeServicesJob = viewModelScope.launch {
+            repository.getServicesByStore(storeId, includeInactive).collect {
+                _storeServices.value = it
+            }
+        }
+    }
+
+    fun toggleServiceActive(serviceId: String, isActive: Boolean) {
+        viewModelScope.launch {
+            repository.toggleServiceActive(serviceId, isActive).collect { resource ->
+                _isSaveLoading.value = resource is Resource.Loading
+                if (resource !is Resource.Loading) {
+                    _saveEvent.value = Event(resource)
+                }
+            }
+        }
+    }
 }

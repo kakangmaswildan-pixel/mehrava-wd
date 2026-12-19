@@ -3,6 +3,7 @@ package com.mumtaziawildan.mehrava.data.repository
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
+import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -39,7 +40,9 @@ class AuthRepository(
     fun registerUser(user: User, password: String): Flow<Resource<User>> = flow {
         emit(Resource.Loading)
         try {
-            val authResult = auth.createUserWithEmailAndPassword(user.email, password).await()
+            val cleanEmail = user.email.trim()
+            val now = System.currentTimeMillis()
+            val authResult = auth.createUserWithEmailAndPassword(cleanEmail, password).await()
             val firebaseUser = authResult.user
                 ?: throw IllegalStateException("Akun berhasil dibuat tetapi UID tidak tersedia")
 
@@ -52,7 +55,14 @@ class AuthRepository(
                 // Non-fatal metadata update; Firestore profile remains the source of truth
             }
 
-            val userWithUid = user.copy(uid = firebaseUser.uid)
+            val userWithUid = user.copy(
+                uid = firebaseUser.uid,
+                email = cleanEmail,
+                authProvider = User.PROVIDER_PASSWORD,
+                createdAt = now,
+                updatedAt = now,
+                lastLoginAt = now
+            )
 
             try {
                 firestore.collection(Constants.COLLECTION_USERS)
@@ -61,7 +71,6 @@ class AuthRepository(
                     .await()
             } catch (firestoreError: Exception) {
                 if (firestoreError is CancellationException) throw firestoreError
-                // Rollback Auth user so failed profile creation does not leave a zombie account
                 try {
                     firebaseUser.delete().await()
                 } catch (_: Exception) {
@@ -86,19 +95,25 @@ class AuthRepository(
     fun loginUser(email: String, password: String): Flow<Resource<User>> = flow {
         emit(Resource.Loading)
         try {
-            val authResult = auth.signInWithEmailAndPassword(email, password).await()
+            val cleanEmail = email.trim()
+            val authResult = auth.signInWithEmailAndPassword(cleanEmail, password).await()
             val uid = authResult.user?.uid
                 ?: throw IllegalStateException("UID pengguna tidak ditemukan")
 
-            val doc = firestore.collection(Constants.COLLECTION_USERS)
-                .document(uid)
-                .get()
-                .await()
+            val docRef = firestore.collection(Constants.COLLECTION_USERS).document(uid)
+            val doc = docRef.get().await()
 
             val user = doc.toObject(User::class.java)
             if (user != null) {
-                sessionManager?.saveSession(uid, user.role)
-                emit(Resource.Success(user))
+                val now = System.currentTimeMillis()
+                try {
+                    docRef.update(mapOf("lastLoginAt" to now, "updatedAt" to now)).await()
+                } catch (_: Exception) {
+                    // Non-fatal audit timestamp update
+                }
+                val refreshed = user.copy(lastLoginAt = now)
+                sessionManager?.saveSession(uid, refreshed.role)
+                emit(Resource.Success(refreshed))
             } else {
                 auth.signOut()
                 sessionManager?.clearSession()
@@ -119,10 +134,65 @@ class AuthRepository(
         }
     }
 
+    fun signInWithGoogle(
+        idToken: String,
+        defaultRole: String = User.ROLE_CLIENT
+    ): Flow<Resource<User>> = flow {
+        emit(Resource.Loading)
+        try {
+            val credential = GoogleAuthProvider.getCredential(idToken, null)
+            val authResult = auth.signInWithCredential(credential).await()
+            val firebaseUser = authResult.user
+                ?: throw IllegalStateException("UID pengguna Google tidak ditemukan")
+
+            val now = System.currentTimeMillis()
+            val docRef = firestore.collection(Constants.COLLECTION_USERS).document(firebaseUser.uid)
+            val snapshot = docRef.get().await()
+            val existingUser = snapshot.toObject(User::class.java)
+
+            if (existingUser != null) {
+                try {
+                    docRef.update(mapOf("lastLoginAt" to now, "updatedAt" to now)).await()
+                } catch (_: Exception) {
+                    // Non-fatal audit timestamp update
+                }
+                val refreshed = existingUser.copy(lastLoginAt = now)
+                sessionManager?.saveSession(firebaseUser.uid, refreshed.role)
+                emit(Resource.Success(refreshed))
+            } else {
+                val safeRole = if (defaultRole == User.ROLE_VENDOR) User.ROLE_VENDOR else User.ROLE_CLIENT
+                val newUser = User(
+                    uid = firebaseUser.uid,
+                    fullName = firebaseUser.displayName?.trim().orEmpty()
+                        .ifBlank { firebaseUser.email?.substringBefore("@").orEmpty() },
+                    email = firebaseUser.email?.trim().orEmpty(),
+                    role = safeRole,
+                    phone = firebaseUser.phoneNumber.orEmpty(),
+                    authProvider = User.PROVIDER_GOOGLE,
+                    hasVendorAccess = safeRole == User.ROLE_VENDOR,
+                    createdAt = now,
+                    updatedAt = now,
+                    lastLoginAt = now
+                )
+                docRef.set(newUser).await()
+                sessionManager?.saveSession(newUser.uid, newUser.role)
+                emit(Resource.Success(newUser))
+            }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            emit(
+                Resource.Error(
+                    AuthErrorMapper.mapError(e, AuthErrorMapper.AuthAction.LOGIN),
+                    e
+                )
+            )
+        }
+    }
+
     fun sendPasswordResetEmail(email: String): Flow<Resource<Unit>> = flow {
         emit(Resource.Loading)
         try {
-            auth.sendPasswordResetEmail(email).await()
+            auth.sendPasswordResetEmail(email.trim()).await()
             emit(Resource.Success(Unit))
         } catch (e: Exception) {
             if (e is CancellationException) throw e
@@ -144,7 +214,6 @@ class AuthRepository(
         }
 
         try {
-            // Validate current account status when online; ignore network failures to support offline cache
             try {
                 currentUser.reload().await()
             } catch (reloadError: Exception) {
@@ -229,7 +298,73 @@ class AuthRepository(
         try {
             val updates = mapOf(
                 "fullName" to fullName,
-                "phone" to phone
+                "phone" to phone,
+                "updatedAt" to System.currentTimeMillis()
+            )
+            firestore.collection(Constants.COLLECTION_USERS)
+                .document(uid)
+                .update(updates)
+                .await()
+            emit(Resource.Success(true))
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            emit(
+                Resource.Error(
+                    AuthErrorMapper.mapError(e, AuthErrorMapper.AuthAction.PROFILE),
+                    e
+                )
+            )
+        }
+    }
+
+    fun enableVendorAccess(uid: String): Flow<Resource<Boolean>> = flow {
+        emit(Resource.Loading)
+        try {
+            firestore.collection(Constants.COLLECTION_USERS)
+                .document(uid)
+                .update(
+                    mapOf(
+                        "hasVendorAccess" to true,
+                        "updatedAt" to System.currentTimeMillis()
+                    )
+                )
+                .await()
+            emit(Resource.Success(true))
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            emit(
+                Resource.Error(
+                    AuthErrorMapper.mapError(e, AuthErrorMapper.AuthAction.PROFILE),
+                    e
+                )
+            )
+        }
+    }
+
+    fun completeVendorOnboarding(
+        uid: String,
+        businessName: String,
+        ownerTitle: String,
+        contactPhone: String,
+        city: String,
+        bio: String,
+        yearsExperience: Int,
+        instagram: String
+    ): Flow<Resource<Boolean>> = flow {
+        emit(Resource.Loading)
+        try {
+            val now = System.currentTimeMillis()
+            val updates = mapOf(
+                "hasVendorAccess" to true,
+                "vendorOnboarded" to true,
+                "vendorBusinessName" to businessName.trim(),
+                "vendorOwnerTitle" to ownerTitle.trim(),
+                "vendorContactPhone" to contactPhone.trim(),
+                "vendorCity" to city.trim(),
+                "vendorBio" to bio.trim(),
+                "vendorYearsExperience" to yearsExperience.coerceAtLeast(0),
+                "vendorInstagram" to instagram.trim(),
+                "updatedAt" to now
             )
             firestore.collection(Constants.COLLECTION_USERS)
                 .document(uid)

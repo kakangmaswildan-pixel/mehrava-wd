@@ -63,14 +63,42 @@ class BookingViewModel(private val repository: BookingRepository) : ViewModel() 
         }
     }
 
-    fun updateBookingStatus(bookingId: String, status: String) {
+    fun updateBookingStatus(bookingId: String, status: String, reason: String = "") {
         viewModelScope.launch {
-            repository.updateBookingStatus(bookingId, status).collect { resource ->
+            repository.updateBookingStatus(bookingId, status, reason).collect { resource ->
                 _isUpdateLoading.value = resource is Resource.Loading
                 if (resource !is Resource.Loading) {
                     _updateEvent.value = Event(resource)
                 }
             }
         }
+    }
+
+    private val _bookingDetail = MutableLiveData<Resource<Booking>>()
+    val bookingDetail: LiveData<Resource<Booking>> = _bookingDetail
+    private var detailJob: Job? = null
+
+    fun loadBookingDetail(bookingId: String) {
+        detailJob?.cancel()
+        detailJob = viewModelScope.launch {
+            repository.getBookingDetail(bookingId).collect {
+                _bookingDetail.value = it
+            }
+        }
+    }
+
+    fun updatePaymentStatus(bookingId: String, paymentStatus: String) {
+        viewModelScope.launch {
+            repository.updatePaymentStatus(bookingId, paymentStatus).collect { resource ->
+                _isUpdateLoading.value = resource is Resource.Loading
+                if (resource !is Resource.Loading) {
+                    _updateEvent.value = Event(resource)
+                }
+            }
+        }
+    }
+
+    suspend fun hasDateConflict(storeId: String, vendorId: String, eventDate: String): Boolean {
+        return repository.hasDateConflict(storeId, vendorId, eventDate)
     }
 }

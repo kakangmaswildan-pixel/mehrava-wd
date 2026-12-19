@@ -4,18 +4,15 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.Address
 import android.location.Geocoder
 import android.os.Build
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.View
-import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
@@ -26,282 +23,256 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.material.snackbar.Snackbar
 import com.mumtaziawildan.mehrava.R
+import com.mumtaziawildan.mehrava.data.remote.GooglePlacesService
 import com.mumtaziawildan.mehrava.databinding.ActivityMapPickerBinding
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import com.mumtaziawildan.mehrava.utils.EdgeToEdgeHelper
+import com.mumtaziawildan.mehrava.utils.LocationAutocompleteHelper
+import com.mumtaziawildan.mehrava.utils.ThemePreferenceManager
 import java.util.Locale
 
 class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
 
     private lateinit var binding: ActivityMapPickerBinding
-    private lateinit var googleMap: GoogleMap
+    private var googleMap: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
-    private lateinit var suggestionAdapter: LocationSuggestionAdapter
 
+    private var hasMapsKey: Boolean = false
     private var selectedLatLng: LatLng? = null
     private var selectedAddressText: String = ""
     private var currentMarker: Marker? = null
-    private var searchJob: Job? = null
-
-    // Default fallback location (Lhokseumawe, Aceh / Indonesia)
-    private val defaultIndonesiaLocation = LatLng(5.1801, 97.1507)
+    private var mapSearchAutocomplete: LocationAutocompleteHelper? = null
+    private var manualAutocomplete: LocationAutocompleteHelper? = null
 
     private val locationPermissionRequest = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         when {
             permissions.getOrDefault(Manifest.permission.ACCESS_FINE_LOCATION, false) ||
-            permissions.getOrDefault(Manifest.permission.ACCESS_COARSE_LOCATION, false) -> {
-                enableUserLocation()
+                permissions.getOrDefault(Manifest.permission.ACCESS_COARSE_LOCATION, false) -> {
+                if (hasMapsKey) enableUserLocationOnMap() else fetchCurrentGpsLocation()
             }
             else -> {
-                Toast.makeText(this, "Izin lokasi ditolak. Anda tetap dapat mencari atau mengetuk peta untuk memilih lokasi.", Toast.LENGTH_LONG).show()
-                moveCameraToDefault()
+                Toast.makeText(this, R.string.map_permission_denied, Toast.LENGTH_LONG).show()
             }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemePreferenceManager.applySavedTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityMapPickerBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        EdgeToEdgeHelper.enable(this, binding.root)
 
+        binding.toolbar.setNavigationOnClickListener { finish() }
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        hasMapsKey = GooglePlacesService.hasValidApiKey()
 
-        val mapFragment = supportFragmentManager
-            .findFragmentById(R.id.map) as SupportMapFragment
-        mapFragment.getMapAsync(this)
-
-        setupSearchInput()
+        if (hasMapsKey) {
+            binding.mapContainer.visibility = View.VISIBLE
+            binding.cardMapSearch.visibility = View.VISIBLE
+            binding.layoutFallback.visibility = View.GONE
+            setupMapSearchAutocomplete()
+            if (savedInstanceState == null) {
+                val mapFragment = SupportMapFragment.newInstance()
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.mapContainer, mapFragment)
+                    .commit()
+                mapFragment.getMapAsync(this)
+            } else {
+                (supportFragmentManager.findFragmentById(R.id.mapContainer) as? SupportMapFragment)
+                    ?.getMapAsync(this)
+            }
+        } else {
+            setupFallbackPicker()
+        }
 
         binding.btnConfirmLocation.setOnClickListener {
-            if (selectedAddressText.isNotEmpty()) {
+            val finalAddress = selectedAddressText.trim()
+                .ifBlank { binding.etManualAddress.text?.toString()?.trim().orEmpty() }
+            if (finalAddress.isNotEmpty()) {
                 val intent = Intent().apply {
-                    putExtra("SELECTED_LOCATION", selectedAddressText)
-                    selectedLatLng?.let { latLng ->
-                        putExtra("LATITUDE", latLng.latitude)
-                        putExtra("LONGITUDE", latLng.longitude)
-                    }
+                    putExtra(EXTRA_ADDRESS, finalAddress)
+                    putExtra("SELECTED_LOCATION", finalAddress)
+                    putExtra(EXTRA_LAT, selectedLatLng?.latitude ?: 0.0)
+                    putExtra(EXTRA_LNG, selectedLatLng?.longitude ?: 0.0)
                 }
                 setResult(RESULT_OK, intent)
                 finish()
             } else {
-                Toast.makeText(this, "Silakan pilih titik lokasi di peta terlebih dahulu", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.map_picker_select_first, Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    private fun setupSearchInput() {
-        suggestionAdapter = LocationSuggestionAdapter { address ->
-            val latLng = LatLng(address.latitude, address.longitude)
-            val fullAddress = address.getAddressLine(0) ?: "${address.latitude}, ${address.longitude}"
-            
-            binding.cardSuggestions.visibility = View.GONE
-            binding.etSearchLocation.setText(fullAddress, false)
-            binding.etSearchLocation.clearFocus()
-
-            updateMarkerUI(latLng, fullAddress)
-        }
-        binding.rvSuggestions.adapter = suggestionAdapter
-
-        binding.etSearchLocation.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val query = s.toString().trim()
-                if (query.length >= 3) {
-                    searchJob?.cancel()
-                    searchJob = lifecycleScope.launch {
-                        delay(400) // Debounce typing
-                        searchLocationByName(query)
-                    }
-                } else {
-                    binding.cardSuggestions.visibility = View.GONE
+    private fun setupMapSearchAutocomplete() {
+        mapSearchAutocomplete = LocationAutocompleteHelper(
+            context = this,
+            scope = lifecycleScope,
+            inputView = binding.etMapSearch,
+            fetchDetailsOnSelect = true,
+            onPlaceSelected = { address, lat, lng ->
+                selectedAddressText = address
+                binding.tvSelectedLocation.text = address
+                if (lat != null && lng != null) {
+                    setMarker(LatLng(lat, lng), overrideAddress = address, zoomLevel = 16f)
                 }
+            },
+            onStatusMessage = { msg ->
+                Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG).show()
             }
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        )
+    }
 
-        binding.etSearchLocation.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                val query = binding.etSearchLocation.text.toString().trim()
-                if (query.isNotEmpty()) {
-                    searchLocationByName(query, pickFirst = true)
+    private fun setupFallbackPicker() {
+        binding.mapContainer.visibility = View.GONE
+        binding.cardMapSearch.visibility = View.GONE
+        binding.layoutFallback.visibility = View.VISIBLE
+        binding.tvSelectedLocation.setText(R.string.manual_address_hint)
+
+        binding.etManualAddress.doAfterTextChanged { text ->
+            val value = text?.toString()?.trim().orEmpty()
+            selectedAddressText = value
+            binding.tvSelectedLocation.text = value.ifBlank { getString(R.string.manual_address_hint) }
+        }
+
+        manualAutocomplete = LocationAutocompleteHelper(
+            context = this,
+            scope = lifecycleScope,
+            inputView = binding.etManualAddress,
+            fetchDetailsOnSelect = true,
+            onPlaceSelected = { address, lat, lng ->
+                selectedAddressText = address
+                binding.tvSelectedLocation.text = address
+                if (lat != null && lng != null) {
+                    selectedLatLng = LatLng(lat, lng)
                 }
-                true
+            },
+            onStatusMessage = null
+        )
+
+        binding.btnUseGps.setOnClickListener {
+            if (hasLocationPermission()) {
+                fetchCurrentGpsLocation()
             } else {
-                false
+                locationPermissionRequest.launch(
+                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+                )
             }
         }
     }
 
-    private fun searchLocationByName(query: String, pickFirst: Boolean = false) {
-        val geocoder = Geocoder(this, Locale.getDefault())
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            try {
-                geocoder.getFromLocationName(query, 5, object : Geocoder.GeocodeListener {
-                    override fun onGeocode(addresses: MutableList<Address>) {
-                        runOnUiThread {
-                            handleSearchResult(addresses, pickFirst)
-                        }
-                    }
-                    override fun onError(errorMessage: String?) {
-                        runOnUiThread {
-                            binding.cardSuggestions.visibility = View.GONE
-                        }
-                    }
-                })
-            } catch (_: Exception) {
-                binding.cardSuggestions.visibility = View.GONE
-            }
-        } else {
-            @Suppress("DEPRECATION")
-            try {
-                val addresses = geocoder.getFromLocationName(query, 5)
-                handleSearchResult(addresses.orEmpty(), pickFirst)
-            } catch (_: Exception) {
-                binding.cardSuggestions.visibility = View.GONE
-            }
-        }
-    }
-
-    private fun handleSearchResult(addresses: List<Address>, pickFirst: Boolean) {
-        if (addresses.isNotEmpty()) {
-            if (pickFirst) {
-                val topAddress = addresses[0]
-                val latLng = LatLng(topAddress.latitude, topAddress.longitude)
-                val fullAddress = topAddress.getAddressLine(0) ?: "${topAddress.latitude}, ${topAddress.longitude}"
-                binding.cardSuggestions.visibility = View.GONE
-                updateMarkerUI(latLng, fullAddress)
-            } else {
-                binding.cardSuggestions.visibility = View.VISIBLE
-                suggestionAdapter.submitList(addresses)
-            }
-        } else {
-            binding.cardSuggestions.visibility = View.GONE
-        }
+    private fun hasLocationPermission(): Boolean {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
     }
 
     override fun onMapReady(map: GoogleMap) {
         googleMap = map
-        googleMap.uiSettings.isZoomControlsEnabled = true
-
-        moveCameraToDefault()
-        checkLocationPermission()
-
-        googleMap.setOnMapClickListener { latLng ->
-            binding.cardSuggestions.visibility = View.GONE
-            setMarker(latLng)
-        }
-    }
-
-    private fun moveCameraToDefault() {
-        if (::googleMap.isInitialized && selectedLatLng == null) {
-            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultIndonesiaLocation, 12f))
-        }
-    }
-
-    private fun checkLocationPermission() {
-        if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED ||
-            ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACCESS_COARSE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            enableUserLocation()
+        map.uiSettings.isZoomControlsEnabled = true
+        val topPaddingPx = (84 * resources.displayMetrics.density).toInt()
+        map.setPadding(0, topPaddingPx, 0, 0)
+        if (hasLocationPermission()) {
+            enableUserLocationOnMap()
         } else {
             locationPermissionRequest.launch(
-                arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-                )
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
             )
+        }
+        map.setOnMapClickListener { latLng -> setMarker(latLng) }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun enableUserLocationOnMap() {
+        val map = googleMap ?: return
+        try {
+            map.isMyLocationEnabled = true
+            fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                location?.let {
+                    map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(it.latitude, it.longitude), 15f))
+                }
+            }
+        } catch (_: SecurityException) {
+            // Gracefully ignore
         }
     }
 
     @SuppressLint("MissingPermission")
-    private fun enableUserLocation() {
+    private fun fetchCurrentGpsLocation() {
+        binding.tvSelectedLocation.setText(R.string.gps_fetching)
         try {
-            googleMap.isMyLocationEnabled = true
-            fusedLocationClient.lastLocation.addOnSuccessListener { location ->
-                if (location != null && selectedLatLng == null) {
-                    val latLng = LatLng(location.latitude, location.longitude)
-                    googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+            fusedLocationClient.lastLocation
+                .addOnSuccessListener { location ->
+                    if (location != null) {
+                        val latLng = LatLng(location.latitude, location.longitude)
+                        selectedLatLng = latLng
+                        val address = getAddressFromLatLng(latLng)
+                        selectedAddressText = address
+                        manualAutocomplete?.setTextSilently(address, keepCursorAtEnd = true)
+                            ?: binding.etManualAddress.setText(address)
+                        binding.tvSelectedLocation.text = address
+                    } else {
+                        binding.tvSelectedLocation.setText(R.string.gps_unavailable)
+                    }
                 }
-            }
-        } catch (e: SecurityException) {
-            e.printStackTrace()
+                .addOnFailureListener {
+                    binding.tvSelectedLocation.setText(R.string.gps_unavailable)
+                }
+        } catch (_: SecurityException) {
+            binding.tvSelectedLocation.setText(R.string.map_permission_denied)
         }
     }
 
-    private fun setMarker(latLng: LatLng) {
+    private fun setMarker(
+        latLng: LatLng,
+        overrideAddress: String? = null,
+        zoomLevel: Float? = null
+    ) {
+        val map = googleMap ?: return
         selectedLatLng = latLng
         currentMarker?.remove()
 
-        fetchAddressAndDisplay(latLng)
-    }
-
-    private fun fetchAddressAndDisplay(latLng: LatLng) {
-        val fallbackFormatted = String.format(Locale.US, "Lat: %.5f, Lng: %.5f", latLng.latitude, latLng.longitude)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            try {
-                val geocoder = Geocoder(this, Locale.getDefault())
-                geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1, object : Geocoder.GeocodeListener {
-                    override fun onGeocode(addresses: MutableList<Address>) {
-                        runOnUiThread {
-                            val addressName = if (addresses.isNotEmpty()) {
-                                addresses[0].getAddressLine(0) ?: fallbackFormatted
-                            } else {
-                                fallbackFormatted
-                            }
-                            updateMarkerUI(latLng, addressName)
-                        }
-                    }
-
-                    override fun onError(errorMessage: String?) {
-                        runOnUiThread {
-                            updateMarkerUI(latLng, fallbackFormatted)
-                        }
-                    }
-                })
-            } catch (_: Exception) {
-                updateMarkerUI(latLng, fallbackFormatted)
-            }
-        } else {
-            @Suppress("DEPRECATION")
-            val addressName = try {
-                val geocoder = Geocoder(this, Locale.getDefault())
-                val addresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
-                if (!addresses.isNullOrEmpty()) {
-                    addresses[0].getAddressLine(0) ?: fallbackFormatted
-                } else {
-                    fallbackFormatted
-                }
-            } catch (_: Exception) {
-                fallbackFormatted
-            }
-            updateMarkerUI(latLng, addressName)
-        }
-    }
-
-    private fun updateMarkerUI(latLng: LatLng, addressName: String) {
-        selectedLatLng = latLng
+        val addressName = overrideAddress?.takeIf { it.isNotBlank() } ?: getAddressFromLatLng(latLng)
         selectedAddressText = addressName
-        currentMarker?.remove()
-        currentMarker = googleMap.addMarker(
+
+        currentMarker = map.addMarker(
             MarkerOptions()
                 .position(latLng)
-                .title("Lokasi Acara")
+                .title(getString(R.string.map_marker_title))
                 .snippet(addressName)
         )
         currentMarker?.showInfoWindow()
-
         binding.tvSelectedLocation.text = addressName
-        googleMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 16f))
+        if (zoomLevel != null) {
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, zoomLevel))
+        } else {
+            map.animateCamera(CameraUpdateFactory.newLatLng(latLng))
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun getAddressFromLatLng(latLng: LatLng): String {
+        val fallback = String.format(Locale.US, "Lat: %.5f, Lng: %.5f", latLng.latitude, latLng.longitude)
+        return try {
+            val geocoder = Geocoder(this, Locale.getDefault())
+            val addresses = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+            } else {
+                geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+            }
+            addresses?.firstOrNull()?.getAddressLine(0) ?: fallback
+        } catch (_: Exception) {
+            fallback
+        }
+    }
+
+    companion object {
+        const val EXTRA_ADDRESS = "extra_address"
+        const val EXTRA_LAT = "extra_lat"
+        const val EXTRA_LNG = "extra_lng"
     }
 }

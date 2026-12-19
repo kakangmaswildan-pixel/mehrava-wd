@@ -41,7 +41,7 @@ class SupabaseStorageService(
         if (!isConfigured(supabaseUrl, anonKey, bucket)) {
             throw SupabaseStorageException(
                 SupabaseStorageException.STATUS_CONFIG_MISSING,
-                "Konfigurasi Supabase Storage (SUPABASE_URL / SUPABASE_ANON_KEY) belum diatur di local.properties."
+                "Konfigurasi Supabase Storage (SUPABASE_URL / SUPABASE_ANON_KEY) belum diatur di panel Secrets atau file .env."
             )
         }
         val appContext = context?.applicationContext
@@ -64,27 +64,21 @@ class SupabaseStorageService(
             val objectPath = buildObjectPath(vendorId, "${UUID.randomUUID()}.jpg")
             val uploadUrl = buildUploadUrl(supabaseUrl, bucket, objectPath)
 
-            // Use PUT method with x-upsert true for reliable Supabase Storage uploads
             val request = Request.Builder()
                 .url(uploadUrl)
                 .addHeader("apikey", anonKey)
                 .addHeader("Authorization", "Bearer $anonKey")
-                .addHeader("x-upsert", "true")
-                .put(imageBytes.toRequestBody("image/jpeg".toMediaType()))
+                .addHeader("x-upsert", "false")
+                .post(imageBytes.toRequestBody("image/jpeg".toMediaType()))
                 .build()
 
             try {
                 client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
                         val rawBody = response.body?.string().orEmpty()
-                        val errorMsg = if (response.code == 403) {
-                            "Upload ditolak (403 Forbidden). Pastikan Policy RLS Supabase Storage untuk 'mehrava-services' sudah diaktifkan untuk INSERT/PUBLIC."
-                        } else {
-                            rawBody.ifBlank { response.message }
-                        }
                         throw SupabaseStorageException(
                             response.code,
-                            errorMsg
+                            rawBody.ifBlank { response.message }
                         )
                     }
                     buildPublicUrl(supabaseUrl, bucket, objectPath)
@@ -92,11 +86,7 @@ class SupabaseStorageService(
             } catch (e: SupabaseStorageException) {
                 throw e
             } catch (e: IOException) {
-                throw SupabaseStorageException(
-                    -3,
-                    "Kesalahan jaringan saat mengunggah foto: ${e.localizedMessage}",
-                    e
-                )
+                throw e
             }
         }
     }

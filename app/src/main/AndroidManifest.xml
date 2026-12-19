@@ -6,10 +6,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name=".MehravaApplication"
+        android:name=".MehravaApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -24,17 +24,25 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="${MAPS_API_KEY}" />
 
-        <!-- Launcher Activity (LoginActivity handles session routing) -->
+        <!-- Launcher Activity -->
         <activity
-            android:name=".ui.auth.LoginActivity"
+            android:name=".ui.onboarding.SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.Mehrava"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.Mehrava">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.auth.RegisterActivity"
@@ -52,6 +60,29 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ui.vendor.VendorDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.vendor.StoreFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.vendor.VendorOnboardingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.vendor.PortfolioManageActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.vendor.AvailabilityActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.service.ServiceDetailActivity"
             android:exported="false" />
 
@@ -64,6 +95,23 @@
             android:name=".ui.booking.BookingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.booking.TransactionDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.notification.NotificationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.quotation.QuotationListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.client.SavedActivity"
+            android:exported="false" />
 
         <activity
             android:name=".ui.map.MapPickerActivity"

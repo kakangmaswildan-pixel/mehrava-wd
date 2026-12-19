@@ -1,20 +1,220 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme (Mehrava Atelier Light Theme). -->
     <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/plum_800</item>
-        <item name="colorOnPrimary">@color/paper_0</item>
-        <item name="colorPrimaryContainer">@color/rose_100</item>
-        <item name="colorOnPrimaryContainer">@color/plum_900</item>
-        <item name="colorSecondary">@color/plum_900</item>
-        <item name="colorOnSecondary">@color/paper_0</item>
-        <item name="android:colorBackground">@color/ivory_50</item>
-        <item name="colorSurface">@color/paper_0</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorSurfaceVariant">@color/ivory_100</item>
-        <item name="colorOnSurfaceVariant">@color/text_primary</item>
-        <item name="android:statusBarColor">@color/ivory_50</item>
+        <item name="colorPrimary">@color/mehrava_primary</item>
+        <item name="colorOnPrimary">@color/mehrava_on_primary</item>
+        <item name="colorPrimaryContainer">@color/mehrava_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/mehrava_on_primary_container</item>
+
+        <item name="colorSecondary">@color/mehrava_secondary</item>
+        <item name="colorOnSecondary">@color/mehrava_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/mehrava_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/mehrava_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/mehrava_bg</item>
+        <item name="colorSurface">@color/mehrava_surface</item>
+        <item name="colorSurfaceVariant">@color/mehrava_surface_subtle</item>
+        <item name="colorSurfaceContainerLowest">@color/mehrava_surface</item>
+        <item name="colorSurfaceContainerLow">@color/mehrava_surface</item>
+        <item name="colorSurfaceContainer">@color/mehrava_surface_subtle</item>
+        <item name="colorSurfaceContainerHigh">@color/mehrava_surface_elevated</item>
+        <item name="colorOnSurface">@color/mehrava_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/mehrava_text_secondary</item>
+
+        <item name="colorOutline">@color/mehrava_outline</item>
+        <item name="colorOutlineVariant">@color/mehrava_border</item>
+        <item name="colorError">@color/status_rejected</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/status_rejected_bg</item>
+        <item name="colorOnErrorContainer">@color/status_rejected</item>
+
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:windowBackground">@color/mehrava_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <item name="materialCardViewStyle">@style/Widget.Mehrava.Card</item>
+        <item name="textInputStyle">@style/Widget.Mehrava.TextInputLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.Mehrava.BottomNavigation</item>
     </style>
 
     <style name="Theme.Mehrava" parent="Base.Theme.Mehrava" />
+
+    <!-- Editorial Typography (Playfair Display + Inter) -->
+    <style name="TextAppearance.Mehrava.Brand" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/playfair_display</item>
+        <item name="android:fontFamily">@font/playfair_display</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textColor">@color/mehrava_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.HeroHeadline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/playfair_display</item>
+        <item name="android:fontFamily">@font/playfair_display</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.PageTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/playfair_display</item>
+        <item name="android:fontFamily">@font/playfair_display</item>
+        <item name="android:textSize">25sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mehrava_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/playfair_display</item>
+        <item name="android:fontFamily">@font/playfair_display</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mehrava_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.CardTitle" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mehrava_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.Price" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/mehrava_primary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:textColor">@color/mehrava_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/mehrava_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.Mehrava.Badge" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.03</item>
+    </style>
+
+    <!-- Shape Appearances -->
+    <style name="ShapeAppearance.Mehrava.Card" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">@dimen/radius_card</item>
+    </style>
+
+    <style name="ShapeAppearance.Mehrava.Button" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerSize">@dimen/radius_md</item>
+    </style>
+
+    <style name="ShapeAppearance.Mehrava.SheetTop" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSizeTopLeft">@dimen/radius_sheet</item>
+        <item name="cornerSizeTopRight">@dimen/radius_sheet</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Mehrava.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Component Styles -->
+    <style name="Widget.Mehrava.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/mehrava_surface</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/mehrava_border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.Mehrava.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textColor">@color/mehrava_on_primary</item>
+        <item name="backgroundTint">@color/mehrava_primary</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Mehrava.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textColor">@color/mehrava_primary</item>
+        <item name="strokeColor">@color/mehrava_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Mehrava.Button.Destructive" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textColor">@color/status_rejected</item>
+        <item name="strokeColor">@color/status_rejected</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Mehrava.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="boxStrokeColor">@color/mehrava_primary</item>
+        <item name="hintTextColor">@color/mehrava_primary</item>
+        <item name="boxBackgroundColor">@color/mehrava_surface</item>
+    </style>
+
+    <style name="Widget.Mehrava.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/mehrava_surface_nav</item>
+        <item name="itemIconTint">@color/selector_bottom_nav</item>
+        <item name="itemTextColor">@color/selector_bottom_nav</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Mehrava.BottomNavIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Mehrava.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/mehrava_primary_container</item>
+        <item name="android:width">60dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+
+    <style name="Widget.Mehrava.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="chipStrokeColor">@color/selector_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">@dimen/radius_pill</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Widget.Mehrava.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/mehrava_bg</item>
+        <item name="titleTextColor">@color/mehrava_text_primary</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Mehrava.SectionTitle</item>
+        <item name="navigationIconTint">@color/mehrava_text_primary</item>
+    </style>
 </resources>

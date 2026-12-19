@@ -1,145 +1,619 @@
 <resources>
     <string name="app_name">Mehrava</string>
-    <string name="app_tagline">Wedding Marketplace</string>
+    <string name="app_tagline">Your Wedding, Beautifully Found</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_skip">Lewati</string>
+    <string name="onboard_next">Lanjut</string>
+    <string name="onboard_get_started">Mulai Sekarang</string>
+    <string name="onboard_title_1">Discover</string>
+    <string name="onboard_desc_1">Temukan vendor pernikahan terpercaya yang selaras dengan visi hari istimewa Anda.</string>
+    <string name="onboard_title_2">Explore</string>
+    <string name="onboard_desc_2">Jelajahi portofolio karya, inspirasi visual, dan katalog layanan universal secara transparan.</string>
+    <string name="onboard_title_3">Book</string>
+    <string name="onboard_desc_3">Ajukan jadwal, cek ketersediaan tanggal, dan pantau pembayaran DP hingga pelunasan dengan rapi.</string>
 
     <!-- Auth -->
     <string name="welcome_title">Selamat Datang di Mehrava</string>
-    <string name="welcome_subtitle">Temukan vendor pernikahan impian Anda</string>
+    <string name="welcome_subtitle">Masuk untuk melanjutkan kurasi pernikahan impian Anda.</string>
+    <string name="register_subtitle">Satu akun mencakup 1 profil Client dan maksimal 1 toko Vendor.</string>
     <string name="login">Masuk</string>
     <string name="register">Daftar Akun Baru</string>
     <string name="email">Email</string>
     <string name="password">Kata Sandi</string>
     <string name="full_name">Nama Lengkap</string>
     <string name="phone_number">Nomor Telepon / WhatsApp</string>
-    <string name="select_role">Pilih Role Akun</string>
-    <string name="role_client">Client (Pencari Jasa)</string>
-    <string name="role_vendor">Vendor (Penyedia Jasa)</string>
+    <string name="select_role">Pilih Peran Utama</string>
+    <string name="role_client">Client</string>
+    <string name="role_vendor">Vendor</string>
+    <string name="agree_terms">Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi Mehrava.</string>
+    <string name="terms_required">Harap setujui Syarat &amp; Ketentuan untuk melanjutkan.</string>
     <string name="already_have_account">Sudah punya akun? Masuk</string>
     <string name="dont_have_account">Belum punya akun? Daftar</string>
     <string name="logout">Keluar Akun</string>
-    <string name="confirm_logout">Apakah Anda yakin ingin keluar?</string>
+    <string name="confirm_logout">Apakah Anda yakin ingin keluar dari akun ini?</string>
     <string name="confirm_password">Konfirmasi Kata Sandi</string>
     <string name="forgot_password">Lupa Kata Sandi?</string>
     <string name="reset_password_title">Reset Kata Sandi</string>
     <string name="reset_password_message">Masukkan email akun Anda untuk menerima tautan reset kata sandi.</string>
-    <string name="reset_password_sent">Tautan reset kata sandi telah dikirim ke email Anda. Periksa kotak masuk atau folder spam.</string>
+    <string name="reset_password_sent">Tautan reset kata sandi telah dikirim ke email Anda.</string>
+    <string name="error_email_already_registered">Email ini sudah terdaftar. Silakan masuk atau gunakan Lupa Kata Sandi.</string>
+    <string name="error_wrong_password_or_google">Kata sandi salah atau akun terhubung ke Google.</string>
+    <string name="error_user_not_found_hint">Akun tidak ditemukan. Silakan periksa email atau daftar akun baru.</string>
+    <string name="forgot_password_prompt">Lupa Sandi?</string>
     <string name="send">Kirim</string>
     <string name="session_checking">Memeriksa sesi akun…</string>
     <string name="retry">Coba Lagi</string>
     <string name="use_another_account">Gunakan Akun Lain</string>
     <string name="no_internet_error">Tidak ada koneksi internet. Periksa jaringan Anda dan coba lagi.</string>
+    <string name="no_internet_upload">Tidak ada koneksi internet untuk mengunggah foto. Periksa jaringan atau simpan tanpa mengubah foto.</string>
 
-    <!-- Navigation Client -->
-    <string name="nav_home">Beranda</string>
+    <!-- Navigation Client (4 Tabs) -->
+    <string name="nav_home">Home</string>
     <string name="nav_explore">Jelajah</string>
-    <string name="nav_budget">Budget</string>
-    <string name="nav_favorites">Favorit</string>
-    <string name="nav_orders">Pesanan Saya</string>
+    <string name="nav_saved">Tersimpan</string>
+    <string name="nav_bookings">Pesanan</string>
+    <string name="nav_orders">Pesanan</string>
     <string name="nav_profile">Profil</string>
 
-    <!-- Navigation Vendor -->
-    <string name="nav_dashboard">Beranda</string>
+    <!-- Navigation Vendor Studio (5 Tabs) -->
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_stores">Stores</string>
+    <string name="nav_catalog">Catalog</string>
     <string name="nav_services">Layanan</string>
-    <string name="nav_business">Bisnis</string>
-    <string name="nav_booking">Booking</string>
-    <string name="nav_crm">Pelanggan</string>
-    <string name="nav_analytics">Analitik</string>
 
-    <!-- Categories -->
+    <!-- Mode Switching & Theme -->
+    <string name="open_vendor_store">Buka Toko Vendor</string>
+    <string name="open_vendor_store_desc">Lengkapi formulir mitra &amp; kelola 1 toko pernikahan Anda</string>
+    <string name="switch_to_vendor_mode">Beralih ke Vendor Studio</string>
+    <string name="switch_to_vendor_desc">Kelola 1 toko vendor, katalog, dan pesanan masuk</string>
+    <string name="switch_to_client_mode">Beralih ke Mode Client</string>
+    <string name="switch_to_client_desc">Jelajahi vendor lain &amp; kelola pesanan pribadi Anda</string>
+    <string name="theme_setting">Tampilan Aplikasi</string>
+    <string name="theme_system">Ikuti Sistem</string>
+    <string name="theme_light">Terang (Putih &amp; Emas)</string>
+    <string name="theme_dark">Gelap (Obsidian &amp; Emas)</string>
+    <string name="account_settings">Pengaturan Akun</string>
+    <string name="app_preferences">Preferensi &amp; Informasi</string>
+    <string name="help_center">Pusat Bantuan</string>
+    <string name="terms_title">Syarat &amp; Ketentuan</string>
+    <string name="privacy_title">Kebijakan Privasi</string>
+    <string name="info_marketplace_terms">Mehrava berperan sebagai media penghubung dan pencatat transaksi antara Client dan Vendor. Pembayaran dilakukan melalui transfer langsung ke rekening bank vendor yang terverifikasi.</string>
+
+    <!-- Categories (10 Master Categories) -->
     <string name="cat_all">Semua</string>
-    <string name="cat_photography">Photography</string>
-    <string name="cat_videography">Videography</string>
-    <string name="cat_decoration">Decoration</string>
-    <string name="cat_catering">Catering</string>
-    <string name="cat_makeup">Makeup Artist</string>
-    <string name="cat_wo">Wedding Organizer</string>
     <string name="cat_venue">Venue</string>
-    <string name="cat_bridal">Bridal</string>
+    <string name="cat_decoration">Decoration</string>
+    <string name="cat_photography">Photography &amp; Video</string>
+    <string name="cat_makeup">Makeup &amp; Beauty</string>
+    <string name="cat_fashion">Fashion &amp; Attire</string>
+    <string name="cat_catering">Catering &amp; Food</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_accessories">Accessories</string>
+    <string name="cat_transport">Transportation</string>
+    <string name="cat_wo">Wedding Services</string>
 
     <!-- Client Home & Explore -->
-    <string name="hello_user">Halo, %1$s!</string>
-    <string name="find_wedding_service">Cari layanan pernikahan terbaik</string>
+    <string name="hello_user">Halo, %1$s</string>
+    <string name="find_wedding_service">Temukan vendor pernikahan terbaik</string>
+    <string name="hero_headline">Make Every Wedding Detail Beautiful.</string>
+    <string name="hero_subtitle">Temukan profesional pernikahan terpercaya untuk hari istimewa Anda.</string>
+    <string name="hero_cta">Jelajah Vendor</string>
     <string name="promo_title">Pesta Pernikahan Impian</string>
-    <string name="promo_subtitle">Dapatkan penawaran istimewa dari vendor terpercaya</string>
+    <string name="promo_subtitle">Kurasi vendor terpercaya dengan katalog transparan</string>
     <string name="categories">Kategori Layanan</string>
-    <string name="recommended_services">Rekomendasi Layanan</string>
+    <string name="featured_vendors">Vendor Pilihan</string>
+    <string name="trending_inspiration">Inspirasi &amp; Portofolio</string>
+    <string name="recommended_services">Rekomendasi Untuk Anda</string>
     <string name="latest_services">Layanan Terbaru</string>
-    <string name="search_service_hint">Cari layanan, vendor, atau lokasi…</string>
-    <string name="search_orders_hint">Cari layanan, client, lokasi, atau tanggal…</string>
-    <string name="no_services_found">Layanan tidak ditemukan</string>
-    <string name="no_search_results">Tidak ada hasil yang cocok untuk pencarian atau filter Anda.</string>
+    <string name="see_all">Lihat Semua</string>
+    <string name="search_service_hint">Cari vendor, layanan, atau lokasi…</string>
+    <string name="search_orders_hint">Cari ID, layanan, toko, atau tanggal…</string>
+    <string name="results_count">%1$d hasil ditemukan</string>
+    <string name="no_services_found">Belum ada layanan tersedia</string>
+    <string name="no_search_results">Tidak ada hasil untuk “%1$s”.</string>
+    <string name="empty_saved_title">Belum ada yang disimpan</string>
+    <string name="empty_saved_subtitle">Ketuk ikon hati pada vendor, layanan, atau inspirasi untuk menyimpannya di sini.</string>
+    <string name="empty_portfolio_title">Belum ada portofolio</string>
+    <string name="empty_portfolio_subtitle">Tambahkan foto karya terbaik untuk menarik perhatian calon pengantin.</string>
+    <string name="empty_stores_title">Belum ada toko vendor</string>
+    <string name="empty_stores_subtitle">Buka toko vendor Anda (1 toko per akun) untuk memajang katalog dan menerima pesanan.</string>
     <string name="reset_filter">Reset Filter</string>
     <string name="sort_by">Urutkan</string>
     <string name="sort_latest">Terbaru</string>
-    <string name="sort_price_low_high">Harga: Terendah ke Tertinggi</string>
-    <string name="sort_price_high_low">Harga: Tertinggi ke Terendah</string>
-    <string name="sort_name_asc">Nama: A - Z</string>
+    <string name="sort_price_low_high">Harga Terendah</string>
+    <string name="sort_price_high_low">Harga Tertinggi</string>
+    <string name="sort_name_asc">Nama A–Z</string>
+    <string name="price_range">Rentang Harga</string>
+    <string name="toggle_view_grid">Tampilan Grid</string>
+    <string name="toggle_view_list">Tampilan Daftar</string>
+    <string name="filter_tab_services">Layanan</string>
+    <string name="filter_tab_stores">Vendor</string>
+    <string name="filter_tab_inspiration">Inspirasi</string>
+    <string name="saved_added">Ditambahkan ke Saved</string>
+    <string name="saved_removed">Dihapus dari Saved</string>
 
-    <!-- Service Detail -->
+    <!-- Vendor Detail & Service Detail -->
+    <string name="store_detail">Profil Toko</string>
     <string name="service_detail">Detail Layanan</string>
+    <string name="tab_overview">Ringkasan</string>
+    <string name="tab_services">Layanan</string>
+    <string name="tab_portfolio">Portofolio</string>
+    <string name="tab_reviews">Ulasan</string>
+    <string name="operating_hours">Jam Operasional</string>
+    <string name="contact_vendor">Hubungi Vendor</string>
+    <string name="vendor_by">Oleh %1$s</string>
     <string name="package_price">Harga Paket</string>
+    <string name="dp_info">DP %1$d%% saat dikonfirmasi</string>
+    <string name="specifications">Spesifikasi &amp; Fasilitas</string>
+    <string name="cancellation_policy">Kebijakan Pembatalan</string>
+    <string name="default_cancellation_policy">Pesanan dapat dibatalkan sebelum dikonfirmasi vendor. Setelah DP terverifikasi, pengembalian dana mengikuti kesepakatan dengan vendor.</string>
+    <string name="availability_status">Status Ketersediaan</string>
     <string name="open_in_maps">Buka Lokasi di Google Maps</string>
     <string name="maps_unavailable">Aplikasi peta atau browser tidak tersedia di perangkat ini.</string>
+    <string name="share">Bagikan</string>
     <string name="back">Kembali</string>
     <string name="location">Lokasi</string>
     <string name="description">Deskripsi Layanan</string>
     <string name="vendor_info">Informasi Vendor</string>
     <string name="book_now">Pesan Sekarang</string>
-    <string name="permission_media_denied">Izin akses galeri ditolak. Anda tetap dapat menyimpan layanan tanpa foto.</string>
+    <string name="invalid_service_id">ID layanan tidak valid.</string>
+    <string name="invalid_store_id">ID toko tidak valid.</string>
     <string name="recent_orders">Pesanan Terbaru</string>
+    <string name="reviews_empty">Belum ada ulasan terverifikasi untuk vendor ini.</string>
+    <string name="save_favorite">Simpan favorit</string>
 
-    <!-- Booking -->
+    <!-- Stepped Booking & Calendar -->
     <string name="create_booking">Buat Pesanan</string>
+    <string name="step_indicator">Langkah %1$d dari 3</string>
+    <string name="booking_step_details">Detail Acara &amp; Tanggal</string>
+    <string name="booking_step_summary">Ringkasan &amp; Ketentuan Pembayaran</string>
     <string name="event_date">Tanggal Acara</string>
+    <string name="select_event_date">Pilih Tanggal Acara</string>
     <string name="event_location">Lokasi / Alamat Acara</string>
     <string name="note">Catatan Tambahan</string>
     <string name="note_hint">Tuliskan kebutuhan khusus untuk vendor (opsional)</string>
     <string name="order_summary">Ringkasan Pesanan</string>
     <string name="total_price">Total Biaya</string>
-    <string name="submit_booking">Konfirmasi &amp; Buat Pesanan</string>
+    <string name="dp_amount_label">Down Payment (%1$d%%)</string>
+    <string name="remaining_amount_label">Sisa Pelunasan</string>
+    <string name="agree_booking_terms">Saya memahami pembayaran dilakukan via transfer langsung ke rekening vendor setelah pesanan diterima.</string>
+    <string name="submit_booking">Konfirmasi &amp; Kirim Pesanan</string>
+    <string name="confirm_booking_dialog_title">Kirim Permintaan Pesanan?</string>
+    <string name="confirm_booking_dialog_msg">Permintaan pesanan Anda akan dikirim ke vendor untuk konfirmasi ketersediaan tanggal.</string>
     <string name="booking_success">Pesanan berhasil dibuat! Menunggu konfirmasi vendor.</string>
+    <string name="date_unavailable_error">Maaf, tanggal tersebut sudah dipesan atau ditandai tidak tersedia oleh vendor.</string>
+    <string name="check_availability">Cek Ketersediaan</string>
+    <string name="date_available">Tersedia</string>
+    <string name="date_unavailable">Tidak Tersedia</string>
+    <string name="date_booked">Sudah Dipesan</string>
+    <string name="date_pending">Menunggu Konfirmasi</string>
 
-    <!-- Vendor Management -->
-    <string name="dashboard_summary">Ringkasan Bisnis</string>
-    <string name="total_services">Total Layanan</string>
-    <string name="pending_orders">Pesanan Menunggu</string>
-    <string name="accepted_orders">Pesanan Diterima</string>
-    <string name="add_service">Tambah Layanan</string>
-    <string name="edit_service">Edit Layanan</string>
-    <string name="delete_service">Hapus Layanan</string>
-    <string name="confirm_delete_service">Apakah Anda yakin ingin menghapus layanan ini?</string>
-    <string name="service_name">Nama Layanan</string>
-    <string name="category">Kategori</string>
-    <string name="price">Harga (Rp)</string>
-    <string name="select_photo">Pilih Foto Layanan</string>
-    <string name="save">Simpan</string>
-    <string name="service_saved">Layanan berhasil disimpan</string>
-    <string name="service_deleted">Layanan berhasil dihapus</string>
+    <!-- Map Picker -->
+    <string name="map_picker_title">Pilih Lokasi di Peta</string>
+    <string name="map_picker_hint">Ketuk pada peta untuk memilih titik lokasi acara</string>
+    <string name="map_picker_confirm">Gunakan Lokasi Ini</string>
+    <string name="map_picker_select_first">Silakan pilih titik lokasi di peta terlebih dahulu.</string>
+    <string name="map_permission_denied">Izin lokasi ditolak. Anda tetap dapat mengetuk peta atau mengisi alamat secara manual.</string>
+    <string name="map_marker_title">Lokasi Acara</string>
+    <string name="map_key_missing_title">Peta Interaktif Belum Diaktifkan</string>
+    <string name="map_key_missing_desc">Kunci MAPS_API_KEY belum diisi di panel Secrets. Anda tetap dapat memilih lokasi memakai GPS saat ini atau mengetik alamat secara manual.</string>
+    <string name="use_current_gps">Gunakan Lokasi GPS Saat Ini</string>
+    <string name="manual_address_hint">Masukkan alamat lengkap acara / venue</string>
+    <string name="gps_fetching">Mencari lokasi GPS…</string>
+    <string name="gps_unavailable">Lokasi GPS belum tersedia. Silakan ketik alamat secara manual.</string>
+    <string name="map_search_hint">Cari lokasi atau nama venue…</string>
+    <string name="places_key_missing_hint">Saran lokasi otomatis memerlukan MAPS_API_KEY di panel Secrets. Anda tetap dapat mengetik manual.</string>
+    <string name="places_api_error_hint">Saran lokasi Google Maps belum dapat dimuat. Anda tetap dapat mengetik manual.</string>
 
-    <!-- Orders -->
-    <string name="order_id">ID Pesanan: %1$s</string>
-    <string name="status_pending">MENUNGGU KONFIRMASI</string>
+    <!-- Direct Bank Transfer & Transaction Detail -->
+    <string name="transaction_detail">Detail Transaksi</string>
+    <string name="transaction_timeline">Progres Pesanan &amp; Pembayaran</string>
+    <string name="payment_info">Informasi Pembayaran (Transfer Langsung)</string>
+    <string name="bank_name">Nama Bank</string>
+    <string name="bank_account_number">Nomor Rekening</string>
+    <string name="bank_account_holder">Atas Nama</string>
+    <string name="copy_account">Salin Nomor Rekening</string>
+    <string name="account_copied">Nomor rekening disalin ke papan klip.</string>
+    <string name="upload_dp_proof">Unggah Bukti Transfer DP</string>
+    <string name="upload_final_proof">Unggah Bukti Pelunasan</string>
+    <string name="proof_uploaded">Bukti transfer berhasil diunggah. Menunggu verifikasi vendor.</string>
+    <string name="payment_disclaimer">Dana ditransfer langsung ke rekening vendor. Status pembayaran hanya berubah setelah diverifikasi oleh vendor.</string>
+    <string name="view_transfer_proof">Lihat Bukti Transfer</string>
+    <string name="verify_dp_payment">Verifikasi DP</string>
+    <string name="verify_final_payment">Verifikasi Pelunasan</string>
+    <string name="reject_payment">Tolak Bukti</string>
+    <string name="mark_in_progress">Mulai Pengerjaan</string>
+    <string name="direct_transfer_note">*Catatan transaksi langsung, bukan saldo ditahan Mehrava.</string>
+
+    <!-- Dual Status Labels -->
+    <string name="booking_status_label">Status Pesanan</string>
+    <string name="payment_status_label">Status Pembayaran</string>
+    <string name="status_pending">MENUNGGU</string>
     <string name="status_accepted">DITERIMA</string>
+    <string name="status_confirmed">TERKONFIRMASI</string>
+    <string name="status_in_progress">DIPROSES</string>
     <string name="status_rejected">DITOLAK</string>
     <string name="status_cancelled">DIBATALKAN</string>
     <string name="status_completed">SELESAI</string>
-    <string name="cancel_order">Batalkan Pesanan</string>
 
-    <!-- Actions Vendor -->
-    <string name="accept">Terima Pesanan</string>
-    <string name="reject">Tolak Pesanan</string>
+    <string name="pay_unpaid">BELUM BAYAR</string>
+    <string name="pay_dp_pending">VERIFIKASI DP</string>
+    <string name="pay_dp_paid">DP LUNAS</string>
+    <string name="pay_remaining_due">MENUNGGU PELUNASAN</string>
+    <string name="pay_final_pending">VERIFIKASI PELUNASAN</string>
+    <string name="pay_fully_paid">LUNAS</string>
+    <string name="pay_rejected">BUKTI DITOLAK</string>
+
+    <!-- Vendor Studio & Single-Store Management -->
+    <string name="vendor_studio_title">Vendor Studio</string>
+    <string name="active_store_label">Toko Vendor Saya</string>
+    <string name="select_store">Pilih Toko</string>
+    <string name="store_quota">%1$d / 1 Toko Vendor</string>
+    <string name="store_limit_reached">Setiap akun hanya dapat memiliki 1 toko vendor.</string>
+    <string name="create_store">Buat Toko Vendor</string>
+    <string name="edit_store">Kelola Toko</string>
+    <string name="store_name">Nama Toko / Studio</string>
+    <string name="store_description">Deskripsi Bisnis</string>
+    <string name="store_address">Alamat Lengkap</string>
+    <string name="store_cover">Ubah Foto Cover</string>
+    <string name="store_logo">Ubah Logo Toko</string>
+    <string name="store_published">Toko Dipublikasikan</string>
+    <string name="store_hidden">Toko Disembunyikan</string>
+    <string name="store_saved">Informasi toko berhasil disimpan.</string>
+    <string name="dashboard_summary">Ringkasan Bisnis</string>
+    <string name="payment_overview">Ringkasan Pembayaran</string>
+    <string name="total_booking_label">Total Pesanan</string>
+    <string name="total_services">Total Layanan</string>
+    <string name="pending_orders">Menunggu</string>
+    <string name="active_orders">Aktif</string>
+    <string name="accepted_orders">Diterima</string>
+    <string name="completed_orders">Selesai</string>
+    <string name="verified_payments_total">Terverifikasi</string>
+    <string name="dp_pending_count">Verifikasi DP</string>
+    <string name="final_pending_count">Verifikasi Lunas</string>
+    <string name="quick_actions">Aksi Cepat</string>
+    <string name="manage_portfolio">Portofolio</string>
+    <string name="manage_availability">Jadwal</string>
+    <string name="view_orders">Pesanan</string>
+
+    <!-- Catalog & Portfolio Management -->
+    <string name="add_service">Tambah Layanan</string>
+    <string name="edit_service">Edit Layanan</string>
+    <string name="delete_service">Hapus Layanan</string>
+    <string name="confirm_delete_service">Apakah Anda yakin ingin menghapus layanan ini dari katalog?</string>
+    <string name="service_name">Nama Layanan</string>
+    <string name="category">Kategori</string>
+    <string name="price">Harga Paket (Rp)</string>
+    <string name="dp_percent">Persentase DP (%)</string>
+    <string name="spec_hint_default">Contoh fasilitas / rincian utama paket</string>
+    <string name="select_photo">Pilih Foto</string>
+    <string name="save">Simpan</string>
+    <string name="service_saved">Layanan berhasil disimpan.</string>
+    <string name="service_deleted">Layanan berhasil dihapus.</string>
+    <string name="service_published">Tayang</string>
+    <string name="service_draft">Draf</string>
+    <string name="add_portfolio">Tambah Portofolio</string>
+    <string name="portfolio_caption">Caption Karya</string>
+    <string name="portfolio_saved">Portofolio berhasil ditambahkan.</string>
+    <string name="portfolio_deleted">Portofolio berhasil dihapus.</string>
+    <string name="confirm_delete_portfolio">Hapus karya portofolio ini?</string>
+    <string name="availability_title">Kalender Ketersediaan</string>
+    <string name="availability_hint">Ketuk tanggal untuk menandai Tersedia atau Tidak Tersedia.</string>
+    <string name="availability_updated">Status ketersediaan tanggal diperbarui.</string>
+    <string name="toggle_unavailable">Tandai Tidak Tersedia</string>
+    <string name="toggle_available">Tandai Tersedia</string>
+
+    <!-- Order Labels & Actions -->
+    <string name="order_id">ID #%1$s</string>
+    <string name="label_client">Client: %1$s</string>
+    <string name="label_vendor">Vendor: %1$s</string>
+    <string name="label_note">Catatan: %1$s</string>
+    <string name="view_detail">Detail</string>
+    <string name="cancel_order">Batalkan</string>
+    <string name="accept">Terima</string>
+    <string name="reject">Tolak</string>
     <string name="complete">Tandai Selesai</string>
+    <string name="status_updated">Status pesanan berhasil diperbarui.</string>
 
     <!-- Confirm Dialogs -->
     <string name="confirm_cancel_order">Apakah Anda yakin ingin membatalkan pesanan ini?</string>
-    <string name="confirm_accept_order">Apakah Anda yakin ingin menerima pesanan ini?</string>
+    <string name="confirm_accept_order">Terima pesanan ini dan kirimkan informasi rekening toko ke Client?</string>
     <string name="confirm_reject_order">Apakah Anda yakin ingin menolak pesanan ini?</string>
-    <string name="confirm_complete_order">Apakah Anda yakin ingin menandai pesanan ini selesai?</string>
-    <string name="yes">Ya</string>
+    <string name="confirm_complete_order">Tandai pesanan ini sebagai selesai?</string>
+    <string name="confirm_verify_payment">Pastikan dana telah benar-benar masuk ke rekening bank Anda sebelum memverifikasi.</string>
+    <string name="confirm_reject_payment">Tolak bukti transfer ini dan minta Client mengunggah ulang?</string>
+    <string name="yes">Ya, Lanjutkan</string>
     <string name="no">Batal</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Hapus</string>
+    <string name="close">Tutup</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifikasi</string>
+    <string name="notifications_empty">Belum ada notifikasi baru.</string>
+    <string name="mark_all_read">Tandai Dibaca</string>
+    <string name="notif_channel_name">Pesanan &amp; Transaksi Mehrava</string>
+    <string name="notif_channel_desc">Pembaruan status pemesanan dan verifikasi pembayaran pernikahan</string>
 
     <!-- Status States -->
     <string name="loading">Memuat data…</string>
     <string name="no_orders_yet">Belum ada pesanan</string>
+    <string name="no_orders_subtitle">Pesanan yang masuk atau diajukan akan tampil rapi di sini.</string>
     <string name="error_occurred">Terjadi kesalahan. Silakan coba lagi.</string>
+    <string name="vendor_fallback">Vendor</string>
+    <string name="client_fallback">Client</string>
+    <string name="default_profile_name">Pengguna Mehrava</string>
+
+    <!-- Pro Polish: Price Filter, Timeline, Payment History & Store CRUD -->
+    <string name="loc_bireuen">Bireuen</string>
+    <string name="loc_lhokseumawe">Lhokseumawe</string>
+    <string name="currency_zero">Rp 0</string>
+    <string name="price_all">Semua Harga</string>
+    <string name="price_under_5m">&lt; Rp 5 Jt</string>
+    <string name="price_5m_15m">Rp 5 – 15 Jt</string>
+    <string name="price_15m_30m">Rp 15 – 30 Jt</string>
+    <string name="price_over_30m">&gt; Rp 30 Jt</string>
+    <string name="filter_price">Filter Harga</string>
+    <string name="filter_in_progress">Berlangsung</string>
+    <string name="filter_closed">Ditutup</string>
+    <string name="active_store_selected">%1$s dipilih sebagai toko aktif.</string>
+    <string name="delete_store">Hapus Toko</string>
+    <string name="confirm_delete_store">Hapus toko %1$s dari daftar toko Anda? Layanan yang sudah dibuat tidak ikut terhapus otomatis.</string>
+    <string name="store_deleted">Toko berhasil dihapus.</string>
+    <string name="timeline_requested">Diajukan</string>
+    <string name="timeline_accepted">Diterima</string>
+    <string name="timeline_dp_verified">DP Sah</string>
+    <string name="timeline_in_progress">Proses</string>
+    <string name="timeline_done">Selesai</string>
+    <string name="payment_history">Riwayat Pembayaran</string>
+    <string name="dp_remaining_summary">DP (%1$d%%): %2$s • Sisa: %3$s</string>
+    <string name="proof_card_title">%1$s • %2$s</string>
+    <string name="proof_status_pending">Menunggu Verifikasi</string>
+    <string name="proof_status_verified">Terverifikasi</string>
+    <string name="proof_status_rejected">Ditolak</string>
+    <string name="tap_to_zoom">Ketuk gambar untuk memperbesar bukti transfer</string>
+    <string name="portfolio_category">Kategori Karya</string>
+    <string name="store_services_empty">Toko ini belum mempublikasikan layanan.</string>
+    <string name="store_portfolio_empty">Toko ini belum mengunggah portofolio.</string>
+    <string name="initials_placeholder">M</string>
+    <string name="initials_vendor_placeholder">V</string>
+    <string name="bank_snapshot_format">%1$s\n%2$s\na.n. %3$s</string>
+    <string name="payment_summary_count">%1$s: %2$d</string>
+    <string name="dp_info_full">DP %1$d%% (%2$s)</string>
+
+    <!-- Google Sign-In -->
+    <string name="continue_with_google">Lanjutkan dengan Google</string>
+    <string name="or_divider">atau</string>
+    <string name="google_signin_config_missing">Login Google belum dikonfigurasi. Aktifkan Google Sign-In dan SHA-1 di Firebase Console mehrava-wd, perbarui google-services.json, atau isi GOOGLE_WEB_CLIENT_ID di Secrets.</string>
+    <string name="google_signin_no_account">Tidak ada akun Google tersedia di perangkat ini.</string>
+    <string name="google_signin_failed">Gagal masuk dengan akun Google. Silakan coba lagi.</string>
+    <string name="google_signin_unexpected_credential">Jenis kredensial Google tidak dikenali.</string>
+
+    <!-- Verified Reviews & Audit Metadata -->
+    <string name="write_review">Tulis Ulasan</string>
+    <string name="review_dialog_title">Beri Penilaian Vendor</string>
+    <string name="review_comment_hint">Bagikan pengalaman Anda menggunakan layanan ini (opsional)</string>
+    <string name="review_submit">Kirim Ulasan</string>
+    <string name="review_submitted">Terima kasih! Ulasan Anda berhasil dikirim.</string>
+    <string name="review_rating_badge">★ %1$.1f (%2$d ulasan)</string>
+    <string name="review_stars_format">★ %1$d / 5</string>
+    <string name="status_reason_label">Alasan: %1$s</string>
+
+    <!-- Consolidated Filter Bottom Sheets -->
+    <string name="filter_title">Filter &amp; Urutkan</string>
+    <string name="filter_location">Lokasi</string>
+    <string name="apply_filter">Terapkan Filter</string>
+    <string name="clear_all_filters">Reset</string>
+    <string name="filter_status_title">Filter Status Pesanan</string>
+    <string name="filter_active_desc">%1$d filter aktif</string>
+
+    <!-- Vendor Onboarding Form -->
+    <string name="vendor_onboarding_title">Mulai Jadi Vendor</string>
+    <string name="vendor_onboarding_banner_title">Bergabung sebagai Mitra Vendor Mehrava</string>
+    <string name="vendor_onboarding_banner_desc">Lengkapi profil mitra usaha Anda satu kali. Satu akun memiliki 1 profil Client dan maksimal 1 toko Vendor beserta katalognya.</string>
+    <string name="vendor_section_identity">Identitas Usaha Utama</string>
+    <string name="vendor_section_profile">Profil &amp; Pengalaman</string>
+    <string name="vendor_business_name">Nama Usaha / Brand Utama</string>
+    <string name="vendor_owner_title">Nama Penanggung Jawab (PIC)</string>
+    <string name="vendor_contact_phone">Nomor WhatsApp Bisnis Aktif</string>
+    <string name="vendor_city">Kota / Wilayah Operasional Utama</string>
+    <string name="vendor_years_experience">Pengalaman Usaha (Tahun)</string>
+    <string name="vendor_instagram">Instagram / Portofolio (Opsional)</string>
+    <string name="vendor_bio">Ringkasan Usaha &amp; Spesialisasi</string>
+    <string name="vendor_terms_agree">Saya menyatakan data usaha benar dan berkomitmen memberikan layanan pernikahan yang profesional dan transparan.</string>
+    <string name="vendor_terms_required">Harap setujui komitmen mitra vendor untuk melanjutkan.</string>
+    <string name="activate_vendor_account">Aktifkan Akun Vendor</string>
+    <string name="vendor_onboarding_success">Akun vendor aktif! Kini Anda dapat membuat 1 toko pernikahan Anda.</string>
+
+    <!-- Professional Store Form & Details -->
+    <string name="store_section_identity">Identitas &amp; Visual Toko</string>
+    <string name="store_section_about">Profil &amp; Keunggulan Toko</string>
+    <string name="store_section_location">Lokasi &amp; Area Layanan</string>
+    <string name="store_section_contact">Kontak &amp; Media Sosial</string>
+    <string name="store_tagline">Tagline / Slogan Toko (Opsional)</string>
+    <string name="store_established_year">Tahun Berdiri (Opsional)</string>
+    <string name="store_facilities">Keunggulan &amp; Fasilitas Toko</string>
+    <string name="store_facilities_hint">Contoh: Konsultasi gratis, tim bersertifikat, peralatan cadangan lengkap</string>
+    <string name="store_service_area">Area Jangkauan Layanan</string>
+    <string name="store_service_area_hint">Contoh: Bireuen, Lhokseumawe, Banda Aceh &amp; Luar Kota</string>
+    <string name="store_min_lead_days">Minimal Booking (Hari Sebelum Acara)</string>
+    <string name="store_whatsapp">Nomor WhatsApp Pemesanan</string>
+    <string name="store_business_email">Email Bisnis (Opsional)</string>
+    <string name="store_instagram">Akun Instagram (Opsional)</string>
+    <string name="store_website">Website / Link Portofolio (Opsional)</string>
+    <string name="store_manage_catalog">Kelola Katalog Toko</string>
+    <string name="store_add_catalog">Tambah Katalog ke Toko Ini</string>
+    <string name="store_stat_rating">Rating</string>
+    <string name="store_stat_completed">Pesanan</string>
+    <string name="store_stat_since">Berdiri</string>
+    <string name="store_stat_catalog">Katalog</string>
+    <string name="store_lead_time_format">Pemesanan minimal H-%1$d sebelum acara</string>
+    <string name="store_open_whatsapp">Chat WhatsApp</string>
+    <string name="store_open_instagram">Instagram / Web</string>
+    <string name="store_verified_bank_badge">Transfer Langsung: %1$s • a.n. %2$s</string>
+    <string name="store_since_format">Sejak %1$d</string>
+
+    <!-- Informative Catalog Form & Details -->
+    <string name="select_store_for_catalog">Toko Pemilik Katalog</string>
+    <string name="store_required_for_catalog">Buat toko vendor terlebih dahulu untuk katalog ini</string>
+    <string name="create_store_first_title">Belum Ada Toko Vendor</string>
+    <string name="create_store_first_msg">Buat 1 toko vendor Anda terlebih dahulu sebelum menambahkan layanan ke katalog.</string>
+    <string name="single_store_bound_helper">Terhubung otomatis ke toko vendor tunggal Anda</string>
+    <string name="single_store_action_edit">Edit Profil Toko</string>
+    <string name="single_store_action_view">Lihat Profil Publik</string>
+    <string name="service_section_identity">Informasi Dasar Katalog</string>
+    <string name="service_section_pricing">Harga &amp; Ketentuan Pembayaran</string>
+    <string name="service_section_specs">Durasi, Kapasitas &amp; Jadwal</string>
+    <string name="service_section_inclusions">Rincian Paket &amp; Manfaat</string>
+    <string name="price_unit">Satuan Harga</string>
+    <string name="service_duration">Durasi Layanan</string>
+    <string name="service_duration_hint">Contoh: 8 Jam Liputan (Akad + Resepsi)</string>
+    <string name="service_capacity">Kapasitas / Skala Layanan</string>
+    <string name="service_capacity_hint">Contoh: Hingga 500 tamu / 1 Pasang Pengantin</string>
+    <string name="service_inclusions">Yang Termasuk dalam Paket</string>
+    <string name="service_inclusions_hint">Contoh: 2 fotografer, album cetak, semua file edit Google Drive</string>
+    <string name="service_exclusions">Tidak Termasuk / Ketentuan Tambahan</string>
+    <string name="service_exclusions_hint">Contoh: Akomodasi luar kota, overtime Rp 500rb/jam</string>
+    <string name="service_bonus">Garansi &amp; Bonus (Opsional)</string>
+    <string name="service_bonus_hint">Contoh: Gratis konsultasi konsep &amp; 1x survei lokasi</string>
+    <string name="all_stores">Semua Toko</string>
+    <string name="price_with_unit">%1$s / %2$s</string>
+    <string name="catalog_highlights">Ringkasan Paket</string>
+    <string name="lead_days_chip">Min. H-%1$d</string>
+    <string name="dp_chip">DP %1$d%%</string>
+
+    <!-- Redesigned Catalog Detail -->
+    <string name="catalog_price_label">Estimasi Investasi</string>
+    <string name="catalog_tap_zoom_hint">Ketuk foto untuk perbesar</string>
+    <string name="catalog_draft_badge">Draf Vendor</string>
+    <string name="catalog_spec_dp_label">Uang Muka (DP)</string>
+    <string name="catalog_spec_lead_label">Pemesanan</string>
+    <string name="catalog_spec_duration_label">Durasi Layanan</string>
+    <string name="catalog_spec_capacity_label">Kapasitas / Skala</string>
+    <string name="catalog_flexible_duration">Menyesuaikan rangkaian acara</string>
+    <string name="catalog_custom_capacity">Menyesuaikan paket</string>
+    <string name="catalog_payment_scheme">Skema Pembayaran Transparan</string>
+    <string name="catalog_dp_scheme_value">DP %1$d%% (%2$s)</string>
+    <string name="catalog_remaining_scheme_value">Pelunasan %1$d%% (%2$s)</string>
+    <string name="catalog_direct_bank_trust">Transfer langsung ke rekening terverifikasi milik %1$s (%2$s)</string>
+    <string name="catalog_direct_bank_generic">Transfer langsung ke rekening resmi toko setelah pesanan dikonfirmasi</string>
+    <string name="catalog_store_section">Diselenggarakan Oleh</string>
+    <string name="catalog_view_store">Kunjungi Toko</string>
+    <string name="catalog_ask_whatsapp">Tanya Vendor</string>
+    <string name="catalog_portfolio_section">Karya &amp; Portofolio Toko</string>
+    <string name="catalog_other_packages_section">Paket Lain dari Toko Ini</string>
+    <string name="catalog_reviews_section">Ulasan Klien</string>
+    <string name="catalog_view_all_reviews">Lihat Semua</string>
+    <string name="catalog_edit_own">Edit Katalog</string>
+    <string name="catalog_service_area_prefix">Jangkauan Layanan: %1$s</string>
+    <string name="catalog_whatsapp_greeting">Halo %1$s, saya tertarik dengan katalog \"%2$s\" di Mehrava. Boleh konsultasi ketersediaan tanggal?</string>
+
+    <!-- Vendor Store Form Visuals, Profile, Promo & CS WA -->
+    <string name="store_section_visual">Foto Profil, Cover &amp; Banner Promosi</string>
+    <string name="store_profile_icon">Icon Foto Profil Toko</string>
+    <string name="store_profile_icon_desc">Ditampilkan pada kartu vendor &amp; tajuk profil</string>
+    <string name="store_section_promo">Banner Promosi Toko (Opsional)</string>
+    <string name="store_promo_banner">Foto Banner Promosi</string>
+    <string name="store_pick_promo_banner">Pilih Banner Promo</string>
+    <string name="store_clear_promo_banner">Hapus Promo</string>
+    <string name="store_promo_badge">Label Promo</string>
+    <string name="store_promo_badge_hint">Contoh: PROMO SPESIAL / DISKON 15%</string>
+    <string name="store_promo_headline">Judul Promosi</string>
+    <string name="store_promo_headline_hint">Contoh: Gratis Dekorasi Photobooth untuk Booking Bulan Ini</string>
+    <string name="store_promo_desc">Syarat &amp; Detail Promo (Opsional)</string>
+    <string name="store_promo_desc_hint">Jelaskan periode, kuota, atau bonus promo untuk calon pengantin</string>
+    <string name="store_section_vendor_profile">Profil Vendor &amp; Pengelola</string>
+    <string name="store_owner_name">Nama PIC / Pemilik Vendor</string>
+    <string name="store_years_experience">Pengalaman (Tahun)</string>
+    <string name="store_cs_wa_helper">Nomor ini dipakai tombol Chat CS via WhatsApp di halaman toko</string>
+    <string name="store_tiktok">Akun TikTok (Opsional)</string>
+    <string name="store_facebook">Link Facebook / Portofolio Lain (Opsional)</string>
+
+    <!-- Redesigned Vendor Detail Storefront -->
+    <string name="vendor_tab_profile">Profil</string>
+    <string name="vendor_tab_catalog">Katalog</string>
+    <string name="vendor_tab_gallery">Galeri</string>
+    <string name="vendor_tab_reviews">Ulasan</string>
+    <string name="vendor_profile_section_title">Profil Vendor &amp; Studio</string>
+    <string name="vendor_owner_prefix">Dikelola oleh %1$s</string>
+    <string name="vendor_experience_badge">%1$d+ Tahun Pengalaman</string>
+    <string name="vendor_social_section">Kontak CS &amp; Media Sosial</string>
+    <string name="vendor_cs_whatsapp_title">Customer Service WhatsApp</string>
+    <string name="vendor_cs_whatsapp_subtitle">Konsultasi cepat paket, jadwal, dan penawaran khusus</string>
+    <string name="vendor_cs_whatsapp_cta">Chat CS via WA</string>
+    <string name="vendor_promo_wa_cta">Tanya Promo via CS WA</string>
+    <string name="vendor_promo_default_headline">Penawaran Spesial Dari Toko Ini</string>
+    <string name="vendor_instagram_label">Instagram</string>
+    <string name="vendor_tiktok_label">TikTok</string>
+    <string name="vendor_website_label">Website</string>
+    <string name="vendor_facebook_label">Facebook</string>
+    <string name="vendor_email_label">Email</string>
+    <string name="vendor_phone_label">Telepon</string>
+    <string name="vendor_no_social_hint">Vendor belum mencantumkan tautan media sosial tambahan.</string>
+    <string name="vendor_manage_gallery">Kelola Galeri Vendor</string>
+    <string name="vendor_edit_store_cta">Edit Toko</string>
+    <string name="vendor_view_catalog_cta">Lihat Katalog</string>
+    <string name="cs_wa_greeting">Halo CS %1$s, saya menemukan profil vendor Anda di Mehrava dan ingin berkonsultasi mengenai layanan pernikahan.</string>
+    <string name="promo_wa_greeting">Halo CS %1$s, saya melihat banner promo \"%2$s\" di Mehrava. Boleh info detail dan syarat promonya?</string>
+
+    <!-- Client Integration (Home Promo, Explore Vendor Mode & Dashboard) -->
+    <string name="promo_stores_title">Promo Vendor Spesial</string>
+    <string name="explore_tab_services">Katalog Layanan</string>
+    <string name="explore_tab_stores">Vendor &amp; Toko</string>
+    <string name="no_stores_found">Belum ada toko vendor yang sesuai filter</string>
+    <string name="search_explore_hint">Cari vendor, layanan, atau lokasi…</string>
+    <string name="store_promo_status_active">Promo Aktif: %1$s</string>
+
+    <!-- Minimalist Clean White & Gold Redesign Copy -->
+    <string name="saved_menu_title">Koleksi Tersimpan</string>
+    <string name="saved_menu_subtitle">Vendor, layanan, dan inspirasi favorit Anda</string>
+    <string name="promo_ask_short">Tanya Promo</string>
+    <string name="visit_store_short">Kunjungi</string>
+    <string name="catalog_specs_section_title">Rincian &amp; Ketentuan Paket</string>
+    <string name="sort_rating_high">Rating Tertinggi</string>
+    <string name="filter_rating">Rating Minimum</string>
+    <string name="rating_all">Semua Rating</string>
+    <string name="rating_4_plus">★ 4.0+</string>
+    <string name="rating_4_5_plus">★ 4.5+</string>
+    <string name="checking_availability">Memeriksa ketersediaan tanggal…</string>
+    <string name="date_available_hint">Tanggal tersedia untuk dipesan.</string>
+    <string name="booking_from_quote_banner">Berdasarkan penawaran harga khusus yang disepakati</string>
+    <string name="payment_confirm_title">Konfirmasi Unggah Bukti Transfer</string>
+    <string name="payment_reference_label">Bank Pengirim / No. Referensi / Nama Akun</string>
+    <string name="payment_reference_hint">Contoh: BCA • Ref 123456 • John Doe</string>
+    <string name="payment_note_label">Catatan Transfer (Opsional)</string>
+    <string name="payment_upload_submit">Kirim Bukti Transfer</string>
+    <string name="rejection_reason_label">Alasan Penolakan</string>
+    <string name="rejection_reason_hint">Tuliskan alasan agar Client mudah memahami / memperbaiki</string>
+    <string name="rejection_reason_required">Harap isi alasan penolakan terlebih dahulu.</string>
+    <string name="quotation_list_title">Penawaran Kustom</string>
+    <string name="quotation_request_cta">Minta Penawaran Kustom</string>
+    <string name="quotation_request_short">Minta Penawaran</string>
+    <string name="quotation_dialog_title">Ajukan Permintaan Penawaran</string>
+    <string name="quotation_guest_estimate">Perkiraan Jumlah Tamu</string>
+    <string name="quotation_budget_estimate">Estimasi Anggaran (Rp)</string>
+    <string name="quotation_requirements">Rincian Kebutuhan &amp; Konsep Acara</string>
+    <string name="quotation_submit_request">Kirim Permintaan ke Vendor</string>
+    <string name="quotation_request_sent">Permintaan penawaran terkirim! Vendor akan segera merespon.</string>
+    <string name="quotation_empty_client">Belum ada permintaan penawaran kustom.</string>
+    <string name="quotation_empty_vendor">Belum ada penawaran kustom masuk dari calon pengantin.</string>
+    <string name="quotation_status_requested">MENUNGGU RESPON</string>
+    <string name="quotation_status_quoted">PENAWARAN DIKIRIM</string>
+    <string name="quotation_status_accepted">DISETUJUI</string>
+    <string name="quotation_status_declined">DITOLAK</string>
+    <string name="quotation_status_converted">JADI PESANAN</string>
+    <string name="quotation_send_quote">Kirim Penawaran Harga</string>
+    <string name="quotation_decline">Tolak Permintaan</string>
+    <string name="quotation_quoted_price">Total Harga Penawaran (Rp)</string>
+    <string name="quotation_quoted_dp">Persentase DP (%)</string>
+    <string name="quotation_vendor_notes">Catatan &amp; Rincian Vendor</string>
+    <string name="quotation_accept_and_book">Setujui &amp; Lanjut Pesan</string>
+    <string name="quotation_proceed_booking">Lanjutkan ke Pemesanan</string>
+    <string name="quotation_decline_quote">Tolak Penawaran</string>
+    <string name="quotation_leads_label">Penawaran Kustom Masuk</string>
+    <string name="quotation_leads_pending_fmt">%1$d menunggu respon</string>
+    <string name="quotation_menu_subtitle">Pantau permintaan harga khusus ke vendor</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_accepted">Diterima</string>
 </resources>

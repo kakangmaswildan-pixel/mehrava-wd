@@ -49,6 +49,17 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
+    fun signInWithGoogle(idToken: String, defaultRole: String = User.ROLE_CLIENT) {
+        viewModelScope.launch {
+            repository.signInWithGoogle(idToken, defaultRole).collect { resource ->
+                _isAuthLoading.value = resource is Resource.Loading
+                if (resource !is Resource.Loading) {
+                    _authEvent.value = Event(resource)
+                }
+            }
+        }
+    }
+
     fun register(user: User, password: String) {
         viewModelScope.launch {
             repository.registerUser(user, password).collect { resource ->
@@ -93,6 +104,49 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
                 _isUpdateLoading.value = resource is Resource.Loading
                 if (resource !is Resource.Loading) {
                     _updateEvent.value = Event(resource)
+                }
+            }
+        }
+    }
+
+    private val _vendorOnboardingEvent = MutableLiveData<Event<Resource<Boolean>>>()
+    val vendorOnboardingEvent: LiveData<Event<Resource<Boolean>>> = _vendorOnboardingEvent
+
+    fun enableVendorAccess(uid: String) {
+        viewModelScope.launch {
+            repository.enableVendorAccess(uid).collect { resource ->
+                _isUpdateLoading.value = resource is Resource.Loading
+                if (resource !is Resource.Loading) {
+                    _updateEvent.value = Event(resource)
+                }
+            }
+        }
+    }
+
+    fun completeVendorOnboarding(
+        uid: String,
+        businessName: String,
+        ownerTitle: String,
+        contactPhone: String,
+        city: String,
+        bio: String,
+        yearsExperience: Int,
+        instagram: String
+    ) {
+        viewModelScope.launch {
+            repository.completeVendorOnboarding(
+                uid = uid,
+                businessName = businessName,
+                ownerTitle = ownerTitle,
+                contactPhone = contactPhone,
+                city = city,
+                bio = bio,
+                yearsExperience = yearsExperience,
+                instagram = instagram
+            ).collect { resource ->
+                _isUpdateLoading.value = resource is Resource.Loading
+                if (resource !is Resource.Loading) {
+                    _vendorOnboardingEvent.value = Event(resource)
                 }
             }
         }

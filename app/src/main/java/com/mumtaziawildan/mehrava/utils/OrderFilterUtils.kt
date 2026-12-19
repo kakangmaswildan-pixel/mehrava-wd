@@ -11,7 +11,8 @@ object OrderFilterUtils {
     enum class StatusFilter(val label: String, val statuses: Set<String>?) {
         ALL("Semua", null),
         PENDING("Menunggu", setOf(BookingStatus.PENDING.name)),
-        ACCEPTED("Diterima", setOf(BookingStatus.ACCEPTED.name)),
+        ACCEPTED("Diterima", setOf(BookingStatus.ACCEPTED.name, BookingStatus.CONFIRMED.name)),
+        IN_PROGRESS("Berlangsung", setOf(BookingStatus.IN_PROGRESS.name)),
         COMPLETED("Selesai", setOf(BookingStatus.COMPLETED.name)),
         CLOSED("Dibatalkan/Ditolak", setOf(BookingStatus.CANCELLED.name, BookingStatus.REJECTED.name))
     }

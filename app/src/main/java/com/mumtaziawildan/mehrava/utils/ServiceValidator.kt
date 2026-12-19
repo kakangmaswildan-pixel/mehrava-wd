@@ -71,4 +71,38 @@ object ServiceValidator {
             else -> ValidationResult(true)
         }
     }
+
+    fun validateDetailedDescription(description: String): ValidationResult {
+        val trimmed = description.trim()
+        return when {
+            trimmed.length < 15 -> ValidationResult(false, "Deskripsi layanan minimal 15 karakter agar informatif")
+            trimmed.length > MAX_DESCRIPTION_LENGTH -> ValidationResult(
+                false,
+                "Deskripsi maksimal $MAX_DESCRIPTION_LENGTH karakter"
+            )
+            else -> ValidationResult(true)
+        }
+    }
+
+    fun validateDpPercent(raw: String): ValidationResult {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return ValidationResult(true)
+        val parsed = trimmed.toIntOrNull()
+            ?: return ValidationResult(false, "DP harus berupa angka")
+        return when {
+            parsed < 10 || parsed > 100 -> ValidationResult(false, "DP harus antara 10% hingga 100%")
+            else -> ValidationResult(true)
+        }
+    }
+
+    fun validateLeadDays(raw: String): ValidationResult {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return ValidationResult(true)
+        val parsed = trimmed.toIntOrNull()
+            ?: return ValidationResult(false, "Minimal hari tidak valid")
+        return when {
+            parsed < 1 || parsed > 365 -> ValidationResult(false, "Minimal pemesanan antara 1 hingga 365 hari")
+            else -> ValidationResult(true)
+        }
+    }
 }

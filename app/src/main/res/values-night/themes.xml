@@ -1,19 +1,43 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme (Mehrava Atelier Dark Theme). -->
     <style name="Base.Theme.Mehrava" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/plum_800</item>
-        <item name="colorOnPrimary">@color/text_primary</item>
-        <item name="colorPrimaryContainer">@color/rose_100</item>
-        <item name="colorOnPrimaryContainer">@color/text_primary</item>
-        <item name="colorSecondary">@color/champagne_500</item>
-        <item name="colorOnSecondary">@color/plum_900</item>
-        <item name="android:colorBackground">@color/ivory_50</item>
-        <item name="colorSurface">@color/paper_0</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorSurfaceVariant">@color/ivory_100</item>
-        <item name="colorOnSurfaceVariant">@color/text_primary</item>
-        <item name="android:statusBarColor">@color/ivory_50</item>
+        <item name="colorPrimary">@color/mehrava_primary</item>
+        <item name="colorOnPrimary">@color/mehrava_on_primary</item>
+        <item name="colorPrimaryContainer">@color/mehrava_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/mehrava_on_primary_container</item>
+
+        <item name="colorSecondary">@color/mehrava_secondary</item>
+        <item name="colorOnSecondary">@color/mehrava_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/mehrava_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/mehrava_on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/mehrava_bg</item>
+        <item name="colorSurface">@color/mehrava_surface</item>
+        <item name="colorSurfaceVariant">@color/mehrava_surface_subtle</item>
+        <item name="colorSurfaceContainerLowest">@color/mehrava_surface</item>
+        <item name="colorSurfaceContainerLow">@color/mehrava_surface</item>
+        <item name="colorSurfaceContainer">@color/mehrava_surface_subtle</item>
+        <item name="colorSurfaceContainerHigh">@color/mehrava_surface_elevated</item>
+        <item name="colorOnSurface">@color/mehrava_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/mehrava_text_secondary</item>
+
+        <item name="colorOutline">@color/mehrava_outline</item>
+        <item name="colorOutlineVariant">@color/mehrava_border</item>
+        <item name="colorError">@color/status_rejected</item>
+        <item name="colorOnError">@color/mehrava_on_primary</item>
+        <item name="colorErrorContainer">@color/status_rejected_bg</item>
+        <item name="colorOnErrorContainer">@color/status_rejected</item>
+
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:windowBackground">@color/mehrava_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+
+        <item name="materialCardViewStyle">@style/Widget.Mehrava.Card</item>
+        <item name="textInputStyle">@style/Widget.Mehrava.TextInputLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.Mehrava.BottomNavigation</item>
     </style>
 
     <style name="Theme.Mehrava" parent="Base.Theme.Mehrava" />

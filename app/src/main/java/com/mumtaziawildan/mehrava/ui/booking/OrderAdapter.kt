@@ -1,10 +1,8 @@
 package com.mumtaziawildan.mehrava.ui.booking
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -13,118 +11,82 @@ import com.mumtaziawildan.mehrava.data.model.Booking
 import com.mumtaziawildan.mehrava.data.model.BookingStatus
 import com.mumtaziawildan.mehrava.databinding.ItemOrderCardBinding
 import com.mumtaziawildan.mehrava.utils.CurrencyUtils
+import com.mumtaziawildan.mehrava.utils.PaymentCalculator
 
 class OrderAdapter(
-    private val isVendorView: Boolean,
-    private val onPrimaryAction: (Booking) -> Unit,
-    private val onSecondaryAction: (Booking) -> Unit
-) : ListAdapter<Booking, OrderAdapter.OrderViewHolder>(OrderDiffCallback()) {
+    private val isVendorMode: Boolean,
+    private val onDetailClick: ((Booking) -> Unit)? = null,
+    private val onCancelClick: ((Booking) -> Unit)? = null,
+    private val onAcceptClick: ((Booking) -> Unit)? = null,
+    private val onRejectClick: ((Booking) -> Unit)? = null,
+    private val onCompleteClick: ((Booking) -> Unit)? = null
+) : ListAdapter<Booking, OrderAdapter.OrderVH>(DIFF_CALLBACK) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderViewHolder {
-        val binding = ItemOrderCardBinding.inflate(
-            LayoutInflater.from(parent.context),
-            parent,
-            false
-        )
-        return OrderViewHolder(binding)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderVH {
+        val binding = ItemOrderCardBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return OrderVH(binding)
     }
 
-    override fun onBindViewHolder(holder: OrderViewHolder, position: Int) {
-        holder.bind(getItem(position))
-    }
+    override fun onBindViewHolder(holder: OrderVH, position: Int) {
+        val booking = getItem(position)
+        val b = holder.binding
+        val ctx = b.root.context
 
-    inner class OrderViewHolder(private val binding: ItemOrderCardBinding) :
-        RecyclerView.ViewHolder(binding.root) {
+        val rawCode = booking.bookingCode.ifBlank { booking.bookingId.takeLast(6).uppercase() }
+        val cleanCode = rawCode.removePrefix("#")
+        b.tvOrderId.text = ctx.getString(R.string.order_id, cleanCode)
+        b.tvPrice.text = CurrencyUtils.formatRupiah(booking.servicePrice)
+        b.tvServiceName.text = booking.serviceName
+        b.tvMeta.text = if (isVendorMode) {
+            ctx.getString(R.string.label_client, booking.clientName.ifBlank { ctx.getString(R.string.client_fallback) })
+        } else {
+            ctx.getString(R.string.label_vendor, booking.storeName.ifBlank { ctx.getString(R.string.vendor_fallback) })
+        }
+        b.tvEventInfo.text = listOfNotNull(
+            booking.eventDate.takeIf { it.isNotBlank() },
+            booking.eventLocation.takeIf { it.isNotBlank() }
+        ).joinToString(" • ")
 
-        fun bind(booking: Booking) {
-            binding.apply {
-                tvOrderId.text = binding.root.context.getString(R.string.order_id, booking.bookingId.takeLast(6))
-                tvServiceName.text = booking.serviceName
-                tvOtherPartyName.text = if (isVendorView) {
-                    "Client: ${booking.clientName}"
-                } else {
-                    "Harga: ${CurrencyUtils.formatRupiah(booking.servicePrice)}"
+        PaymentCalculator.applyBookingStatusBadge(b.tvBookingStatus, booking.status)
+        PaymentCalculator.applyPaymentStatusBadge(b.tvPaymentStatus, booking.paymentStatus)
+
+        b.btnCancel.visibility = View.GONE
+        b.btnAccept.visibility = View.GONE
+        b.btnReject.visibility = View.GONE
+        b.btnComplete.visibility = View.GONE
+
+        val status = runCatching { BookingStatus.valueOf(booking.status) }.getOrDefault(BookingStatus.PENDING)
+        if (isVendorMode) {
+            when (status) {
+                BookingStatus.PENDING -> {
+                    if (onRejectClick != null) b.btnReject.visibility = View.VISIBLE
+                    if (onAcceptClick != null) b.btnAccept.visibility = View.VISIBLE
                 }
-                tvEventDate.text = booking.eventDate
-                tvEventLocation.text = booking.eventLocation
-                tvPrice.text = CurrencyUtils.formatRupiah(booking.servicePrice)
-
-                if (booking.note.isNotEmpty()) {
-                    tvNote.visibility = View.VISIBLE
-                    tvNote.text = "Catatan: ${booking.note}"
-                } else {
-                    tvNote.visibility = View.GONE
+                BookingStatus.ACCEPTED, BookingStatus.CONFIRMED, BookingStatus.IN_PROGRESS -> {
+                    if (onCompleteClick != null) b.btnComplete.visibility = View.VISIBLE
                 }
-
-                // Status Badge Color
-                val context = root.context
-                val statusEnum = try {
-                    BookingStatus.valueOf(booking.status)
-                } catch (e: Exception) {
-                    BookingStatus.PENDING
-                }
-
-                val (badgeBg, badgeText) = when (statusEnum) {
-                    BookingStatus.PENDING -> Pair(R.color.status_pending, R.string.status_pending)
-                    BookingStatus.ACCEPTED -> Pair(R.color.status_accepted, R.string.status_accepted)
-                    BookingStatus.REJECTED -> Pair(R.color.status_rejected, R.string.status_rejected)
-                    BookingStatus.CANCELLED -> Pair(R.color.status_cancelled, R.string.status_cancelled)
-                    BookingStatus.COMPLETED -> Pair(R.color.status_completed, R.string.status_completed)
-                }
-
-                tvStatusBadge.text = context.getString(badgeText)
-                tvStatusBadge.backgroundTintList = ColorStateList.valueOf(
-                    ContextCompat.getColor(context, badgeBg)
-                )
-
-                // Actions Setup
-                layoutActions.visibility = View.GONE
-                btnActionPrimary.visibility = View.GONE
-                btnActionSecondary.visibility = View.GONE
-
-                if (isVendorView) {
-                    when (statusEnum) {
-                        BookingStatus.PENDING -> {
-                            layoutActions.visibility = View.VISIBLE
-                            btnActionPrimary.visibility = View.VISIBLE
-                            btnActionPrimary.text = context.getString(R.string.accept)
-                            btnActionPrimary.setOnClickListener { onPrimaryAction(booking) }
-
-                            btnActionSecondary.visibility = View.VISIBLE
-                            btnActionSecondary.text = context.getString(R.string.reject)
-                            btnActionSecondary.setOnClickListener { onSecondaryAction(booking) }
-                        }
-                        BookingStatus.ACCEPTED -> {
-                            layoutActions.visibility = View.VISIBLE
-                            btnActionPrimary.visibility = View.VISIBLE
-                            btnActionPrimary.text = context.getString(R.string.complete)
-                            btnActionPrimary.setOnClickListener { onPrimaryAction(booking) }
-                        }
-                        else -> {
-                            layoutActions.visibility = View.GONE
-                        }
-                    }
-                } else { // Client View
-                    if (statusEnum == BookingStatus.PENDING) {
-                        layoutActions.visibility = View.VISIBLE
-                        btnActionSecondary.visibility = View.VISIBLE
-                        btnActionSecondary.text = context.getString(R.string.cancel_order)
-                        btnActionSecondary.setOnClickListener { onSecondaryAction(booking) }
-                    } else {
-                        layoutActions.visibility = View.GONE
-                    }
-                }
+                else -> Unit
+            }
+        } else {
+            if (status == BookingStatus.PENDING && onCancelClick != null) {
+                b.btnCancel.visibility = View.VISIBLE
             }
         }
+
+        b.btnDetail.setOnClickListener { onDetailClick?.invoke(booking) }
+        b.root.setOnClickListener { onDetailClick?.invoke(booking) }
+        b.btnCancel.setOnClickListener { onCancelClick?.invoke(booking) }
+        b.btnAccept.setOnClickListener { onAcceptClick?.invoke(booking) }
+        b.btnReject.setOnClickListener { onRejectClick?.invoke(booking) }
+        b.btnComplete.setOnClickListener { onCompleteClick?.invoke(booking) }
     }
 
-    class OrderDiffCallback : DiffUtil.ItemCallback<Booking>() {
-        override fun areItemsTheSame(oldItem: Booking, newItem: Booking): Boolean {
-            return oldItem.bookingId == newItem.bookingId
-        }
+    class OrderVH(val binding: ItemOrderCardBinding) : RecyclerView.ViewHolder(binding.root)
 
-        override fun areContentsTheSame(oldItem: Booking, newItem: Booking): Boolean {
-            return oldItem == newItem
+    companion object {
+        private val DIFF_CALLBACK = object : DiffUtil.ItemCallback<Booking>() {
+            override fun areItemsTheSame(oldItem: Booking, newItem: Booking) = oldItem.bookingId == newItem.bookingId
+            override fun areContentsTheSame(oldItem: Booking, newItem: Booking) = oldItem == newItem
         }
     }
 }

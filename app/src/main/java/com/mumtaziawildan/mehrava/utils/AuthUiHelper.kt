@@ -11,6 +11,12 @@ import com.mumtaziawildan.mehrava.data.model.User
 import com.mumtaziawildan.mehrava.ui.auth.LoginActivity
 import com.mumtaziawildan.mehrava.ui.client.ClientMainActivity
 import com.mumtaziawildan.mehrava.ui.vendor.VendorMainActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Shared UI helpers for session guarding, role-based navigation, and logout confirmation.
@@ -61,8 +67,17 @@ object AuthUiHelper {
             .setTitle(R.string.logout)
             .setMessage(R.string.confirm_logout)
             .setPositiveButton(R.string.yes) { _, _ ->
-                onPerformLogout()
-                navigateToLogin(fragment.requireActivity())
+                val appContext = context.applicationContext
+                val hostActivity = fragment.activity
+                CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
+                    withContext(NonCancellable) {
+                        GoogleAuthHelper.clearCredentialState(appContext)
+                        onPerformLogout()
+                        if (hostActivity != null && !hostActivity.isFinishing && !hostActivity.isDestroyed) {
+                            navigateToLogin(hostActivity)
+                        }
+                    }
+                }
             }
             .setNegativeButton(R.string.no, null)
             .show()

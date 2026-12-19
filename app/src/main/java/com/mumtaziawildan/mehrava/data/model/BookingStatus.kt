@@ -4,6 +4,8 @@ enum class BookingStatus {
     PENDING,
     ACCEPTED,
     REJECTED,
+    CONFIRMED,
+    IN_PROGRESS,
     CANCELLED,
     COMPLETED
 }

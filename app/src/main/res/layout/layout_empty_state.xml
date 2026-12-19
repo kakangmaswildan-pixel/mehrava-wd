@@ -1,42 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/layout_empty"
+    android:id="@+id/layoutEmptyState"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="32dp"
-    android:visibility="gone">
+    android:padding="@dimen/space_2xl">
 
-    <ImageView
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:contentDescription="@string/no_services_found"
-        android:src="@drawable/ic_search"
-        app:tint="@color/text_hint" />
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivEmptyIcon"
+        android:layout_width="136dp"
+        android:layout_height="136dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_empty_editorial"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Mehrava.Card" />
 
     <TextView
-        android:id="@+id/tv_empty_message"
+        android:id="@+id/tvEmptyTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="@dimen/space_md"
         android:gravity="center"
         android:text="@string/no_services_found"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.Mehrava.SectionTitle" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_reset_filter"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+    <TextView
+        android:id="@+id/tvEmptySubtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="@dimen/space_xs"
+        android:gravity="center"
+        android:text="@string/no_orders_subtitle"
+        android:textAppearance="@style/TextAppearance.Mehrava.Body" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEmptyAction"
+        style="@style/Widget.Mehrava.Button.Outlined"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
         android:text="@string/reset_filter"
-        android:textColor="@color/champagne_dark"
-        android:visibility="gone"
-        app:cornerRadius="10dp"
-        app:strokeColor="@color/champagne" />
+        android:visibility="gone" />
 
 </LinearLayout>
