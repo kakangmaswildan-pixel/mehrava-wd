@@ -1,5 +1,6 @@
 package com.mumtaziawildan.mehrava.ui.vendor
 
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,13 +9,19 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.AvailabilitySlot
+import com.mumtaziawildan.mehrava.data.model.Booking
 import com.mumtaziawildan.mehrava.data.model.Resource
 import com.mumtaziawildan.mehrava.databinding.FragmentAvailabilityBinding
+import com.mumtaziawildan.mehrava.ui.booking.OrderAdapter
+import com.mumtaziawildan.mehrava.ui.booking.TransactionDetailActivity
 import com.mumtaziawildan.mehrava.utils.AuthUiHelper
 import com.mumtaziawildan.mehrava.utils.ThemePreferenceManager
+import com.mumtaziawildan.mehrava.viewmodel.BookingViewModel
 import com.mumtaziawildan.mehrava.viewmodel.MarketplaceViewModel
 import com.mumtaziawildan.mehrava.viewmodel.ViewModelFactory
 import java.text.SimpleDateFormat
@@ -27,6 +34,7 @@ class AvailabilityFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val marketplaceViewModel: MarketplaceViewModel by viewModels { ViewModelFactory(requireContext()) }
+    private val bookingViewModel: BookingViewModel by viewModels { ViewModelFactory(requireContext()) }
 
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
     private val displayFormat = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.forLanguageTag("id"))
@@ -34,6 +42,8 @@ class AvailabilityFragment : Fragment() {
     private var vendorId: String = ""
     private var storeId: String = ""
     private var slotMap: Map<String, AvailabilitySlot> = emptyMap()
+    private var allVendorBookings: List<Booking> = emptyList()
+    private lateinit var orderAdapter: OrderAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAvailabilityBinding.inflate(inflater, container, false)
@@ -46,13 +56,38 @@ class AvailabilityFragment : Fragment() {
         vendorId = user.uid
         storeId = ThemePreferenceManager.getActiveStoreId(requireContext())
 
+        orderAdapter = OrderAdapter(
+            isVendorMode = true,
+            onDetailClick = { booking ->
+                val intent = Intent(requireContext(), TransactionDetailActivity::class.java).apply {
+                    putExtra(TransactionDetailActivity.EXTRA_BOOKING_ID, booking.bookingId)
+                    putExtra(TransactionDetailActivity.EXTRA_IS_VENDOR, true)
+                }
+                startActivity(intent)
+            },
+            onAcceptClick = { booking ->
+                bookingViewModel.updateBookingStatus(booking.bookingId, com.mumtaziawildan.mehrava.data.model.BookingStatus.ACCEPTED.name)
+            },
+            onRejectClick = { booking ->
+                bookingViewModel.updateBookingStatus(booking.bookingId, com.mumtaziawildan.mehrava.data.model.BookingStatus.REJECTED.name)
+            },
+            onCompleteClick = { booking ->
+                bookingViewModel.updateBookingStatus(booking.bookingId, com.mumtaziawildan.mehrava.data.model.BookingStatus.COMPLETED.name)
+            }
+        )
+        binding.rvMonthBookings.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvMonthBookings.adapter = orderAdapter
+
         val cal = Calendar.getInstance()
         binding.calendarView.minDate = cal.timeInMillis
         selectedDate = dateFormat.format(cal.time)
+
         binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
             cal.set(year, month, dayOfMonth)
             selectedDate = dateFormat.format(cal.time)
             updateSelectedDateUi()
+            filterBookingsForMonth(year, month + 1)
+            showDateActionDialog(selectedDate)
         }
 
         binding.btnMarkAvailable.setOnClickListener {
@@ -66,6 +101,7 @@ class AvailabilityFragment : Fragment() {
         observeData()
         marketplaceViewModel.loadOwnerStores(vendorId)
         marketplaceViewModel.loadAvailability(vendorId, storeId)
+        bookingViewModel.loadVendorBookings(vendorId)
     }
 
     private fun observeData() {
@@ -95,6 +131,14 @@ class AvailabilityFragment : Fragment() {
             }
         }
 
+        bookingViewModel.vendorBookings.observe(viewLifecycleOwner) { res ->
+            if (res is Resource.Success) {
+                allVendorBookings = res.data
+                val nowCal = Calendar.getInstance()
+                filterBookingsForMonth(nowCal.get(Calendar.YEAR), nowCal.get(Calendar.MONTH) + 1)
+            }
+        }
+
         marketplaceViewModel.actionEvent.observe(viewLifecycleOwner) { event ->
             val res = event.getContentIfNotHandled() ?: return@observe
             when (res) {
@@ -103,6 +147,45 @@ class AvailabilityFragment : Fragment() {
                 is Resource.Loading -> Unit
             }
         }
+    }
+
+    private fun filterBookingsForMonth(year: Int, month: Int) {
+        val filtered = allVendorBookings.filter { booking ->
+            val dateStr = booking.eventDate
+            val parts = dateStr.split("-")
+            if (parts.size >= 2) {
+                val bYear = parts[0].toIntOrNull()
+                val bMonth = parts[1].toIntOrNull()
+                bYear == year && bMonth == month
+            } else {
+                false
+            }
+        }
+        orderAdapter.submitList(filtered)
+        binding.rvMonthBookings.visibility = if (filtered.isEmpty()) View.GONE else View.VISIBLE
+    }
+
+    private fun showDateActionDialog(dateStr: String) {
+        val dateObj = dateFormat.parse(dateStr)
+        val formatted = if (dateObj != null) displayFormat.format(dateObj) else dateStr
+        val currentStatus = slotMap[dateStr]?.status ?: AvailabilitySlot.STATUS_AVAILABLE
+        val statusLabel = when (currentStatus) {
+            AvailabilitySlot.STATUS_UNAVAILABLE -> "Tidak Tersedia"
+            AvailabilitySlot.STATUS_BOOKED -> "Sudah Dipesan"
+            else -> "Tersedia"
+        }
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Atur Ketersediaan")
+            .setMessage("Tanggal: $formatted\nStatus Saat Ini: $statusLabel")
+            .setPositiveButton("Tandai Tersedia") { _, _ ->
+                marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_AVAILABLE)
+            }
+            .setNegativeButton("Tandai Tidak Tersedia") { _, _ ->
+                marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_UNAVAILABLE)
+            }
+            .setNeutralButton("Tutup", null)
+            .show()
     }
 
     private fun updateSelectedDateUi() {
@@ -121,7 +204,6 @@ class AvailabilityFragment : Fragment() {
         binding.tvDateStatus.setTextColor(ContextCompat.getColor(requireContext(), fgRes))
         binding.tvDateStatus.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), bgRes))
 
-        // Update button states based on current status
         val isBooked = status == AvailabilitySlot.STATUS_BOOKED || status == AvailabilitySlot.STATUS_PENDING
         binding.btnMarkAvailable.isEnabled = !isBooked
         binding.btnMarkUnavailable.isEnabled = !isBooked

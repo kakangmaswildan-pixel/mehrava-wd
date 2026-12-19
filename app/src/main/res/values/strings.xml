@@ -620,4 +620,5 @@
     <string name="availability_legend_title">Keterangan Status Kalender</string>
     <string name="selected_date_status_label">Status Tanggal Terpilih</string>
     <string name="nav_availability">Jadwal</string>
+    <string name="vendor_month_bookings_title">Daftar Booking Klien Bulan Ini</string>
 </resources>
