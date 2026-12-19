@@ -1,5 +1,6 @@
 package com.mumtaziawildan.mehrava.ui.booking
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -19,7 +20,8 @@ class OrderAdapter(
     private val onCancelClick: ((Booking) -> Unit)? = null,
     private val onAcceptClick: ((Booking) -> Unit)? = null,
     private val onRejectClick: ((Booking) -> Unit)? = null,
-    private val onCompleteClick: ((Booking) -> Unit)? = null
+    private val onCompleteClick: ((Booking) -> Unit)? = null,
+    private val onChatClick: ((Booking) -> Unit)? = null
 ) : ListAdapter<Booking, OrderAdapter.OrderVH>(DIFF_CALLBACK) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderVH {
@@ -70,6 +72,21 @@ class OrderAdapter(
         } else {
             if (status == BookingStatus.PENDING && onCancelClick != null) {
                 b.btnCancel.visibility = View.VISIBLE
+            }
+        }
+
+        b.btnChat.setOnClickListener {
+            if (onChatClick != null) {
+                onChatClick.invoke(booking)
+            } else {
+                val partnerName = if (isVendorMode) booking.clientName else booking.storeName
+                val intent = Intent(ctx, ChatRoomActivity::class.java).apply {
+                    putExtra(ChatRoomActivity.EXTRA_CLIENT_ID, booking.clientId)
+                    putExtra(ChatRoomActivity.EXTRA_VENDOR_ID, booking.vendorId)
+                    putExtra(ChatRoomActivity.EXTRA_BOOKING_ID, booking.bookingId)
+                    putExtra(ChatRoomActivity.EXTRA_PARTNER_NAME, partnerName)
+                }
+                ctx.startActivity(intent)
             }
         }
 

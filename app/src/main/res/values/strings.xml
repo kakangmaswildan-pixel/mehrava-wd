@@ -623,4 +623,5 @@
     <string name="vendor_month_bookings_title">Daftar Booking Klien Bulan Ini</string>
     <string name="previous">Sebelumnya</string>
     <string name="next">Berikutnya</string>
+    <string name="chat_action">Chat</string>
 </resources>
