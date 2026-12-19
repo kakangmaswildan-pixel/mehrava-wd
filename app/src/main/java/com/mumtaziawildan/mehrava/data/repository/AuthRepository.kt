@@ -480,6 +480,57 @@ class AuthRepository(
                 .document(uid)
                 .update(updates)
                 .await()
+
+            val storesQuery = firestore.collection(Constants.COLLECTION_STORES)
+                .whereEqualTo("ownerId", uid)
+                .get()
+                .await()
+
+            if (!storesQuery.isEmpty) {
+                for (doc in storesQuery.documents) {
+                    val storeUpdates = mapOf(
+                        "name" to businessName.trim(),
+                        "ownerName" to ownerTitle.trim(),
+                        "contactPhone" to contactPhone.trim(),
+                        "address" to city.trim(),
+                        "city" to city.trim(),
+                        "description" to bio.trim(),
+                        "yearsExperience" to yearsExperience.coerceAtLeast(0),
+                        "instagramHandle" to instagram.trim(),
+                        "status" to "PUBLISHED",
+                        "isPublished" to true,
+                        "updatedAt" to now
+                    )
+                    firestore.collection(Constants.COLLECTION_STORES)
+                        .document(doc.id)
+                        .update(storeUpdates)
+                        .await()
+                }
+            } else {
+                val storeId = firestore.collection(Constants.COLLECTION_STORES).document().id
+                val newStore = Store(
+                    storeId = storeId,
+                    ownerId = uid,
+                    name = businessName.trim(),
+                    ownerName = ownerTitle.trim(),
+                    category = "Wedding Organizer",
+                    description = bio.trim().ifBlank { "Studio pernikahan profesional." },
+                    address = city.trim().ifBlank { "Bireuen, Aceh" },
+                    city = city.trim().ifBlank { "Bireuen" },
+                    contactPhone = contactPhone.trim(),
+                    yearsExperience = yearsExperience.coerceAtLeast(0),
+                    instagramHandle = instagram.trim(),
+                    status = "PUBLISHED",
+                    isPublished = true,
+                    createdAt = now,
+                    updatedAt = now
+                )
+                firestore.collection(Constants.COLLECTION_STORES)
+                    .document(storeId)
+                    .set(newStore)
+                    .await()
+            }
+
             emit(Resource.Success(true))
         } catch (e: Exception) {
             if (e is CancellationException) throw e
