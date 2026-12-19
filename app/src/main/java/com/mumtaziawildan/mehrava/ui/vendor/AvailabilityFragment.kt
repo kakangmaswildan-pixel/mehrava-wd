@@ -29,6 +29,7 @@ class AvailabilityFragment : Fragment() {
     private val marketplaceViewModel: MarketplaceViewModel by viewModels { ViewModelFactory(requireContext()) }
 
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    private val displayFormat = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.forLanguageTag("id"))
     private var selectedDate: String = ""
     private var vendorId: String = ""
     private var storeId: String = ""
@@ -105,7 +106,9 @@ class AvailabilityFragment : Fragment() {
 
     private fun updateSelectedDateUi() {
         if (_binding == null) return
-        binding.tvSelectedDate.text = selectedDate
+        val dateObj = dateFormat.parse(selectedDate)
+        binding.tvSelectedDate.text = if (dateObj != null) displayFormat.format(dateObj) else selectedDate
+
         val status = slotMap[selectedDate]?.status ?: AvailabilitySlot.STATUS_AVAILABLE
         val (textRes, fgRes, bgRes) = when (status) {
             AvailabilitySlot.STATUS_UNAVAILABLE -> Triple(R.string.date_unavailable, R.color.status_rejected, R.color.status_rejected_bg)
@@ -116,6 +119,11 @@ class AvailabilityFragment : Fragment() {
         binding.tvDateStatus.setText(textRes)
         binding.tvDateStatus.setTextColor(ContextCompat.getColor(requireContext(), fgRes))
         binding.tvDateStatus.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(requireContext(), bgRes))
+
+        // Update button states based on current status
+        val isBooked = status == AvailabilitySlot.STATUS_BOOKED || status == AvailabilitySlot.STATUS_PENDING
+        binding.btnMarkAvailable.isEnabled = !isBooked
+        binding.btnMarkUnavailable.isEnabled = !isBooked
     }
 
     override fun onDestroyView() {
