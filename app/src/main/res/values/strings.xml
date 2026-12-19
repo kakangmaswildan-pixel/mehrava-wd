@@ -621,4 +621,6 @@
     <string name="selected_date_status_label">Status Tanggal Terpilih</string>
     <string name="nav_availability">Jadwal</string>
     <string name="vendor_month_bookings_title">Daftar Booking Klien Bulan Ini</string>
+    <string name="previous">Sebelumnya</string>
+    <string name="next">Berikutnya</string>
 </resources>
