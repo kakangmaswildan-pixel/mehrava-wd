@@ -18,7 +18,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
-import com.mumtaziawildan.mehrava.BuildConfig
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.FavoriteItem
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -464,7 +463,7 @@ class ServiceDetailActivity : AppCompatActivity() {
     private fun bindReviewsPreview(reviews: List<Review>) {
         binding.sectionReviews.visibility = if (reviews.isNotEmpty()) View.VISIBLE else View.GONE
         binding.containerReviews.removeAllViews()
-        val dateFmt = SimpleDateFormat("dd MMM yyyy", Locale("id", "ID"))
+        val dateFmt = SimpleDateFormat("dd MMM yyyy", Locale.forLanguageTag("id"))
         reviews.take(3).forEach { review ->
             val card = ItemReviewCardBinding.inflate(layoutInflater, binding.containerReviews, false)
             card.tvReviewerName.text = review.clientName.ifBlank { getString(R.string.client_fallback) }

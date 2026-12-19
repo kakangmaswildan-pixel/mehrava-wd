@@ -293,7 +293,7 @@ class TransactionDetailActivity : AppCompatActivity() {
 
         binding.sectionPaymentHistory.visibility = View.VISIBLE
         binding.containerPaymentHistory.removeAllViews()
-        val dateFmt = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID"))
+        val dateFmt = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.forLanguageTag("id"))
 
         valid.forEach { payment ->
             val itemBinding = ItemPaymentRecordBinding.inflate(layoutInflater, binding.containerPaymentHistory, false)

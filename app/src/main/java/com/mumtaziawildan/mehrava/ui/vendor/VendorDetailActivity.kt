@@ -19,7 +19,6 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
-import com.mumtaziawildan.mehrava.BuildConfig
 import com.mumtaziawildan.mehrava.R
 import com.mumtaziawildan.mehrava.data.model.FavoriteItem
 import com.mumtaziawildan.mehrava.data.model.Resource
@@ -552,7 +551,7 @@ class VendorDetailActivity : AppCompatActivity() {
     private fun bindReviews(reviews: List<Review>) {
         hasReviews = reviews.isNotEmpty()
         binding.containerReviews.removeAllViews()
-        val dateFmt = SimpleDateFormat("dd MMM yyyy", Locale("id", "ID"))
+        val dateFmt = SimpleDateFormat("dd MMM yyyy", Locale.forLanguageTag("id"))
         reviews.forEach { review ->
             val card = ItemReviewCardBinding.inflate(layoutInflater, binding.containerReviews, false)
             card.tvReviewerName.text = review.clientName.ifBlank { getString(R.string.client_fallback) }
