@@ -114,6 +114,7 @@ class VendorMainActivity : AppCompatActivity() {
     private fun createFragmentForTab(tabId: Int): Fragment = when (tabId) {
         R.id.nav_dashboard -> VendorDashboardFragment()
         R.id.nav_orders -> VendorOrdersFragment()
+        R.id.nav_availability -> AvailabilityFragment()
         R.id.nav_catalog -> VendorServicesFragment()
         R.id.nav_profile -> VendorProfileFragment()
         else -> VendorDashboardFragment()
