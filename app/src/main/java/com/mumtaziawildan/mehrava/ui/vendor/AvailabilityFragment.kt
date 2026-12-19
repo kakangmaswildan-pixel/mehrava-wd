@@ -82,12 +82,22 @@ class AvailabilityFragment : Fragment() {
         binding.calendarView.minDate = cal.timeInMillis
         selectedDate = dateFormat.format(cal.time)
 
+        var lastSelectedDate = ""
+        var lastTapTime = 0L
+
         binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
             cal.set(year, month, dayOfMonth)
-            selectedDate = dateFormat.format(cal.time)
+            val dateStr = dateFormat.format(cal.time)
+            selectedDate = dateStr
             updateSelectedDateUi()
             filterBookingsForMonth(year, month + 1)
-            showDateActionDialog(selectedDate)
+
+            val currentTime = System.currentTimeMillis()
+            if (dateStr == lastSelectedDate && (currentTime - lastTapTime) < 600L) {
+                showThreeStatusOptionsDialog(dateStr)
+            }
+            lastSelectedDate = dateStr
+            lastTapTime = currentTime
         }
 
         binding.btnMarkAvailable.setOnClickListener {
@@ -165,26 +175,22 @@ class AvailabilityFragment : Fragment() {
         binding.rvMonthBookings.visibility = if (filtered.isEmpty()) View.GONE else View.VISIBLE
     }
 
-    private fun showDateActionDialog(dateStr: String) {
+    private fun showThreeStatusOptionsDialog(dateStr: String) {
         val dateObj = dateFormat.parse(dateStr)
         val formatted = if (dateObj != null) displayFormat.format(dateObj) else dateStr
-        val currentStatus = slotMap[dateStr]?.status ?: AvailabilitySlot.STATUS_AVAILABLE
-        val statusLabel = when (currentStatus) {
-            AvailabilitySlot.STATUS_UNAVAILABLE -> "Tidak Tersedia"
-            AvailabilitySlot.STATUS_BOOKED -> "Sudah Dipesan"
-            else -> "Tersedia"
-        }
+        val options = arrayOf("Tersedia", "Sudah Dipesan (Booked)", "Tidak Tersedia")
 
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Atur Ketersediaan")
-            .setMessage("Tanggal: $formatted\nStatus Saat Ini: $statusLabel")
-            .setPositiveButton("Tandai Tersedia") { _, _ ->
-                marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_AVAILABLE)
+            .setTitle("Pilih Status Ketersediaan")
+            .setMessage("Atur status untuk tanggal: $formatted")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_AVAILABLE)
+                    1 -> marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_BOOKED)
+                    2 -> marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_UNAVAILABLE)
+                }
             }
-            .setNegativeButton("Tandai Tidak Tersedia") { _, _ ->
-                marketplaceViewModel.setAvailabilityStatus(storeId, vendorId, dateStr, AvailabilitySlot.STATUS_UNAVAILABLE)
-            }
-            .setNeutralButton("Tutup", null)
+            .setNegativeButton("Batal", null)
             .show()
     }
 
