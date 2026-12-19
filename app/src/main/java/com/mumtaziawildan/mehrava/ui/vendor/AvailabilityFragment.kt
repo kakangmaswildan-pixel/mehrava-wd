@@ -47,6 +47,7 @@ class AvailabilityFragment : Fragment() {
         storeId = ThemePreferenceManager.getActiveStoreId(requireContext())
 
         val cal = Calendar.getInstance()
+        binding.calendarView.minDate = cal.timeInMillis
         selectedDate = dateFormat.format(cal.time)
         binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
             cal.set(year, month, dayOfMonth)
