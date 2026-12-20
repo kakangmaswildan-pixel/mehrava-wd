@@ -812,16 +812,6 @@
                         </FrameLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnOpenMaps"
-                        style="@style/Widget.Mehrava.Button.Outlined"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_sm"
-                        android:text="@string/open_in_maps"
-                        app:icon="@drawable/ic_location"
-                        app:iconGravity="textStart" />
-
                     <!-- Store Portfolio Carousel -->
                     <LinearLayout
                         android:id="@+id/sectionPortfolio"

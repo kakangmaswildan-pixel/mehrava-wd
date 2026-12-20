@@ -95,7 +95,6 @@ class ServiceDetailActivity : AppCompatActivity() {
         binding.errorState.btnRetry.setOnClickListener { serviceViewModel.loadServiceDetail(serviceId) }
         binding.btnShare.setOnClickListener { shareService() }
         binding.btnFavorite.setOnClickListener { toggleFavorite() }
-        binding.btnOpenMaps.setOnClickListener { openLocationInMaps() }
         binding.btnViewStore.setOnClickListener { openStoreProfile() }
         binding.cardStoreProfile.setOnClickListener { openStoreProfile() }
         binding.btnViewAllReviews.setOnClickListener { openStoreProfile() }

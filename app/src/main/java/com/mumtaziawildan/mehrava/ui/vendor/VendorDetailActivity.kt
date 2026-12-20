@@ -143,7 +143,6 @@ class VendorDetailActivity : AppCompatActivity() {
         binding.btnEditStore.setOnClickListener { openEditStore() }
         binding.btnFavorite.setOnClickListener { toggleFavorite() }
         binding.btnShare.setOnClickListener { shareStore() }
-        binding.btnOpenMaps.setOnClickListener { openMaps() }
         binding.btnContact.setOnClickListener { contactVendor() }
         binding.btnWhatsapp.setOnClickListener { openWhatsapp(promoMode = false) }
         binding.btnClaimPromoWa.setOnClickListener { openWhatsapp(promoMode = true) }
