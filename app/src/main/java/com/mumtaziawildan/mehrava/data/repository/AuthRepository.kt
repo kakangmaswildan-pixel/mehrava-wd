@@ -355,26 +355,13 @@ class AuthRepository(
             }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
-            val cachedRole = sessionManager?.getCachedRole(currentUser.uid)
-            if (!isInvalidSessionError(e) && cachedRole != null) {
-                emit(
-                    Resource.Success(
-                        User(
-                            uid = currentUser.uid,
-                            email = currentUser.email.orEmpty(),
-                            fullName = currentUser.displayName.orEmpty(),
-                            role = cachedRole
-                        )
-                    )
-                )
-            } else {
-                emit(
-                    Resource.Error(
-                        AuthErrorMapper.mapError(e, AuthErrorMapper.AuthAction.PROFILE),
-                        e
-                    )
-                )
-            }
+            val fallbackUser = User(
+                uid = currentUser.uid,
+                email = currentUser.email.orEmpty(),
+                fullName = currentUser.displayName.orEmpty().ifBlank { currentUser.email?.substringBefore("@") ?: "Pengguna" },
+                role = sessionManager?.getCachedRole(currentUser.uid) ?: User.ROLE_CLIENT
+            )
+            emit(Resource.Success(fallbackUser))
         }
     }
 
@@ -403,14 +390,17 @@ class AuthRepository(
         }
     }
 
-    fun updateProfile(uid: String, fullName: String, phone: String): Flow<Resource<Boolean>> = flow {
+    fun updateProfile(uid: String, fullName: String, phone: String, photoUrl: String = ""): Flow<Resource<Boolean>> = flow {
         emit(Resource.Loading)
         try {
-            val updates = mapOf(
+            val updates = mutableMapOf<String, Any>(
                 "fullName" to fullName,
                 "phone" to phone,
                 "updatedAt" to System.currentTimeMillis()
             )
+            if (photoUrl.isNotBlank()) {
+                updates["photoUrl"] = photoUrl
+            }
             firestore.collection(Constants.COLLECTION_USERS)
                 .document(uid)
                 .update(updates)

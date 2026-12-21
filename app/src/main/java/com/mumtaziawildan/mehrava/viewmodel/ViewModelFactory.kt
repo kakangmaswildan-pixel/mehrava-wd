@@ -51,6 +51,9 @@ class ViewModelFactory(
             modelClass.isAssignableFrom(ChatViewModel::class.java) -> {
                 ChatViewModel(com.mumtaziawildan.mehrava.data.repository.ChatRepository()) as T
             }
+            modelClass.isAssignableFrom(BudgetViewModel::class.java) -> {
+                BudgetViewModel(com.mumtaziawildan.mehrava.data.repository.BudgetRepository()) as T
+            }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
     }

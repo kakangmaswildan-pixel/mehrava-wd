@@ -19,10 +19,12 @@ android {
     }
 
     signingConfigs {
-        create("debugConfig") {
-            val customKeystore = file("$rootDir/debug.keystore")
-            if (customKeystore.exists()) {
-                storeFile = customKeystore
+        create("releaseConfig") {
+            val rootKeystore = file("$rootDir/debug.keystore")
+            val userKeystore = file("${System.getProperty("user.home")}/.android/debug.keystore")
+            val keystoreFile = if (rootKeystore.exists()) rootKeystore else userKeystore
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
                 storePassword = "android"
                 keyAlias = "androiddebugkey"
                 keyPassword = "android"
@@ -32,12 +34,11 @@ android {
 
     buildTypes {
         debug {
-            if (file("${rootDir}/debug.keystore").exists()) {
-                signingConfig = signingConfigs.getByName("debugConfig")
-            }
+            signingConfig = signingConfigs.getByName("releaseConfig")
         }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("releaseConfig")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

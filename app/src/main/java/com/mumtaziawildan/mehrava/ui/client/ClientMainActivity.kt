@@ -62,6 +62,7 @@ class ClientMainActivity : AppCompatActivity() {
     private fun createFragmentForTab(tabId: Int): Fragment = when (tabId) {
         R.id.nav_home -> ClientHomeFragment()
         R.id.nav_explore -> ExploreFragment()
+        R.id.nav_budget -> BudgetCalculatorFragment()
         R.id.nav_orders -> ClientOrdersFragment()
         R.id.nav_profile -> ClientProfileFragment()
         else -> ClientHomeFragment()
@@ -88,6 +89,12 @@ class ClientMainActivity : AppCompatActivity() {
     fun navigateToOrders() {
         activeTabId = R.id.nav_orders
         binding.bottomNavigation.selectedItemId = R.id.nav_orders
+    }
+
+    fun navigateToBudget() {
+        activeTabId = R.id.nav_budget
+        binding.bottomNavigation.selectedItemId = R.id.nav_budget
+        showFragment(BudgetCalculatorFragment())
     }
 
     fun navigateToSaved() {

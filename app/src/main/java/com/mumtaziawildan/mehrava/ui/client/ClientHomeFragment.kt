@@ -102,6 +102,9 @@ class ClientHomeFragment : Fragment() {
         binding.btnExploreHero.setOnClickListener {
             (activity as? ClientMainActivity)?.navigateToExplore()
         }
+        binding.cardBudgetPlanner.setOnClickListener {
+            (activity as? ClientMainActivity)?.navigateToBudget()
+        }
         binding.btnSeeAllServices.setOnClickListener {
             (activity as? ClientMainActivity)?.navigateToExplore(selectedCategory)
         }

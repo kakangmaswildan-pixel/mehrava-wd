@@ -98,9 +98,9 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
-    fun updateProfile(uid: String, fullName: String, phone: String) {
+    fun updateProfile(uid: String, fullName: String, phone: String, photoUrl: String = "") {
         viewModelScope.launch {
-            repository.updateProfile(uid, fullName, phone).collect { resource ->
+            repository.updateProfile(uid, fullName, phone, photoUrl).collect { resource ->
                 _isUpdateLoading.value = resource is Resource.Loading
                 if (resource !is Resource.Loading) {
                     _updateEvent.value = Event(resource)

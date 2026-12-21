@@ -170,6 +170,69 @@
             </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Wedding Budget Planner Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardBudgetPlanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_md"
+            android:layout_marginTop="@dimen/space_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/mehrava_primary_container"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_md">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:backgroundTint="@color/mehrava_surface"
+                    android:contentDescription="@null"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_budget"
+                    app:tint="@color/mehrava_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/budget_planner_card_title"
+                        android:textAppearance="@style/TextAppearance.Mehrava.CardTitle"
+                        android:textColor="@color/mehrava_on_primary_container" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/budget_planner_card_desc"
+                        android:textAppearance="@style/TextAppearance.Mehrava.Caption"
+                        android:textColor="@color/mehrava_on_primary_container" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/mehrava_primary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Categories -->
         <TextView
             android:layout_width="match_parent"

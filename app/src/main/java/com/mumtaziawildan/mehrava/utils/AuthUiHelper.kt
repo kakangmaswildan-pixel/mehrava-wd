@@ -62,19 +62,27 @@ object AuthUiHelper {
         fragment: Fragment,
         onPerformLogout: () -> Unit
     ) {
-        val context = fragment.requireContext()
+        showLogoutConfirmation(fragment.requireContext(), onPerformLogout)
+    }
+
+    fun showLogoutConfirmation(
+        context: android.content.Context,
+        onPerformLogout: () -> Unit
+    ) {
+        val hostActivity = context as? Activity
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.logout)
             .setMessage(R.string.confirm_logout)
             .setPositiveButton(R.string.yes) { _, _ ->
                 val appContext = context.applicationContext
-                val hostActivity = fragment.activity
                 CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
                     withContext(NonCancellable) {
                         GoogleAuthHelper.clearCredentialState(appContext)
                         onPerformLogout()
                         if (hostActivity != null && !hostActivity.isFinishing && !hostActivity.isDestroyed) {
                             navigateToLogin(hostActivity)
+                        } else if (context is Activity) {
+                            navigateToLogin(context)
                         }
                     }
                 }

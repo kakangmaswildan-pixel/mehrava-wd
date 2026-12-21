@@ -34,8 +34,10 @@ class ServiceAdapter(
 
     var favoriteIds: Set<String> = emptySet()
         set(value) {
-            field = value
-            notifyDataSetChanged()
+            if (field != value) {
+                field = value
+                notifyDataSetChanged()
+            }
         }
 
     override fun getItemViewType(position: Int): Int = if (isListLayout && !isVendorMode) TYPE_LIST else TYPE_GRID

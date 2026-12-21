@@ -71,19 +71,26 @@ class MapPickerActivity : AppCompatActivity(), OnMapReadyCallback {
         hasMapsKey = GooglePlacesService.hasValidApiKey()
 
         if (hasMapsKey) {
+            runCatching {
+                com.google.android.gms.maps.MapsInitializer.initialize(applicationContext, com.google.android.gms.maps.MapsInitializer.Renderer.LATEST, null)
+            }
             binding.mapContainer.visibility = View.VISIBLE
             binding.cardMapSearch.visibility = View.VISIBLE
             binding.layoutFallback.visibility = View.GONE
             setupMapSearchAutocomplete()
-            if (savedInstanceState == null) {
-                val mapFragment = SupportMapFragment.newInstance()
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.mapContainer, mapFragment)
-                    .commit()
-                mapFragment.getMapAsync(this)
-            } else {
-                (supportFragmentManager.findFragmentById(R.id.mapContainer) as? SupportMapFragment)
-                    ?.getMapAsync(this)
+            try {
+                if (savedInstanceState == null) {
+                    val mapFragment = SupportMapFragment.newInstance()
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.mapContainer, mapFragment)
+                        .commit()
+                    mapFragment.getMapAsync(this)
+                } else {
+                    (supportFragmentManager.findFragmentById(R.id.mapContainer) as? SupportMapFragment)
+                        ?.getMapAsync(this)
+                }
+            } catch (_: Exception) {
+                setupFallbackPicker()
             }
         } else {
             setupFallbackPicker()

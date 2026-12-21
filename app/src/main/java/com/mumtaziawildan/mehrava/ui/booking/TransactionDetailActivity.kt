@@ -4,6 +4,7 @@ import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -79,6 +80,23 @@ class TransactionDetailActivity : AppCompatActivity() {
         isVendor = intent.getBooleanExtra(EXTRA_IS_VENDOR, false)
 
         binding.toolbar.setNavigationOnClickListener { finish() }
+        binding.toolbar.inflateMenu(R.menu.menu_transaction_detail)
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_chat) {
+                val b = currentBooking ?: return@setOnMenuItemClickListener true
+                val partnerName = if (isVendor) b.clientName else b.storeName
+                val intent = Intent(this, ChatRoomActivity::class.java).apply {
+                    putExtra(ChatRoomActivity.EXTRA_CLIENT_ID, b.clientId)
+                    putExtra(ChatRoomActivity.EXTRA_VENDOR_ID, b.vendorId)
+                    putExtra(ChatRoomActivity.EXTRA_BOOKING_ID, b.bookingId)
+                    putExtra(ChatRoomActivity.EXTRA_PARTNER_NAME, partnerName)
+                }
+                startActivity(intent)
+                true
+            } else {
+                false
+            }
+        }
         if (bookingId.isBlank()) {
             finish()
             return

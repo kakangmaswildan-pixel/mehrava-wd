@@ -12,7 +12,12 @@
           "package_name": "com.mumtaziawildan.mehrava"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "958111595311-webclient.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA5WJbtmfPcwhD4qMpV_moMqdd-HRPEJns"

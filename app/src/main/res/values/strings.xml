@@ -624,4 +624,10 @@
     <string name="previous">Sebelumnya</string>
     <string name="next">Berikutnya</string>
     <string name="chat_action">Chat</string>
+    <string name="budget_planner_card_title">Kalkulator Anggaran Pernikahan</string>
+    <string name="budget_planner_card_desc">Hitung estimasi budget &amp; dapatkan saran paket vendor yang pas</string>
+    <string name="budget_total_spent">Total Pengeluaran</string>
+    <string name="budget_add_btn">+ Tambah</string>
+    <string name="budget_allocation_title">Rincian Alokasi Biaya</string>
+    <string name="nav_budget">Anggaran</string>
 </resources>

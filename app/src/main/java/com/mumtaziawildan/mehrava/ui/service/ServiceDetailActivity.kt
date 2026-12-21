@@ -326,20 +326,25 @@ class ServiceDetailActivity : AppCompatActivity() {
         if (hasLocation) {
             val lat = service.latitude
             val lng = service.longitude
-            binding.mapView.getMapAsync { googleMap ->
-                googleMap.uiSettings.isMapToolbarEnabled = false
-                googleMap.uiSettings.isZoomControlsEnabled = false
-                googleMap.uiSettings.isScrollGesturesEnabled = false
-                googleMap.uiSettings.isZoomGesturesEnabled = false
-                googleMap.uiSettings.isRotateGesturesEnabled = false
+            try {
+                com.google.android.gms.maps.MapsInitializer.initialize(applicationContext, com.google.android.gms.maps.MapsInitializer.Renderer.LATEST, null)
+                binding.mapView.getMapAsync { googleMap ->
+                    googleMap.uiSettings.isMapToolbarEnabled = false
+                    googleMap.uiSettings.isZoomControlsEnabled = false
+                    googleMap.uiSettings.isScrollGesturesEnabled = false
+                    googleMap.uiSettings.isZoomGesturesEnabled = false
+                    googleMap.uiSettings.isRotateGesturesEnabled = false
 
-                val target = if (lat != 0.0 && lng != 0.0) {
-                    LatLng(lat, lng)
-                } else {
-                    LatLng(3.1833, 96.65)
+                    val target = if (lat != 0.0 && lng != 0.0) {
+                        LatLng(lat, lng)
+                    } else {
+                        LatLng(3.1833, 96.65)
+                    }
+                    googleMap.addMarker(MarkerOptions().position(target).title(service.name))
+                    googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(target, 15f))
                 }
-                googleMap.addMarker(MarkerOptions().position(target).title(service.name))
-                googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(target, 15f))
+            } catch (_: Exception) {
+                binding.cardMapPreview.visibility = View.GONE
             }
 
             binding.cardMapPreview.setOnClickListener { openLocationInMaps() }

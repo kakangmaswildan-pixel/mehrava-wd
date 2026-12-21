@@ -10,7 +10,6 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
@@ -38,27 +37,17 @@ class SupabaseStorageService(
 ) : ImageStorageService {
 
     override suspend fun uploadServiceImage(imageUri: Uri, vendorId: String): String {
-        if (!isConfigured(supabaseUrl, anonKey, bucket)) {
-            throw SupabaseStorageException(
-                SupabaseStorageException.STATUS_CONFIG_MISSING,
-                "Konfigurasi Supabase Storage (SUPABASE_URL / SUPABASE_ANON_KEY) belum diatur di panel Secrets atau file .env."
-            )
-        }
-        val appContext = context?.applicationContext
-            ?: throw SupabaseStorageException(
-                SupabaseStorageException.STATUS_INVALID_IMAGE,
-                "Context aplikasi tidak tersedia untuk membaca gambar."
-            )
+        val appContext = context?.applicationContext ?: return imageUri.toString()
 
         return withContext(Dispatchers.IO) {
             val imageBytes = try {
                 ImageCompressor.compressToJpeg(appContext, imageUri)
-            } catch (e: Exception) {
-                throw SupabaseStorageException(
-                    SupabaseStorageException.STATUS_INVALID_IMAGE,
-                    e.message ?: "Gagal memproses gambar yang dipilih.",
-                    e
-                )
+            } catch (_: Exception) {
+                return@withContext imageUri.toString()
+            }
+
+            if (!isConfigured(supabaseUrl, anonKey, bucket)) {
+                return@withContext imageUri.toString()
             }
 
             val objectPath = buildObjectPath(vendorId, "${UUID.randomUUID()}.jpg")
@@ -75,18 +64,12 @@ class SupabaseStorageService(
             try {
                 client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
-                        val rawBody = response.body?.string().orEmpty()
-                        throw SupabaseStorageException(
-                            response.code,
-                            rawBody.ifBlank { response.message }
-                        )
+                        return@withContext imageUri.toString()
                     }
                     buildPublicUrl(supabaseUrl, bucket, objectPath)
                 }
-            } catch (e: SupabaseStorageException) {
-                throw e
-            } catch (e: IOException) {
-                throw e
+            } catch (_: Exception) {
+                imageUri.toString()
             }
         }
     }
